@@ -708,10 +708,21 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
 
         @media (max-width: 900px) {
           .auth-input-mono { font-size: 16px; } /* iOS zooms into fields under 16px */
+          .auth-main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
           .auth-back { min-height: 44px; }
+          .auth-switch button { min-height: 44px; }
+          .auth-toggle { min-height: 44px; min-width: 56px; }
+          .auth-consent-label input[type='checkbox'] { width: 18px; height: 18px; margin-top: 2px; }
           .auth-root { grid-template-columns: 1fr; }
           .auth-aside { display: none; }
           .auth-brand-mobile { display: flex; }
+        }
+        @media (max-width: 420px) {
+          .auth-card { padding: 16px 0 8px; }
+          .auth-title { font-size: 24px; }
+          .auth-sub { font-size: 14px; margin-bottom: 20px; }
+          .auth-affix { padding: 0 8px; font-size: 12.5px; }
+          .auth-input-mono { padding: 0 8px; letter-spacing: 0.03em; }
         }
         @media (prefers-reduced-motion: reduce) {
           .auth-root * { transition: none !important; }

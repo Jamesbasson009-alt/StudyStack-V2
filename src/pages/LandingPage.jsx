@@ -1113,10 +1113,11 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
 
         @media (max-width: 768px) {
           .landing-nav-links { display: none; }
-          .landing-nav-menu-btn { display: inline-flex; }
+          .landing-nav-menu-btn { display: inline-flex; min-width: 44px; min-height: 44px; }
           .landing-nav-cta { min-height: 44px; padding: 8px 14px; }
           .landing-nav-cta-full { display: none; }
           .landing-nav-cta-short { display: inline; }
+          .landing-mobile-menu { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 
           .landing-hero { padding: 36px 20px 56px; }
           .hero-pill-badge {
@@ -1131,32 +1132,34 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           .hero-headline { margin-bottom: 18px; }
           .hero-subhead { margin-bottom: 32px; }
           .hero-cta-box { width: 100%; max-width: 420px; margin-bottom: 40px; }
-          .hero-primary-btn { width: 100%; padding: 16px 20px; font-size: 16px; }
+          .hero-primary-btn { width: 100%; padding: 16px 20px; font-size: 16px; min-height: 52px; }
           .hero-secondary-btn { width: 100%; min-height: 48px; }
           .hero-trust-row { flex-direction: column; gap: 8px; }
           .hero-trust-dot { display: none; }
           .hero-preference-grid { grid-template-columns: 1fr 1fr; }
 
-          .landing-section { padding: 56px 20px; }
-          .section-header-center { margin-bottom: 36px; }
+          .landing-section { padding: 52px 18px; }
+          .section-header-center { margin-bottom: 32px; }
           .features-panel { border-radius: 0; }
-          .step-card { padding: 24px 20px; }
-          .feature-box { padding: 22px 20px; }
+          .step-card { padding: 24px 18px; }
+          .feature-box { padding: 22px 18px; }
 
           .market-cta-row { width: 100%; }
           .market-cta-btn { width: 100%; max-width: 360px; justify-content: center; min-height: 48px; }
-          .faq-question-btn { padding: 14px 16px; }
+          .market-cta-link { min-height: 44px; padding: 8px 12px; display: inline-flex; align-items: center; }
+          .faq-question-btn { padding: 16px; min-height: 52px; }
           .faq-answer { padding: 0 16px 16px; }
 
-          .banner-cta-container { padding: 56px 20px; }
+          .banner-cta-container { padding: 52px 20px; }
           .banner-btn-row { flex-direction: column; width: 100%; max-width: 360px; }
           .banner-btn { width: 100%; justify-content: center; min-height: 48px; }
 
-          .landing-footer { padding-top: 40px; }
+          .landing-footer { padding-top: 40px; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
           .footer-top-row { flex-direction: column; }
-          .footer-links-row { gap: 14px 24px; }
-          .footer-link-item, .footer-action-btn { padding: 4px 0; }
-          .footer-disclaimer-card { flex-direction: column; align-items: flex-start; }
+          .footer-links-row { gap: 8px 24px; }
+          .footer-link-item, .footer-action-btn { min-height: 40px; display: inline-flex; align-items: center; padding: 4px 0; }
+          .footer-legal-link { min-height: 40px; display: inline-flex; align-items: center; padding: 4px 2px; }
+          .footer-disclaimer-card { flex-direction: column; align-items: flex-start; gap: 10px; }
         }
 
         @media (max-width: 520px) {

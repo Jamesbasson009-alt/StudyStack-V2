@@ -213,6 +213,20 @@ export function PortalGuideModal({ open, onClose }) {
           cursor: pointer;
         }
         .portal-guide-done-btn:hover { background: #144e8c; }
+        @media (max-width: 640px) {
+          .portal-guide-overlay { align-items: flex-end; padding: 0; }
+          .portal-guide-panel {
+            width: 100%;
+            max-height: 92dvh;
+            border-radius: 18px 18px 0 0;
+            border-bottom: none;
+          }
+          .portal-guide-header { padding: 14px 16px; }
+          .portal-guide-close-btn { width: 44px; height: 44px; align-items: center; justify-content: center; }
+          .portal-guide-body { padding: 16px; -webkit-overflow-scrolling: touch; }
+          .portal-guide-footer { padding: 12px 16px calc(12px + env(safe-area-inset-bottom, 0px)); }
+          .portal-guide-done-btn { width: 100%; min-height: 46px; font-size: 15px; }
+        }
       `}</style>
 
       <div className="portal-guide-panel">

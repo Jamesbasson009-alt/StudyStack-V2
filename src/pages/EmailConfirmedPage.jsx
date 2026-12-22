@@ -178,6 +178,12 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
         }
         .confirm-action:hover { background: #144e8c; }
         .confirm-root button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+        @media (max-width: 640px) {
+          .confirm-bar { padding: 12px 16px; }
+          .confirm-main { padding: 20px 20px calc(32px + env(safe-area-inset-bottom, 0px)); }
+          .confirm-title { font-size: 24px; }
+          .confirm-action { min-height: 48px; }
+        }
         @media (prefers-reduced-motion: reduce) {
           .confirm-tick { animation: none; }
           .confirm-root * { transition: none !important; }

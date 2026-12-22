@@ -1399,6 +1399,7 @@ function App() {
           position: sticky;
           left: 0;
           z-index: 3;
+          box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
         }
         .time-col-cell {
           font-family: var(--font-mono);
@@ -1701,6 +1702,7 @@ function App() {
           border: 1px solid var(--border-color);
           border-radius: 6px;
           overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
           max-height: calc(100vh - 240px);
         }
 
@@ -1777,6 +1779,10 @@ function App() {
             border-bottom: 1px solid var(--border-color);
             max-height: none;
             overflow-y: visible;
+            padding-bottom: env(safe-area-inset-bottom, 0px);
+          }
+          .main-canvas {
+            padding-bottom: env(safe-area-inset-bottom, 0px);
           }
           /* Once a timetable exists, show it first and the module controls underneath. */
           .workspace-grid.has-timetable .main-canvas { order: -1; }
@@ -1784,7 +1790,8 @@ function App() {
             border-bottom: none;
             border-top: 1px solid var(--border-color);
           }
-          .setup-steps-grid {
+          .setup-steps-grid,
+          .setup-steps-grid-3 {
             grid-template-columns: 1fr;
           }
 
@@ -1805,24 +1812,35 @@ function App() {
           }
           .header-tabs::-webkit-scrollbar, .header-actions::-webkit-scrollbar { display: none; }
           .header-tabs > *, .header-actions > * { flex-shrink: 0; }
-          .tab-item { min-height: 40px; white-space: nowrap; }
-          .segmented-btn { min-height: 34px; white-space: nowrap; }
-          .btn { min-height: 38px; }
+          .tab-item { min-height: 42px; white-space: nowrap; padding: 8px 12px; }
+          .segmented-btn { min-height: 38px; white-space: nowrap; padding: 6px 12px; }
+          .btn { min-height: 40px; }
+          .btn-sm { min-height: 38px; }
+          .module-checkbox-label { min-height: 40px; padding: 8px 10px; }
+          .setup-option-btn { min-height: 48px; padding: 12px 14px; }
+          .mix-toggle-pill { min-height: 34px; padding: 4px 8px; }
 
           .canvas-toolbar { padding: 10px 12px; }
-          .timetable-container { padding: 12px; }
+          .timetable-container { padding: 12px; -webkit-overflow-scrolling: touch; }
           .table-view-container { padding: 12px; }
           .data-table-wrap { max-height: none; }
           .setup-workflow-card { padding: 20px 16px; margin: 12px; }
+          .clash-warning-box { margin: 12px 12px 0; }
 
           /* 16px stops iOS Safari zooming the page when a field gets focus. */
-          .table-search-input, .group-select { font-size: 16px; }
+          .table-search-input, .group-select { font-size: 16px; min-height: 40px; }
         }
 
         @media (max-width: 640px) {
           .timetable-grid { grid-template-columns: 52px repeat(5, minmax(132px, 1fr)); }
           .time-col-cell { padding: 10px 4px; font-size: 11px; }
           .setup-options-grid-2 { grid-template-columns: 1fr; }
+          .canvas-toolbar {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 8px;
+          }
+          .canvas-meta { font-size: 12.5px; }
 
           /* Class details open as a bottom sheet instead of a floating card. */
           .inspector-overlay { align-items: flex-end; padding: 0; }
@@ -1834,8 +1852,14 @@ function App() {
             border-radius: 14px 14px 0 0;
             padding-bottom: env(safe-area-inset-bottom, 0px);
           }
-          .inspector-close-btn { padding: 10px; }
+          .inspector-close-btn {
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+          }
           .inspector-grid { grid-template-columns: 96px 1fr; }
+          .inspector-footer .btn { width: 100%; justify-content: center; min-height: 44px; }
         }
 
         .account-chip {

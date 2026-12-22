@@ -22,6 +22,8 @@ export function GuidePage({ onNavigate }) {
           display: flex;
           flex-direction: column;
           line-height: 1.6;
+          overflow-x: hidden;
+          -webkit-text-size-adjust: 100%;
         }
 
         .guide-topbar {
@@ -215,13 +217,28 @@ export function GuidePage({ onNavigate }) {
         .guide-cta-btn:hover { transform: translateY(-2px); }
 
         .guide-footer {
-          padding: 24px clamp(16px, 4vw, 48px);
+          padding: 24px clamp(16px, 4vw, 48px) calc(24px + env(safe-area-inset-bottom, 0px));
           text-align: center;
           font-size: 13px;
           color: #94a3b8;
           border-top: 1px solid #e2e8f0;
           background: #ffffff;
           margin-top: auto;
+        }
+
+        @media (max-width: 640px) {
+          .guide-topbar { position: static; padding: 10px 16px; }
+          .guide-back { min-height: 44px; padding: 0 4px; }
+          .guide-content { padding: 28px 16px 48px; }
+          .guide-subtitle { font-size: 15.5px; margin-bottom: 24px; }
+          .guide-steps-container { gap: 12px; margin-bottom: 28px; }
+          .guide-step-card { padding: 16px; gap: 12px; }
+          .guide-step-badge { width: 30px; height: 30px; font-size: 13.5px; border-radius: 8px; }
+          .guide-step-body h2 { font-size: 15.5px; }
+          .guide-step-body p, .guide-step-body div { font-size: 14px; overflow-wrap: anywhere; }
+          .guide-cta-card { padding: 26px 18px; }
+          .guide-cta-title { font-size: 20px; }
+          .guide-cta-btn { width: 100%; justify-content: center; min-height: 48px; }
         }
       `}</style>
 

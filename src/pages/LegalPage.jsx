@@ -456,7 +456,8 @@ export function LegalPage({ page, onNavigate }) {
           gap: 4px;
           margin-bottom: 28px;
         }
-        .legal-switch button {
+        .legal-switch button,
+        .legal-switch a {
           font: inherit;
           font-size: 13.5px;
           font-weight: 600;
@@ -466,9 +467,14 @@ export function LegalPage({ page, onNavigate }) {
           padding: 8px 16px;
           border-radius: 7px;
           cursor: pointer;
+          text-decoration: none;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
           transition: background 0.12s ease, color 0.12s ease;
         }
-        .legal-switch button.active {
+        .legal-switch button.active,
+        .legal-switch a.active {
           background: #ffffff;
           color: #0e3868;
           box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
@@ -543,7 +549,7 @@ export function LegalPage({ page, onNavigate }) {
         .legal-inline-link:hover { text-decoration: underline; }
 
         .legal-footer {
-          padding: 20px clamp(16px, 4vw, 48px);
+          padding: 20px clamp(16px, 4vw, 48px) calc(20px + env(safe-area-inset-bottom, 0px));
           text-align: center;
           font-size: 12px;
           color: #94a3b8;
@@ -553,9 +559,21 @@ export function LegalPage({ page, onNavigate }) {
 
         @media (max-width: 640px) {
           .legal-doc h1 { font-size: 24px; }
+          .legal-doc { overflow-wrap: anywhere; }
           .legal-topbar { position: static; padding: 10px 16px; }
-          .legal-back { min-height: 44px; }
+          .legal-back { min-height: 44px; display: inline-flex; align-items: center; }
           .legal-shell { padding-top: 24px; padding-bottom: 48px; }
+          .legal-switch {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+          }
+          .legal-switch button,
+          .legal-switch a {
+            min-height: 44px;
+            padding: 10px 12px;
+            text-align: center;
+          }
         }
       `}</style>
 

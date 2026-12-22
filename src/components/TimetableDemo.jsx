@@ -112,13 +112,13 @@ export function TimetableDemo({ onLaunchGenerator, preference, onPreferenceChang
         .td-stat { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 14px; }
         .td-stat-label { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: #64748b; }
         .td-stat-value { font-size: 16px; font-weight: 700; color: #0e3868; margin-top: 2px; }
-        .td-scroll { overflow-x: auto; padding: 16px 20px 6px; }
+        .td-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 16px 20px 6px; }
         .td-grid { display: grid; grid-template-columns: 52px repeat(5, minmax(96px, 1fr)); grid-template-rows: 30px repeat(${PERIOD_COUNT}, 42px); min-width: 620px; border-top: 1px solid #e2e8f0; border-left: 1px solid #e2e8f0; }
         .td-head, .td-time, .td-cell { border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; }
         .td-head { display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; color: #475569; background: #f8fafc; }
         .td-head.is-off { color: #94a3b8; }
         .td-head.is-friday-hl { color: #0e3868; background: #dbeafe; }
-        .td-time { font-size: 10px; line-height: 1.2; color: #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; background: #fcfdff; }
+        .td-time { font-size: 10px; line-height: 1.2; color: #94a3b8; display: flex; align-items: center; justify-content: center; text-align: center; background: #fcfdff; position: sticky; left: 0; z-index: 3; }
         .td-off { grid-row: 2 / span ${PERIOD_COUNT}; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; color: #94a3b8; background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 8px, #f1f5f9 8px, #f1f5f9 16px); border-right: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; z-index: 1; }
         .td-session { z-index: 2; margin: 2px; border-radius: 6px; padding: 4px 7px; font-size: 11px; line-height: 1.3; border-left: 3px solid; overflow: hidden; animation: td-in .25s ease both; }
         .td-session strong { display: block; font-size: 12px; }
@@ -128,11 +128,28 @@ export function TimetableDemo({ onLaunchGenerator, preference, onPreferenceChang
         .td-nav { display: inline-flex; align-items: center; gap: 10px; }
         .td-nav button { font: inherit; width: 34px; height: 34px; border-radius: 8px; border: 1px solid #cbd5e1; background: #fff; color: #0e3868; cursor: pointer; font-size: 16px; }
         .td-nav button:hover { border-color: #0e3868; background: #f8fafc; }
-        .td-nav span { font-size: 13px; font-weight: 600; color: #475569; min-width: 84px; text-align: center; }
+        .td-nav span { font-size: 13px; font-weight: 600; color: #475569; min-width: 84px; text-align: center; font-variant-numeric: tabular-nums; }
         .td-cta { font: inherit; font-size: 14px; font-weight: 700; background: #0e3868; color: #fff; border: none; border-radius: 8px; padding: 10px 18px; cursor: pointer; }
         .td-cta:hover { background: #144e8c; }
         .td-note { font-size: 12px; color: #94a3b8; padding: 0 20px 14px; margin: 0; }
         .td-root button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+        @media (max-width: 640px) {
+          .td-root { border-radius: 12px; }
+          .td-top { padding: 14px 14px 0; gap: 12px; }
+          .td-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+          .td-tab { min-height: 44px; font-size: 13px; padding: 8px 10px; }
+          .td-blurb { font-size: 13px; min-height: 0; }
+          .td-stats { grid-template-columns: 1fr 1fr; gap: 8px; }
+          .td-stat { padding: 9px 11px; }
+          .td-stat-value { font-size: 14.5px; }
+          .td-scroll { padding: 12px 14px 6px; }
+          .td-grid { min-width: 560px; grid-template-columns: 48px repeat(5, minmax(100px, 1fr)); }
+          .td-foot { flex-direction: column; align-items: stretch; padding: 12px 14px 16px; gap: 10px; }
+          .td-nav { justify-content: center; }
+          .td-nav button { width: 44px; height: 44px; }
+          .td-cta { width: 100%; min-height: 46px; }
+          .td-note { padding: 0 14px 14px; }
+        }
       `}</style>
 
       <div className="td-top">

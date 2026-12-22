@@ -1290,15 +1290,15 @@ const MKT_STYLES = `
     .mkt-search-input-wrap { flex: 1 1 auto; min-width: 0; }
     .mkt-filter-input, .mkt-filter-input-narrow { flex: 1 1 auto; min-width: 0; }
     .mkt-hero { padding: 28px 16px 22px; }
-    .mkt-main { padding: 20px 16px 48px; }
+    .mkt-main { padding: 20px 16px calc(48px + env(safe-area-inset-bottom, 0px)); }
     .mkt-grid { grid-template-columns: 1fr; }
     .mkt-card:hover { transform: none; }
 
     /* iOS zooms into any field under 16px; keep them at 16px so the page doesn't jump. */
     .mkt-search-input-wrap input, .mkt-filter-input,
-    .mkt-field input, .mkt-field select, .mkt-field textarea { font-size: 16px; }
+    .mkt-field input, .mkt-field select, .mkt-field textarea { font-size: 16px; min-height: 44px; }
     .mkt-field-row { flex-direction: column; }
-    .mkt-icon-btn { width: 40px; height: 40px; }
+    .mkt-icon-btn { width: 44px; height: 44px; }
 
     /* Panels slide up as bottom sheets. */
     .mkt-overlay { align-items: flex-end; padding: 0; }
@@ -1309,14 +1309,17 @@ const MKT_STYLES = `
       border-radius: 16px 16px 0 0;
     }
     .mkt-panel-body { padding: 16px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-    .mkt-panel-header { padding: 14px 16px; }
-    .mkt-tabs { padding: 8px 12px 0; }
+    .mkt-panel-header { padding: 12px 16px; }
+    .mkt-tabs { padding: 6px 12px 0; -webkit-overflow-scrolling: touch; }
+    .mkt-tabs button { min-height: 44px; padding: 10px 14px; }
     .mkt-form-actions { flex-direction: column-reverse; }
-    .mkt-form-actions .mkt-btn { width: 100%; justify-content: center; min-height: 44px; }
+    .mkt-form-actions .mkt-btn { width: 100%; justify-content: center; min-height: 46px; }
     .mkt-request-row { flex-wrap: wrap; }
     .mkt-request-actions { width: 100%; }
+    .mkt-request-actions .mkt-btn { flex: 1 1 0; min-height: 44px; justify-content: center; }
     .mkt-my-listing { flex-wrap: wrap; }
-    .mkt-my-listing-actions { margin-left: auto; }
+    .mkt-my-listing-actions { width: 100%; justify-content: flex-end; }
+    .mkt-btn-block { min-height: 46px; }
   }
 
   @media (hover: none) {
