@@ -1,7 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from '../components/NavLink.jsx';
 import { useSeo } from '../lib/useSeo.js';
-import campusHeroImg from '../assets/images/campus_study_hero_1797915920305.jpg';
 import {
   AuthError,
   MIN_PASSWORD_LENGTH,
@@ -334,15 +333,6 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           justify-content: space-between;
           gap: 32px;
           overflow: hidden;
-        }
-        .auth-aside::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background-image: linear-gradient(165deg, rgba(13, 52, 96, 0.88) 0%, rgba(13, 27, 46, 0.94) 100%), url(${campusHeroImg});
-          background-size: cover;
-          background-position: center;
-          pointer-events: none;
         }
         .auth-aside > * {
           position: relative;

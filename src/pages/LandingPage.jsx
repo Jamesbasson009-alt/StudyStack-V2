@@ -2,8 +2,6 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { PortalGuideModal } from '../components/PortalGuideModal.jsx';
 import { NavLink } from '../components/NavLink.jsx';
 import { useSeo } from '../lib/useSeo.js';
-import campusHeroImg from '../assets/images/campus_study_hero_1797915920305.jpg';
-import textbooksImg from '../assets/images/textbooks_desk_flatlay_1797915919348.jpg';
 
 const TimetableDemo = lazy(() => import('../components/TimetableDemo.jsx'));
 
@@ -550,20 +548,109 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           display: flex;
           align-items: stretch;
         }
-        .hero-photo-frame {
-          position: relative;
+        .hero-preview-card {
           width: 100%;
-          min-height: 360px;
-          border-radius: 18px;
-          overflow: hidden;
-          background: linear-gradient(135deg, #0d3460 0%, #1d5cd1 100%);
+          border-radius: 16px;
+          background: #ffffff;
           border: 1px solid #d7dfe9;
+          padding: 18px 18px 16px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
         }
-        .hero-photo-frame img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
+        .hero-preview-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 10px;
+          border-bottom: 1px solid #e2e7ef;
+        }
+        .hero-preview-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 14.5px;
+          font-weight: 700;
+          color: #0d1b2e;
+          letter-spacing: -0.015em;
+        }
+        .hero-preview-meta {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 11px;
+          font-weight: 600;
+          color: #15803d;
+          background: #f0fdf4;
+          border: 1px solid #bbf7d0;
+          padding: 3px 8px;
+          border-radius: 6px;
+          white-space: nowrap;
+        }
+        .hero-preview-days {
+          display: grid;
+          grid-template-columns: 42px repeat(5, minmax(0, 1fr));
+          gap: 6px;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 10.5px;
+          font-weight: 600;
+          color: #64748b;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          text-align: center;
+        }
+        .hero-preview-grid {
+          display: grid;
+          grid-template-columns: 42px repeat(5, minmax(0, 1fr));
+          grid-template-rows: repeat(6, 38px);
+          gap: 6px;
+          align-items: stretch;
+        }
+        .hero-preview-time {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 10.5px;
+          color: #64748b;
+          display: flex;
+          align-items: flex-start;
+          padding-top: 2px;
+          font-variant-numeric: tabular-nums;
+        }
+        .hero-preview-cell {
+          border-radius: 6px;
+          border: 1px dashed #e6ebf2;
+          background: #f9fbfd;
+        }
+        .hero-preview-slot {
+          border-radius: 7px;
+          padding: 6px 7px;
+          border: 1px solid transparent;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          min-width: 0;
+        }
+        .hero-preview-slot-code {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 10.5px;
+          font-weight: 700;
+          line-height: 1.2;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hero-preview-slot-sub {
+          font-size: 10px;
+          opacity: 0.8;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .hero-preview-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 8px;
+          padding-top: 8px;
+          border-top: 1px solid #e2e7ef;
+          font-size: 12px;
+          color: #64748b;
         }
 
         /* Full-width 4-column preference strip sitting below the split */
@@ -819,18 +906,101 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           gap: clamp(32px, 5vw, 64px);
           align-items: stretch;
         }
-        .market-photo-frame {
+        .market-preview-card {
           border-radius: 16px;
-          overflow: hidden;
-          border: 1px solid #e2e7ef;
-          background: #eff3f8;
-          min-height: 320px;
+          border: 1px solid #d7dfe9;
+          background: #ffffff;
+          padding: 22px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 16px;
         }
-        .market-photo-frame img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          display: block;
+        .market-preview-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          padding-bottom: 12px;
+          border-bottom: 1px solid #e2e7ef;
+        }
+        .market-preview-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 15px;
+          font-weight: 700;
+          color: #0d1b2e;
+        }
+        .market-preview-tag {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 11px;
+          font-weight: 600;
+          color: #43536b;
+          background: #eff3f8;
+          border: 1px solid #e2e7ef;
+          padding: 3px 8px;
+          border-radius: 6px;
+          white-space: nowrap;
+        }
+        .market-preview-rows {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .market-preview-row {
+          display: grid;
+          grid-template-columns: 76px minmax(0, 1fr) auto;
+          align-items: center;
+          gap: 14px;
+          padding: 14px 16px;
+          border-radius: 10px;
+          border: 1px solid #e2e7ef;
+          background: #f8fafc;
+        }
+        .market-preview-code {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 12.5px;
+          font-weight: 700;
+          color: #0d3460;
+          background: #eff6ff;
+          border: 1px solid #bfdbfe;
+          border-radius: 6px;
+          padding: 5px 8px;
+          text-align: center;
+          white-space: nowrap;
+        }
+        .market-preview-info {
+          min-width: 0;
+        }
+        .market-preview-book {
+          font-size: 14px;
+          font-weight: 600;
+          color: #0d1b2e;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        .market-preview-meta {
+          font-size: 12.5px;
+          color: #64748b;
+          margin-top: 2px;
+        }
+        .market-preview-price {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 14px;
+          font-weight: 700;
+          color: #0d1b2e;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+        }
+        .market-preview-foot {
+          font-size: 12.5px;
+          color: #64748b;
+          padding-top: 10px;
+          border-top: 1px solid #e2e7ef;
+          display: flex;
+          justify-content: space-between;
+          gap: 8px;
+          flex-wrap: wrap;
         }
         .market-copy {
           display: flex;
@@ -1103,7 +1273,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         }
         @media (max-width: 980px) {
           .hero-split { grid-template-columns: 1fr; padding-bottom: 40px; }
-          .hero-photo-frame { min-height: 280px; max-height: 360px; }
+          .hero-preview-card { padding: 14px; }
           .hero-preference-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
           .pref-preview-card { padding: 20px; border-bottom: 1px solid #e2e7ef; }
           .pref-preview-card:nth-child(2n) { border-right: none; }
@@ -1113,7 +1283,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           .bento-span-2 { grid-column: span 2; }
           .friends-pillars { grid-template-columns: 1fr; gap: 20px; }
           .market-split { grid-template-columns: 1fr; }
-          .market-photo-frame { min-height: 240px; max-height: 320px; }
+          .market-preview-card { padding: 16px; }
         }
         @media (max-width: 768px) {
           .landing-nav { gap: 12px; padding: 0 16px; }
@@ -1159,6 +1329,14 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         @media (max-width: 520px) {
           .hero-preference-strip { grid-template-columns: 1fr; }
           .pref-preview-card { border-right: none; padding: 18px 16px !important; }
+          .hero-preview-days,
+          .hero-preview-grid { grid-template-columns: 36px repeat(5, minmax(0, 1fr)); gap: 4px; }
+          .hero-preview-grid { grid-template-rows: repeat(6, 34px); }
+          .hero-preview-slot { padding: 4px 4px; }
+          .hero-preview-slot-code { font-size: 9.5px; }
+          .hero-preview-slot-sub { display: none; }
+          .market-preview-row { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 10px; padding: 12px; }
+          .market-preview-price { grid-column: 2; }
         }
         @media (hover: none) {
           .landing-nav-cta:hover, .hero-primary-btn:hover, .friends-cta-btn:hover, .banner-btn:hover { transform: none; }
@@ -1260,14 +1438,78 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             </div>
 
             <div className="hero-media-col">
-              <div className="hero-photo-frame">
-                <img
-                  src={campusHeroImg}
-                  alt="University of Pretoria sandstone courtyard and modern glass library surrounded by jacaranda trees"
-                  referrerPolicy="no-referrer"
-                  fetchpriority="high"
-                  decoding="async"
-                />
+              <div className="hero-preview-card" aria-label="Sample clash-free weekly timetable">
+                <div className="hero-preview-top">
+                  <span className="hero-preview-title">Semester 1 · Sample Week</span>
+                  <span className="hero-preview-meta">0 clashes</span>
+                </div>
+                <div className="hero-preview-days">
+                  <span />
+                  <span>Mon</span>
+                  <span>Tue</span>
+                  <span>Wed</span>
+                  <span>Thu</span>
+                  <span>Fri</span>
+                </div>
+                <div className="hero-preview-grid">
+                  {['07:30', '08:30', '09:30', '10:30', '11:30', '12:30'].map((time, idx) => (
+                    <span
+                      key={time}
+                      className="hero-preview-time"
+                      style={{ gridColumn: 1, gridRow: idx + 1 }}
+                    >
+                      {time}
+                    </span>
+                  ))}
+
+                  <div className="hero-preview-slot" style={{ gridColumn: 2, gridRow: '1 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e3a8a' }}>
+                    <span className="hero-preview-slot-code">COS 132</span>
+                    <span className="hero-preview-slot-sub">L1 · Roosmaryn</span>
+                  </div>
+                  <div className="hero-preview-slot" style={{ gridColumn: 2, gridRow: '4 / span 2', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#14532d' }}>
+                    <span className="hero-preview-slot-code">WTW 114</span>
+                    <span className="hero-preview-slot-sub">T2 · Eng 3-1</span>
+                  </div>
+
+                  <div className="hero-preview-slot" style={{ gridColumn: 3, gridRow: '2 / span 2', background: '#fffbeb', borderColor: '#fde68a', color: '#78350f' }}>
+                    <span className="hero-preview-slot-code">STK 110</span>
+                    <span className="hero-preview-slot-sub">L1 · Thuto 3-2</span>
+                  </div>
+                  <div className="hero-preview-slot" style={{ gridColumn: 3, gridRow: '5 / span 1', background: '#faf5ff', borderColor: '#e9d5ff', color: '#581c87' }}>
+                    <span className="hero-preview-slot-code">INF 154</span>
+                    <span className="hero-preview-slot-sub">L2 · IT 4-1</span>
+                  </div>
+
+                  <div className="hero-preview-slot" style={{ gridColumn: 4, gridRow: '1 / span 1', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#14532d' }}>
+                    <span className="hero-preview-slot-code">WTW 114</span>
+                    <span className="hero-preview-slot-sub">L1 · Centenary</span>
+                  </div>
+                  <div className="hero-preview-slot" style={{ gridColumn: 4, gridRow: '3 / span 2', background: '#faf5ff', borderColor: '#e9d5ff', color: '#581c87' }}>
+                    <span className="hero-preview-slot-code">INF 154</span>
+                    <span className="hero-preview-slot-sub">P1 · IT Lab 2</span>
+                  </div>
+
+                  <div className="hero-preview-slot" style={{ gridColumn: 5, gridRow: '2 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e3a8a' }}>
+                    <span className="hero-preview-slot-code">COS 132</span>
+                    <span className="hero-preview-slot-sub">P3 · Inform. 1</span>
+                  </div>
+                  <div className="hero-preview-slot" style={{ gridColumn: 5, gridRow: '5 / span 1', background: '#fffbeb', borderColor: '#fde68a', color: '#78350f' }}>
+                    <span className="hero-preview-slot-code">STK 110</span>
+                    <span className="hero-preview-slot-sub">T1 · EMS 2-15</span>
+                  </div>
+
+                  <div className="hero-preview-slot" style={{ gridColumn: 6, gridRow: '1 / span 2', background: '#f0fdfa', borderColor: '#99f6e4', color: '#115e59' }}>
+                    <span className="hero-preview-slot-code">AIM 111</span>
+                    <span className="hero-preview-slot-sub">P2 · IT Lab 4</span>
+                  </div>
+                  <div className="hero-preview-cell" style={{ gridColumn: 6, gridRow: '3 / span 4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: '#64748b', textAlign: 'center', padding: 6 }}>
+                    Free from 09:30
+                  </div>
+                </div>
+                <div className="hero-preview-foot">
+                  <span>Early Friday preference</span>
+                  <span>5 modules · 10 sessions</span>
+                </div>
               </div>
             </div>
           </div>
@@ -1459,14 +1701,41 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
       {/* Textbook Marketplace Split */}
       <section id="textbooks" className="landing-section">
         <div className="market-split">
-          <div className="market-photo-frame">
-            <img
-              src={textbooksImg}
-              alt="Neatly stacked university hardcover textbooks beside a notebook and laptop on a pale oak desk"
-              referrerPolicy="no-referrer"
-              loading="lazy"
-              decoding="async"
-            />
+          <div className="market-preview-card" aria-label="Sample textbook marketplace listings">
+            <div className="market-preview-head">
+              <span className="market-preview-title">Second-hand listings</span>
+              <span className="market-preview-tag">Sample listings</span>
+            </div>
+            <div className="market-preview-rows">
+              <div className="market-preview-row">
+                <span className="market-preview-code">COS 132</span>
+                <div className="market-preview-info">
+                  <div className="market-preview-book">Starting Out with C++ (9th ed.)</div>
+                  <div className="market-preview-meta">Good condition · Hatfield pickup</div>
+                </div>
+                <span className="market-preview-price">R320</span>
+              </div>
+              <div className="market-preview-row">
+                <span className="market-preview-code">WTW 114</span>
+                <div className="market-preview-info">
+                  <div className="market-preview-book">Calculus: Early Transcendentals</div>
+                  <div className="market-preview-meta">Like new · Engineering campus</div>
+                </div>
+                <span className="market-preview-price">R280</span>
+              </div>
+              <div className="market-preview-row">
+                <span className="market-preview-code">STK 110</span>
+                <div className="market-preview-info">
+                  <div className="market-preview-book">Statistics for Business & Econ</div>
+                  <div className="market-preview-meta">Fair condition · EMS building</div>
+                </div>
+                <span className="market-preview-price">R190</span>
+              </div>
+            </div>
+            <div className="market-preview-foot">
+              <span>Direct student-to-student sales</span>
+              <span>Contact stays private until approved</span>
+            </div>
           </div>
 
           <div className="market-copy">

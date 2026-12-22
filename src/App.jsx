@@ -715,6 +715,7 @@ function App() {
           display: flex;
           align-items: center;
           gap: 10px;
+          min-width: 0;
         }
 
         .brand-logo-mark {
@@ -756,44 +757,162 @@ function App() {
           color: var(--text-muted);
         }
 
-        .header-tabs {
+        .header-left {
           display: flex;
           align-items: center;
-          gap: 4px;
-          height: 100%;
+          gap: 12px;
+          min-width: 0;
         }
 
-        .tab-item {
+        .header-home-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
           font-family: var(--font-sans);
-          font-size: 13.5px;
+          font-size: 13px;
           font-weight: 500;
           color: var(--text-secondary);
           background: transparent;
           border: none;
-          border-bottom: 2px solid transparent;
-          padding: 0 12px;
-          height: 100%;
+          border-left: 1px solid var(--border-color);
+          padding: 4px 0 4px 12px;
           cursor: pointer;
-          display: flex;
-          align-items: center;
-          gap: 6px;
-          transition: color 0.14s ease, border-color 0.14s ease;
+          white-space: nowrap;
+          transition: color 0.14s ease;
         }
 
-        .tab-item:hover {
-          color: var(--text-primary);
-        }
-
-        .tab-item.active {
+        .header-home-link:hover {
           color: var(--action-primary);
-          border-bottom-color: var(--action-primary);
-          font-weight: 600;
         }
 
         .header-actions {
           display: flex;
           align-items: center;
           gap: 8px;
+          flex-shrink: 0;
+        }
+
+        .btn-friends {
+          background: #eff6ff;
+          border-color: #bfdbfe;
+          color: var(--action-primary);
+        }
+
+        .btn-friends:hover {
+          background: #dbeafe;
+          border-color: #93c5fd;
+        }
+
+        .btn-friends .badge-tag {
+          background: var(--action-primary);
+          color: #ffffff;
+          border-color: var(--action-primary);
+          font-weight: 700;
+          padding: 1px 6px;
+        }
+
+        /* Workspace Toolbar (replaces crowded scrollable header strip) */
+        .workspace-bar {
+          background: var(--bg-surface);
+          border-bottom: 1px solid var(--border-color);
+          padding: 12px 20px;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+
+        .workspace-bar-top {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+        }
+
+        .workspace-view-tabs {
+          display: inline-flex;
+          align-items: center;
+          gap: 2px;
+          background: var(--bg-subtle);
+          border: 1px solid var(--border-color);
+          border-radius: 10px;
+          padding: 3px;
+        }
+
+        .view-tab-btn {
+          font-family: var(--font-sans);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          background: transparent;
+          border: none;
+          border-radius: 7px;
+          padding: 7px 13px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          white-space: nowrap;
+          transition: background 0.12s ease, color 0.12s ease, box-shadow 0.12s ease;
+        }
+
+        .view-tab-btn:hover {
+          color: var(--text-primary);
+        }
+
+        .view-tab-btn.active {
+          background: var(--bg-surface);
+          color: var(--action-primary);
+          box-shadow: 0 1px 2px rgba(13, 27, 46, 0.08);
+        }
+
+        .workspace-primary-actions {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .workspace-controls {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          flex-wrap: wrap;
+          gap: 10px 18px;
+          padding-top: 10px;
+          border-top: 1px solid var(--border-color);
+        }
+
+        .workspace-controls-left {
+          display: flex;
+          align-items: center;
+          flex-wrap: wrap;
+          gap: 10px 16px;
+        }
+
+        .control-group {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          flex-wrap: wrap;
+        }
+
+        .control-label {
+          font-size: 11.5px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.04em;
+          color: var(--text-muted);
+          white-space: nowrap;
+        }
+
+        .pref-segmented {
+          display: inline-flex;
+          background: var(--bg-subtle);
+          border: 1px solid var(--border-color);
+          border-radius: 9px;
+          padding: 3px;
+          gap: 2px;
         }
 
         /* Buttons & Segmented Controls */
@@ -1782,25 +1901,77 @@ function App() {
             grid-template-columns: 1fr;
           }
 
-          /* Header: brand, then tabs, then actions, each row scrolling sideways if it must. */
+          /* Header stays a single calm row — zero sideways scrolling. */
           .header-bar {
             height: auto;
-            min-height: 52px;
-            flex-wrap: wrap;
-            gap: 6px 8px;
+            min-height: 54px;
+            flex-wrap: nowrap;
+            gap: 8px;
             padding: 8px 12px;
             position: static;
           }
-          .header-tabs, .header-actions {
-            flex: 1 1 100%;
-            overflow-x: auto;
-            scrollbar-width: none;
-            -webkit-overflow-scrolling: touch;
+          .workspace-bar {
+            padding: 12px;
+            gap: 10px;
           }
-          .header-tabs::-webkit-scrollbar, .header-actions::-webkit-scrollbar { display: none; }
-          .header-tabs > *, .header-actions > * { flex-shrink: 0; }
-          .tab-item { min-height: 42px; white-space: nowrap; padding: 8px 12px; }
-          .segmented-btn { min-height: 38px; white-space: nowrap; padding: 6px 12px; }
+          .workspace-bar-top {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+          }
+          .workspace-view-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+          }
+          .view-tab-btn {
+            justify-content: center;
+            min-height: 40px;
+            padding: 8px 10px;
+          }
+          .workspace-primary-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            gap: 8px;
+          }
+          .workspace-primary-actions .btn {
+            justify-content: center;
+            min-height: 44px;
+            width: 100%;
+          }
+          .workspace-controls {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+          }
+          .workspace-controls-left {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+          }
+          .control-group {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 5px;
+          }
+          .segmented-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+          }
+          .pref-segmented {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            width: 100%;
+            gap: 4px;
+          }
+          .segmented-btn {
+            min-height: 40px;
+            justify-content: center;
+            white-space: nowrap;
+            padding: 7px 10px;
+          }
           .btn { min-height: 40px; }
           .btn-sm { min-height: 38px; }
           .module-checkbox-label { min-height: 40px; padding: 8px 10px; }
@@ -1819,6 +1990,8 @@ function App() {
         }
 
         @media (max-width: 640px) {
+          .header-home-link { display: none; }
+          .account-chip { display: none; }
           .timetable-grid { grid-template-columns: 52px repeat(5, minmax(132px, 1fr)); }
           .time-col-cell { padding: 10px 4px; font-size: 11px; }
           .setup-options-grid-2 { grid-template-columns: 1fr; }
@@ -1870,128 +2043,63 @@ function App() {
         .guide-link:hover { text-decoration: underline; }
       `}</style>
 
-      {/* Top Utility Header */}
+      {/* Top Utility Header — calm single row, zero horizontal scrolling */}
+      <input
+        ref={fileInputRef}
+        type="file"
+        accept="application/pdf"
+        style={{ display: 'none' }}
+        onChange={onFileInputChange}
+      />
       <header className="header-bar">
-        <div
-          className="header-brand"
-          onClick={() => navigateTo('landing')}
-          style={{ cursor: 'pointer' }}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigateTo('landing'); }}
-          title="Back to StudyStack Landing Page"
-        >
-          <div className="brand-logo-mark" aria-hidden="true">
-            <img src="/studystack-mark.png" alt="StudyStack" width="26" height="26" style={{ objectFit: 'contain', display: 'block' }} />
-          </div>
-          <div className="brand-text-block">
-            <div className="brand-title-row">
-              <span className="brand-title-main">StudyStack</span>
+        <div className="header-left">
+          <div
+            className="header-brand"
+            onClick={() => navigateTo('landing')}
+            style={{ cursor: 'pointer' }}
+            role="button"
+            tabIndex={0}
+            onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigateTo('landing'); }}
+            title="Back to StudyStack Landing Page"
+          >
+            <div className="brand-logo-mark" aria-hidden="true">
+              <img src="/studystack-mark.png" alt="StudyStack" width="26" height="26" style={{ objectFit: 'contain', display: 'block' }} />
+            </div>
+            <div className="brand-text-block">
+              <div className="brand-title-row">
+                <span className="brand-title-main">StudyStack</span>
+              </div>
             </div>
           </div>
-        </div>
 
-        <nav className="header-tabs">
           <button
-            className="tab-item"
+            type="button"
+            className="header-home-link"
             onClick={() => navigateTo('landing')}
             title="Return to StudyStack Home"
           >
-            <span>← Home</span>
+            ← Home
           </button>
-          <button
-            className={`tab-item ${activeTab === 'grid' ? 'active' : ''}`}
-            onClick={() => setActiveTab('grid')}
-          >
-            <Icons.Calendar />
-            <span>Weekly timetable</span>
-          </button>
-          <button
-            className={`tab-item ${activeTab === 'table' ? 'active' : ''}`}
-            onClick={() => setActiveTab('table')}
-          >
-            <Icons.Table />
-            <span>Parsed records</span>
-            {records.length > 0 && <span className="badge-tag" style={{ marginLeft: 4 }}>{records.length}</span>}
-          </button>
-        </nav>
+        </div>
 
         <div className="header-actions">
-          {records.length > 0 && activeTab === 'grid' && selectedSemester && (
-            <>
-              {/* 4-Item Quick Preference Switcher */}
-              <div className="segmented-group">
-                <button
-                  className={`segmented-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
-                  onClick={() => handleTogglePreference('morning')}
-                  title="Earlier classes first"
-                >
-                  <Icons.Sun />
-                  <span>Morning</span>
-                </button>
-                <button
-                  className={`segmented-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
-                  onClick={() => handleTogglePreference('afternoon')}
-                  title="Later classes first"
-                >
-                  <Icons.Sunset />
-                  <span>Afternoon</span>
-                </button>
-                <button
-                  className={`segmented-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
-                  onClick={() => handleTogglePreference('free_day')}
-                  title="Maximize days with 0 classes or lightest day"
-                >
-                  <Icons.Coffee />
-                  <span>Free day</span>
-                </button>
-                <button
-                  className={`segmented-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
-                  onClick={() => handleTogglePreference('early_friday')}
-                  title="Finish Friday as early as possible"
-                >
-                  <Icons.Zap />
-                  <span>Early Fri</span>
-                </button>
-              </div>
-
-              {/* Semester Switcher */}
-              <div className="segmented-group">
-                <button
-                  className={`segmented-btn ${selectedSemester === 'S1' ? 'active' : ''}`}
-                  onClick={() => handleSwitchSemester('S1')}
-                >
-                  S1
-                </button>
-                <button
-                  className={`segmented-btn ${selectedSemester === 'S2' ? 'active' : ''}`}
-                  onClick={() => handleSwitchSemester('S2')}
-                >
-                  S2
-                </button>
-              </div>
-
-              <button
-                className="btn btn-primary"
-                onClick={downloadPdf}
-                disabled={isExporting}
-              >
-                <Icons.Download />
-                <span>{isExporting ? 'Generating PDF…' : 'Export PDF'}</span>
-              </button>
-            </>
+          {!(records.length > 0 && selectedSemester && activeTab === 'grid') && (
+            <button
+              type="button"
+              className="btn btn-friends"
+              onClick={share.openModal}
+              title="Share your timetable and find free time with friends"
+            >
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+              <span>Friends</span>
+              {share.friends.length > 0 && <span className="badge-tag">{share.friends.length}</span>}
+            </button>
           )}
-
-          <button className="btn" onClick={share.openModal} title="Share your timetable and find free time with friends">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-              <circle cx="9" cy="7" r="4"></circle>
-              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-            </svg>
-            <span>Friends</span>
-            {share.friends.length > 0 && <span className="badge-tag">{share.friends.length}</span>}
-          </button>
 
           {session ? (
             <>
@@ -2012,14 +2120,6 @@ function App() {
               <div className="sidebar-heading">
                 <span>Source document</span>
               </div>
-
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="application/pdf"
-                style={{ display: 'none' }}
-                onChange={onFileInputChange}
-              />
 
               <div
                 className="dropzone"
@@ -2229,65 +2329,174 @@ function App() {
 
           {/* Main Canvas */}
           <main className="main-canvas">
-            {records.length > 0 && selectedSemester && (
-              <>
-                <div className="canvas-toolbar">
-                  <div className="canvas-meta">
-                    <span>Displaying</span>
-                    <strong className="font-mono">{events.length}</strong>
-                    <span>sessions for</span>
-                    <strong style={{ color: 'var(--text-primary)' }}>
-                      {selectedSemester === 'S1' ? 'Semester 1' : 'Semester 2'}
-                    </strong>
-                    <span>
-                      ({schedulePreference === 'free_day'
-                        ? 'Free day preference'
-                        : schedulePreference === 'early_friday'
-                          ? 'Early Friday preference'
-                          : schedulePreference === 'afternoon'
-                            ? 'Afternoon preference'
-                            : 'Morning preference'})
-                    </span>
-
-                    {totalClashes > 0 && (
-                      <span className="clash-summary-chip">
-                        <Icons.AlertCircle />
-                        <span>{totalClashes} clashing slot{totalClashes === 1 ? '' : 's'}</span>
-                      </span>
-                    )}
-
-                    {selectedModuleFilter !== 'ALL' && (
-                      <span className="status-chip">
-                        Focus: {selectedModuleFilter}
-                      </span>
-                    )}
+            {records.length > 0 && (
+              <div className="workspace-bar">
+                <div className="workspace-bar-top">
+                  <div className="workspace-view-tabs" role="tablist" aria-label="Workspace view">
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'grid'}
+                      className={`view-tab-btn ${activeTab === 'grid' ? 'active' : ''}`}
+                      onClick={() => setActiveTab('grid')}
+                    >
+                      <Icons.Calendar />
+                      <span>Timetable</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
+                      aria-selected={activeTab === 'table'}
+                      className={`view-tab-btn ${activeTab === 'table' ? 'active' : ''}`}
+                      onClick={() => setActiveTab('table')}
+                    >
+                      <Icons.Table />
+                      <span>Records</span>
+                      <span className="badge-tag">{records.length}</span>
+                    </button>
                   </div>
 
-                  <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-                    {selectedModuleFilter !== 'ALL' && (
+                  {selectedSemester && (
+                    <div className="workspace-primary-actions">
                       <button
-                        className="btn btn-sm"
-                        onClick={() => setSelectedModuleFilter('ALL')}
+                        type="button"
+                        className="btn btn-friends"
+                        onClick={share.openModal}
+                        title="Share your timetable and find free time with friends"
                       >
-                        Reset module focus
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Friends</span>
+                        {share.friends.length > 0 && <span className="badge-tag">{share.friends.length}</span>}
                       </button>
-                    )}
-                  </div>
+
+                      <button
+                        type="button"
+                        className="btn btn-primary"
+                        onClick={downloadPdf}
+                        disabled={isExporting}
+                      >
+                        <Icons.Download />
+                        <span>{isExporting ? 'Exporting…' : 'Export PDF'}</span>
+                      </button>
+                    </div>
+                  )}
                 </div>
 
-                {generatorResult?.hasClashes && generatorResult.uniqueClashMessages?.length > 0 && (
-                  <div className="clash-warning-box">
-                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: 'var(--danger)' }}>
-                      <Icons.AlertCircle />
-                      <span>Schedule Conflict Detected:</span>
+                {selectedSemester && (
+                  <div className="workspace-controls">
+                    <div className="workspace-controls-left">
+                      <div className="control-group">
+                        <span className="control-label">Semester</span>
+                        <div className="segmented-group" role="group" aria-label="Semester">
+                          <button
+                            type="button"
+                            className={`segmented-btn ${selectedSemester === 'S1' ? 'active' : ''}`}
+                            onClick={() => handleSwitchSemester('S1')}
+                          >
+                            S1
+                          </button>
+                          <button
+                            type="button"
+                            className={`segmented-btn ${selectedSemester === 'S2' ? 'active' : ''}`}
+                            onClick={() => handleSwitchSemester('S2')}
+                          >
+                            S2
+                          </button>
+                        </div>
+                      </div>
+
+                      <div className="control-group">
+                        <span className="control-label">Style</span>
+                        <div className="pref-segmented" role="group" aria-label="Schedule style">
+                          <button
+                            type="button"
+                            className={`segmented-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('morning')}
+                            title="Earlier classes first"
+                          >
+                            <Icons.Sun />
+                            <span>Morning</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`segmented-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('afternoon')}
+                            title="Later classes first"
+                          >
+                            <Icons.Sunset />
+                            <span>Afternoon</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`segmented-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('free_day')}
+                            title="Maximize days with 0 classes or lightest day"
+                          >
+                            <Icons.Coffee />
+                            <span>Free day</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`segmented-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('early_friday')}
+                            title="Finish Friday as early as possible"
+                          >
+                            <Icons.Zap />
+                            <span>Early Fri</span>
+                          </button>
+                        </div>
+                      </div>
                     </div>
-                    <span>No conflict-free group combination exists with all {enrolledModules.length} modules selected. Conflicting sessions:</span>
-                    {generatorResult.uniqueClashMessages.map((msg, i) => (
-                      <div key={i} className="clash-item-bullet">• {msg}</div>
-                    ))}
+
+                    <div className="canvas-meta">
+                      <span className="font-mono" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
+                        {events.length}
+                      </span>
+                      <span>sessions</span>
+
+                      {totalClashes > 0 && (
+                        <span className="clash-summary-chip">
+                          <Icons.AlertCircle />
+                          <span>{totalClashes} clashing slot{totalClashes === 1 ? '' : 's'}</span>
+                        </span>
+                      )}
+
+                      {selectedModuleFilter !== 'ALL' && (
+                        <>
+                          <span className="status-chip">
+                            Focus: {selectedModuleFilter}
+                          </span>
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => setSelectedModuleFilter('ALL')}
+                          >
+                            Reset focus
+                          </button>
+                        </>
+                      )}
+                    </div>
                   </div>
                 )}
-              </>
+              </div>
+            )}
+
+            {records.length > 0 && selectedSemester && generatorResult?.hasClashes && generatorResult.uniqueClashMessages?.length > 0 && (
+              <div className="clash-warning-box">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 6, fontWeight: 700, color: 'var(--danger)' }}>
+                  <Icons.AlertCircle />
+                  <span>Schedule Conflict Detected:</span>
+                </div>
+                <span>No conflict-free group combination exists with all {enrolledModules.length} modules selected. Conflicting sessions:</span>
+                {generatorResult.uniqueClashMessages.map((msg, i) => (
+                  <div key={i} className="clash-item-bullet">• {msg}</div>
+                ))}
+              </div>
             )}
 
             <div className="timetable-container">
@@ -2640,7 +2849,49 @@ function App() {
         </div>
       ) : (
         /* Tabular View */
-        <div className="table-view-container">
+        <>
+          <div className="workspace-bar">
+            <div className="workspace-bar-top">
+              <div className="workspace-view-tabs" role="tablist" aria-label="Workspace view">
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={false}
+                  className="view-tab-btn"
+                  onClick={() => setActiveTab('grid')}
+                >
+                  <Icons.Calendar />
+                  <span>Timetable</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={true}
+                  className="view-tab-btn active"
+                  onClick={() => setActiveTab('table')}
+                >
+                  <Icons.Table />
+                  <span>Records</span>
+                  {records.length > 0 && <span className="badge-tag">{records.length}</span>}
+                </button>
+              </div>
+              {selectedSemester && (
+                <div className="workspace-primary-actions">
+                  <button
+                    type="button"
+                    className="btn btn-primary"
+                    onClick={downloadPdf}
+                    disabled={isExporting}
+                  >
+                    <Icons.Download />
+                    <span>{isExporting ? 'Exporting…' : 'Export PDF'}</span>
+                  </button>
+                </div>
+              )}
+            </div>
+          </div>
+          <div className="table-view-container">
+
           {parsedData ? (
             <div className="table-summary-bar">
               <div className="summary-left">
@@ -2770,6 +3021,7 @@ function App() {
             </table>
           </div>
         </div>
+        </>
       )}
 
       <EventInspector event={selectedEvent} onClose={() => setSelectedEvent(null)} />
