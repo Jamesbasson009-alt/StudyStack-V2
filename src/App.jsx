@@ -1,8 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import html2canvas from 'html2canvas';
-import { jsPDF } from 'jspdf';
 import { createRoot } from 'react-dom/client';
 import { generateTimetable, isMatchingSemester, parseTimeRange } from './lib/timetableGenerator.js';
+import { exportTimetablePdf } from './lib/timetablePdf.js';
 import { parsePdf } from './lib/pdfParser.js';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
@@ -97,7 +96,6 @@ function App() {
   const [busyLabel, setBusyLabel] = useState('');
   const [hydrated, setHydrated] = useState(false); // saved timetable has been loaded (or there was none)
 
-  const gridRef = useRef(null);
   const fileInputRef = useRef(null);
 
   const records = parsedData?.records || [];
@@ -557,45 +555,20 @@ function App() {
   };
 
   const downloadPdf = async () => {
-    if (!gridRef.current) return;
+    if (!schedule || !selectedSemester) return;
     setIsExporting(true);
     try {
-      const el = gridRef.current;
-      const fullWidth = el.scrollWidth;
-      const fullHeight = el.scrollHeight;
-      const canvas = await html2canvas(el, {
-        scale: window.innerWidth < 700 ? 1.5 : 2, // keeps phones from running out of canvas memory
-        useCORS: true,
-        logging: false,
-        backgroundColor: '#ffffff',
-        width: fullWidth,
-        height: fullHeight,
-        windowWidth: Math.max(fullWidth, window.innerWidth),
-        onclone: (_doc, node) => {
-          // On narrow screens the board scrolls sideways; un-clip it so the export has every day.
-          node.style.overflow = 'visible';
-          node.style.width = `${fullWidth}px`;
-        },
+      // Yield one frame so the "Generating PDF…" label paints before building the document.
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+      exportTimetablePdf({
+        schedule,
+        clashingEventIds,
+        totalClashes,
+        totalSessions: events.length,
+        selectedSemester,
+        schedulePreference,
+        selectedModuleFilter,
       });
-      const imgData = canvas.toDataURL('image/png');
-      const pdf = new jsPDF({
-        orientation: 'landscape',
-        unit: 'mm',
-        format: 'a4',
-      });
-      const pdfWidth = pdf.internal.pageSize.getWidth();
-      const pdfHeight = pdf.internal.pageSize.getHeight();
-      const imgWidth = canvas.width;
-      const imgHeight = canvas.height;
-      const ratio = Math.min((pdfWidth - 20) / imgWidth, (pdfHeight - 20) / imgHeight);
-      const w = imgWidth * ratio;
-      const h = imgHeight * ratio;
-      const x = (pdfWidth - w) / 2;
-      const y = (pdfHeight - h) / 2;
-
-      pdf.addImage(imgData, 'PNG', x, y, w, h);
-      const semSuffix = selectedSemester ? `_${selectedSemester}` : '';
-      pdf.save(`UP_Timetable${semSuffix}.pdf`);
     } catch (err) {
       console.error('PDF export failed:', err);
     } finally {
@@ -2307,7 +2280,7 @@ function App() {
             <div className="timetable-container">
               {records.length > 0 ? (
                 selectedSemester ? (
-                  <div className="timetable-board" ref={gridRef}>
+                  <div className="timetable-board">
                     <div className="timetable-grid">
                       <div className="grid-header-cell" style={{ background: '#f8fafc' }}>
                         Time
