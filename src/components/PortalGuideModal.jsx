@@ -81,8 +81,8 @@ export function PortalGuideModal({ open, onClose }) {
         .portal-guide-overlay {
           position: fixed;
           inset: 0;
-          background: rgba(15, 23, 42, 0.45);
-          backdrop-filter: blur(2px);
+          background: rgba(13, 27, 46, 0.45);
+          backdrop-filter: blur(4px);
           display: flex;
           align-items: center;
           justify-content: center;
@@ -91,29 +91,31 @@ export function PortalGuideModal({ open, onClose }) {
         }
         .portal-guide-panel {
           background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 8px;
+          border: 1px solid #e2e7ef;
+          border-radius: 14px;
           width: min(520px, 100%);
           max-height: min(680px, 90vh);
-          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.16);
+          box-shadow: 0 20px 48px rgba(13, 27, 46, 0.16);
           overflow: hidden;
           display: flex;
           flex-direction: column;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+          font-family: var(--ss-font-body, 'Plus Jakarta Sans', sans-serif);
         }
         .portal-guide-header {
-          padding: 16px 20px;
-          border-bottom: 1px solid #e2e8f0;
+          padding: 16px 22px;
+          border-bottom: 1px solid #e2e7ef;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          background: #f8fafc;
+          background: #f6f8fb;
           flex-shrink: 0;
         }
         .portal-guide-title {
-          font-size: 15px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 17px;
           font-weight: 700;
-          color: #0e3868;
+          letter-spacing: -0.02em;
+          color: #0d1b2e;
           margin: 0;
         }
         .portal-guide-close-btn {
@@ -121,15 +123,16 @@ export function PortalGuideModal({ open, onClose }) {
           border: none;
           color: #64748b;
           cursor: pointer;
-          padding: 5px;
-          border-radius: 5px;
+          padding: 6px;
+          border-radius: 7px;
           display: flex;
           line-height: 0;
+          transition: color 0.15s ease, background 0.15s ease;
         }
-        .portal-guide-close-btn:hover { color: #0e3868; background: #e2e8f0; }
+        .portal-guide-close-btn:hover { color: #0d3460; background: #e2e7ef; }
 
         .portal-guide-body {
-          padding: 20px;
+          padding: 22px;
           overflow-y: auto;
           flex: 1;
         }
@@ -141,78 +144,83 @@ export function PortalGuideModal({ open, onClose }) {
         }
         .portal-guide-step {
           display: flex;
-          gap: 12px;
+          gap: 14px;
         }
         .portal-guide-step-num {
           flex-shrink: 0;
-          width: 26px;
-          height: 26px;
-          border-radius: 50%;
-          background: #0e3868;
-          color: #ffffff;
-          font-size: 12.5px;
+          width: 28px;
+          height: 28px;
+          border-radius: 7px;
+          background: #eff3f8;
+          color: #0d3460;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-variant-numeric: tabular-nums;
+          font-size: 12px;
           font-weight: 700;
           display: flex;
           align-items: center;
           justify-content: center;
         }
         .portal-guide-step-title {
-          font-size: 13.5px;
+          font-size: 14px;
           font-weight: 700;
-          color: #0f172a;
+          color: #0d1b2e;
           margin: 0 0 3px;
         }
         .portal-guide-step-body {
           font-size: 13px;
           line-height: 1.55;
-          color: #475569;
+          color: #43536b;
           margin: 0;
         }
         .portal-guide-step-body code {
-          font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-          background: #eef2f7;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          background: #eff3f8;
+          color: #0d3460;
           padding: 1px 6px;
           border-radius: 4px;
           font-size: 12px;
         }
         .portal-guide-step-body a {
-          color: #2563eb;
+          color: #1d5cd1;
           font-weight: 600;
           text-decoration: none;
         }
         .portal-guide-step-body a:hover { text-decoration: underline; }
 
         .portal-guide-note {
-          margin-top: 18px;
+          margin-top: 20px;
           padding: 12px 14px;
-          border-radius: 6px;
-          background: #f0f9ff;
-          border: 1px solid #bae6fd;
-          font-size: 12px;
-          line-height: 1.5;
-          color: #0c4a6e;
+          border-radius: 9px;
+          background: #f6f8fb;
+          border: 1px solid #e2e7ef;
+          font-size: 12.5px;
+          line-height: 1.55;
+          color: #43536b;
         }
 
         .portal-guide-footer {
-          padding: 12px 20px;
-          border-top: 1px solid #e2e8f0;
-          background: #f8fafc;
+          padding: 14px 22px;
+          border-top: 1px solid #e2e7ef;
+          background: #f6f8fb;
           display: flex;
           align-items: center;
           justify-content: flex-end;
           flex-shrink: 0;
         }
         .portal-guide-done-btn {
-          background: #0e3868;
+          background: #0d3460;
           color: #ffffff;
-          border: 1px solid #0e3868;
-          border-radius: 6px;
-          padding: 8px 18px;
-          font-size: 13px;
+          border: none;
+          border-radius: 8px;
+          padding: 9px 20px;
+          font: inherit;
+          font-size: 13.5px;
           font-weight: 600;
           cursor: pointer;
+          transition: background 0.15s ease;
         }
-        .portal-guide-done-btn:hover { background: #144e8c; }
+        .portal-guide-done-btn:hover { background: #144985; }
         @media (max-width: 640px) {
           .portal-guide-overlay { align-items: flex-end; padding: 0; }
           .portal-guide-panel {

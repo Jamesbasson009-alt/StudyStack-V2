@@ -14,9 +14,9 @@ export function GuidePage({ onNavigate }) {
     <div className="guide-root">
       <style>{`
         .guide-root {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          color: #0f172a;
-          background: #f8fafc;
+          font-family: var(--ss-font-body, 'Plus Jakarta Sans', sans-serif);
+          color: #0d1b2e;
+          background: #f6f8fb;
           min-height: 100vh;
           min-height: 100dvh;
           display: flex;
@@ -25,14 +25,17 @@ export function GuidePage({ onNavigate }) {
           overflow-x: hidden;
           -webkit-text-size-adjust: 100%;
         }
+        .guide-root, .guide-root *, .guide-root *::before, .guide-root *::after { box-sizing: border-box; }
 
         .guide-topbar {
           display: flex;
           align-items: center;
           justify-content: space-between;
-          padding: 18px clamp(16px, 4vw, 48px);
-          background: #ffffff;
-          border-bottom: 1px solid #e2e8f0;
+          padding: 14px clamp(16px, 4vw, 48px);
+          background: rgba(255, 255, 255, 0.92);
+          -webkit-backdrop-filter: blur(10px);
+          backdrop-filter: blur(10px);
+          border-bottom: 1px solid #e2e7ef;
           position: sticky;
           top: 0;
           z-index: 10;
@@ -45,159 +48,180 @@ export function GuidePage({ onNavigate }) {
           background: none;
           border: none;
           font: inherit;
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 600;
-          color: #475569;
+          color: #43536b;
+          padding: 8px 10px;
+          margin-left: -10px;
+          border-radius: 8px;
+          text-decoration: none;
           cursor: pointer;
+          transition: color 0.15s ease, background 0.15s ease;
         }
-        .guide-back:hover { color: #0e3868; }
+        .guide-back:hover { color: #0d3460; background: #eff3f8; }
 
         .guide-brand {
           display: flex;
           align-items: center;
-          gap: 8px;
-          font-weight: 800;
-          font-size: 16px;
-          color: #0e3868;
+          gap: 9px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-weight: 700;
+          font-size: 17px;
+          letter-spacing: -0.025em;
+          color: #0d3460;
         }
         .guide-brand-logo {
-          width: 28px;
-          height: 28px;
+          width: 24px;
+          height: 24px;
           object-fit: contain;
         }
 
         .guide-content {
-          max-width: 800px;
+          max-width: 780px;
           margin: 0 auto;
-          padding: 48px clamp(16px, 4vw, 48px) 64px;
+          padding: 56px clamp(16px, 4vw, 48px) 72px;
           width: 100%;
-          box-sizing: border-box;
         }
 
-        .guide-pill {
-          display: inline-flex;
-          align-items: center;
-          background: #e0f2fe;
-          color: #0369a1;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 11px;
-          font-weight: 700;
-          padding: 4px 10px;
-          border-radius: 9999px;
-          margin-bottom: 16px;
-          text-transform: uppercase;
+        .guide-kicker {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: #1d5cd1;
+          margin-bottom: 12px;
         }
 
         .guide-title {
-          font-size: clamp(28px, 4vw, 38px);
-          font-weight: 800;
-          color: #0e3868;
-          line-height: 1.2;
-          margin-bottom: 16px;
-          letter-spacing: -0.02em;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(30px, 4.4vw, 42px);
+          font-weight: 700;
+          color: #0d1b2e;
+          line-height: 1.12;
+          margin: 0 0 14px;
+          letter-spacing: -0.03em;
+          text-wrap: balance;
         }
 
         .guide-subtitle {
-          font-size: 17px;
-          color: #475569;
-          margin-bottom: 36px;
+          font-size: 16.5px;
+          color: #43536b;
+          margin: 0 0 40px;
           line-height: 1.6;
+          max-width: 62ch;
         }
 
         .guide-steps-container {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-          margin-bottom: 40px;
+          background: #ffffff;
+          border: 1px solid #e2e7ef;
+          border-radius: 14px;
+          overflow: hidden;
+          margin-bottom: 28px;
         }
 
         .guide-step-card {
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
-          padding: 24px;
+          padding: 22px 26px;
           display: flex;
           gap: 18px;
-          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+          align-items: flex-start;
+          border-bottom: 1px solid #e2e7ef;
         }
+        .guide-step-card:last-child { border-bottom: none; }
 
         .guide-step-badge {
-          width: 36px;
-          height: 36px;
-          background: #0e3868;
-          color: #ffffff;
-          border-radius: 10px;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-variant-numeric: tabular-nums;
+          font-size: 13px;
           font-weight: 700;
-          font-size: 15px;
+          color: #0d3460;
+          background: #eff3f8;
+          width: 34px;
+          height: 34px;
+          border-radius: 8px;
           display: flex;
           align-items: center;
           justify-content: center;
           flex-shrink: 0;
         }
 
+        .guide-step-body { min-width: 0; }
         .guide-step-body h2 {
-          font-size: 17px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 18px;
           font-weight: 700;
-          color: #0f172a;
-          margin: 0 0 8px;
+          color: #0d1b2e;
+          margin: 0 0 6px;
+          letter-spacing: -0.015em;
         }
 
-        .guide-step-body p {
+        .guide-step-body p,
+        .guide-step-body div {
           font-size: 14.5px;
-          color: #475569;
+          color: #43536b;
           margin: 0;
-          line-height: 1.6;
+          line-height: 1.65;
         }
 
         .guide-step-body code {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 13px;
-          background: #eef2f7;
-          color: #0e3868;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 12.5px;
+          background: #eff3f8;
+          color: #0d3460;
           padding: 2px 6px;
-          border-radius: 4px;
+          border-radius: 5px;
         }
 
         .guide-step-body a {
-          color: #2563eb;
+          color: #1d5cd1;
           font-weight: 600;
           text-decoration: underline;
+          text-underline-offset: 2px;
         }
 
         .guide-note-box {
           background: #f0fdf4;
           border: 1px solid #bbf7d0;
-          border-radius: 10px;
-          padding: 18px 20px;
+          border-radius: 12px;
+          padding: 16px 20px;
           font-size: 14px;
           color: #166534;
           margin-bottom: 36px;
+          line-height: 1.6;
+        }
+        .guide-note-box code {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 12.5px;
+          background: rgba(255, 255, 255, 0.75);
+          color: #14532d;
+          padding: 1px 6px;
+          border-radius: 4px;
         }
 
         .guide-cta-card {
-          background: linear-gradient(135deg, #0e3868 0%, #1e3a8a 100%);
-          border-radius: 14px;
-          padding: 36px clamp(20px, 4vw, 36px);
+          background: #0d3460;
+          border-radius: 16px;
+          padding: 40px clamp(24px, 4vw, 44px);
           color: #ffffff;
           text-align: center;
           display: flex;
           flex-direction: column;
           align-items: center;
-          gap: 16px;
+          gap: 14px;
         }
 
         .guide-cta-title {
-          font-size: 22px;
-          font-weight: 800;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(22px, 3vw, 28px);
+          font-weight: 700;
+          letter-spacing: -0.025em;
           color: #ffffff;
           margin: 0;
         }
 
         .guide-cta-sub {
           font-size: 15px;
-          color: #bfdbfe;
-          max-width: 500px;
-          margin: 0;
+          color: rgba(255, 255, 255, 0.8);
+          max-width: 48ch;
+          margin: 0 0 6px;
         }
 
         .guide-cta-btn {
@@ -205,46 +229,45 @@ export function GuidePage({ onNavigate }) {
           align-items: center;
           gap: 8px;
           background: #ffffff;
-          color: #0e3868;
+          color: #0d3460;
           font-weight: 700;
-          font-size: 15px;
+          font-size: 14.5px;
           padding: 12px 24px;
-          border-radius: 8px;
+          border-radius: 9px;
           cursor: pointer;
-          transition: transform 0.15s ease;
+          text-decoration: none;
+          transition: transform 0.15s ease, background 0.15s ease;
           border: none;
         }
-        .guide-cta-btn:hover { transform: translateY(-2px); }
+        .guide-cta-btn:hover { background: #eff6ff; transform: translateY(-1px); }
 
         .guide-footer {
           padding: 24px clamp(16px, 4vw, 48px) calc(24px + env(safe-area-inset-bottom, 0px));
           text-align: center;
-          font-size: 13px;
-          color: #94a3b8;
-          border-top: 1px solid #e2e8f0;
+          font-size: 12.5px;
+          color: #64748b;
+          border-top: 1px solid #e2e7ef;
           background: #ffffff;
           margin-top: auto;
         }
 
         @media (max-width: 640px) {
           .guide-topbar { position: static; padding: 10px 16px; }
-          .guide-back { min-height: 44px; padding: 0 4px; }
-          .guide-content { padding: 28px 16px 48px; }
-          .guide-subtitle { font-size: 15.5px; margin-bottom: 24px; }
-          .guide-steps-container { gap: 12px; margin-bottom: 28px; }
+          .guide-back { min-height: 44px; padding: 0 6px; }
+          .guide-content { padding: 32px 16px 48px; }
+          .guide-subtitle { font-size: 15px; margin-bottom: 28px; }
           .guide-step-card { padding: 16px; gap: 12px; }
-          .guide-step-badge { width: 30px; height: 30px; font-size: 13.5px; border-radius: 8px; }
-          .guide-step-body h2 { font-size: 15.5px; }
+          .guide-step-badge { width: 30px; height: 30px; font-size: 12.5px; }
+          .guide-step-body h2 { font-size: 16px; }
           .guide-step-body p, .guide-step-body div { font-size: 14px; overflow-wrap: anywhere; }
-          .guide-cta-card { padding: 26px 18px; }
-          .guide-cta-title { font-size: 20px; }
+          .guide-cta-card { padding: 28px 18px; }
           .guide-cta-btn { width: 100%; justify-content: center; min-height: 48px; }
         }
       `}</style>
 
       <header className="guide-topbar">
         <NavLink view="landing" onNavigate={onNavigate} className="guide-back">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <polyline points="15 18 9 12 15 6"></polyline>
           </svg>
           Back to home
@@ -256,10 +279,10 @@ export function GuidePage({ onNavigate }) {
       </header>
 
       <main className="guide-content">
-        <span className="guide-pill">UP Portal Tutorial</span>
-        <h1 className="guide-title">How to Download Your UP Timetable PDF</h1>
+        <span className="guide-kicker">University of Pretoria portal walkthrough</span>
+        <h1 className="guide-title">How to download your UP timetable PDF</h1>
         <p className="guide-subtitle">
-          To generate a clash-free schedule with StudyStack, you need your official class timetable export from the University of Pretoria Student Portal. Follow these 5 steps to download it in under a minute.
+          To generate a clash-free schedule with StudyStack, export your official module timetable PDF from the UP Student Portal. It takes under a minute.
         </p>
 
         <div className="guide-steps-container">

@@ -73,9 +73,9 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
     <div className="confirm-root">
       <style>{`
         .confirm-root {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          color: #0f172a;
-          background: #ffffff;
+          font-family: var(--ss-font-body, 'Plus Jakarta Sans', sans-serif);
+          color: #0d1b2e;
+          background: #f6f8fb;
           position: fixed;
           inset: 0;
           overflow-y: auto;
@@ -83,16 +83,16 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
           flex-direction: column;
         }
         .confirm-bar {
-          background: #0e3868;
+          background: #0d3460;
           color: #ffffff;
           padding: 14px clamp(20px, 5vw, 56px);
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 11px;
         }
         .confirm-plate {
-          width: 40px;
-          height: 40px;
+          width: 34px;
+          height: 34px;
           background: #ffffff;
           border-radius: 8px;
           display: flex;
@@ -101,39 +101,38 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
           overflow: hidden;
           flex-shrink: 0;
         }
-        .confirm-plate img { width: 32px; height: 32px; object-fit: contain; display: block; }
-        .confirm-name { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-        .confirm-badge {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 10px;
+        .confirm-plate img { width: 26px; height: 26px; object-fit: contain; display: block; }
+        .confirm-name {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 18px;
           font-weight: 700;
-          padding: 2px 7px;
-          border-radius: 4px;
-          background: rgba(255, 255, 255, 0.16);
-          letter-spacing: 0.05em;
+          letter-spacing: -0.025em;
         }
         .confirm-main {
           flex: 1;
           display: flex;
-          padding: 24px clamp(20px, 5vw, 72px) 40px;
+          padding: 28px clamp(20px, 5vw, 72px) 48px;
         }
         .confirm-card {
           width: 100%;
-          max-width: 400px;
+          max-width: 440px;
           margin: auto;
-          padding: 24px 0;
+          background: #ffffff;
+          border: 1px solid #e2e7ef;
+          border-radius: 16px;
+          padding: 36px 32px;
         }
         .confirm-icon {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 56px;
-          height: 56px;
-          border-radius: 14px;
+          width: 52px;
+          height: 52px;
+          border-radius: 12px;
           border: 1px solid;
           margin-bottom: 22px;
         }
-        .confirm-icon[data-tone="checking"] { background: #eff6ff; border-color: #bfdbfe; color: #0e3868; }
+        .confirm-icon[data-tone="checking"] { background: #eff6ff; border-color: #bfdbfe; color: #0d3460; }
         .confirm-icon[data-tone="success"] { background: #f0fdf4; border-color: #86efac; color: #15803d; }
         .confirm-icon[data-tone="error"] { background: #fef2f2; border-color: #fecaca; color: #b91c1c; }
         .confirm-tick {
@@ -143,44 +142,46 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
         }
         @keyframes confirm-draw { from { stroke-dashoffset: 24; } }
         .confirm-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
           font-size: 28px;
-          font-weight: 800;
+          font-weight: 700;
           letter-spacing: -0.03em;
           line-height: 1.15;
-          color: #0e3868;
-          margin: 0 0 8px;
+          color: #0d1b2e;
+          margin: 0 0 10px;
         }
         .confirm-title:focus { outline: none; }
         .confirm-sub {
           font-size: 15px;
-          color: #475569;
-          line-height: 1.5;
+          color: #43536b;
+          line-height: 1.55;
           margin: 0 0 24px;
         }
         .confirm-hint {
           font-size: 13px;
           color: #64748b;
-          line-height: 1.5;
+          line-height: 1.55;
           margin: -10px 0 24px;
         }
         .confirm-action {
           width: 100%;
           height: 46px;
           border: none;
-          border-radius: 8px;
-          background: #0e3868;
+          border-radius: 9px;
+          background: #0d3460;
           color: #ffffff;
           font: inherit;
-          font-size: 15px;
+          font-size: 14.5px;
           font-weight: 600;
           cursor: pointer;
-          transition: background 0.12s ease;
+          transition: background 0.15s ease;
         }
-        .confirm-action:hover { background: #144e8c; }
-        .confirm-root button:focus-visible { outline: 2px solid #2563eb; outline-offset: 2px; }
+        .confirm-action:hover { background: #144985; }
+        .confirm-root button:focus-visible { outline: 2px solid #1d5cd1; outline-offset: 2px; }
         @media (max-width: 640px) {
           .confirm-bar { padding: 12px 16px; }
-          .confirm-main { padding: 20px 20px calc(32px + env(safe-area-inset-bottom, 0px)); }
+          .confirm-main { padding: 20px 16px calc(32px + env(safe-area-inset-bottom, 0px)); }
+          .confirm-card { padding: 28px 22px; }
           .confirm-title { font-size: 24px; }
           .confirm-action { min-height: 48px; }
         }
@@ -195,7 +196,6 @@ export function EmailConfirmedPage({ landing, onContinue, onSignIn }) {
           <img src="/studystack-mark.png" alt="" />
         </span>
         <span className="confirm-name">StudyStack</span>
-        <span className="confirm-badge">UP</span>
       </header>
 
       <main className="confirm-main">

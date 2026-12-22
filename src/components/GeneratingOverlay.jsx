@@ -38,7 +38,7 @@ export function GeneratingOverlay({ show, label }) {
             height: 32,
             borderRadius: '50%',
             border: '3px solid var(--bg-subtle, #e5e7eb)',
-            borderTopColor: '#0e3868',
+            borderTopColor: 'var(--ss-navy, #0d3460)',
             animation: 'generating-spin 0.7s linear infinite',
           }}
         />

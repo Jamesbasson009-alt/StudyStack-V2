@@ -2,6 +2,8 @@ import React, { Suspense, lazy, useEffect, useState } from 'react';
 import { PortalGuideModal } from '../components/PortalGuideModal.jsx';
 import { NavLink } from '../components/NavLink.jsx';
 import { useSeo } from '../lib/useSeo.js';
+import campusHeroImg from '../assets/images/campus_study_hero_1797915920305.jpg';
+import textbooksImg from '../assets/images/textbooks_desk_flatlay_1797915919348.jpg';
 
 const TimetableDemo = lazy(() => import('../components/TimetableDemo.jsx'));
 
@@ -262,28 +264,14 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
     <div className="landing-root">
       <PortalGuideModal open={showPortalGuide} onClose={() => setShowPortalGuide(false)} />
       <style>{`
-        body {
-          margin: 0;
-        }
-
-        /* Without border-box, width:100% plus padding makes sections wider than the screen on
-           phones, which pushes centred text off to the right. */
         .landing-root,
         .landing-root *,
         .landing-root *::before,
         .landing-root *::after { box-sizing: border-box; }
-        .landing-root { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
-        .landing-root button, .landing-root a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-        .landing-root img { max-width: 100%; }
-
-        :where(.landing-root) :where(h1, h2, h3, p) { margin: 0; }
-        .landing-root button { font-family: inherit; }
-        .landing-root :focus-visible { outline: 2px solid #2563eb; outline-offset: 3px; border-radius: 4px; }
-        .landing-root code { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; background: #e2e8f0; color: #0e3868; padding: 1px 6px; border-radius: 4px; }
 
         .landing-root {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          color: #0f172a;
+          font-family: var(--ss-font-body, 'Plus Jakarta Sans', sans-serif);
+          color: #0d1b2e;
           background: #ffffff;
           min-height: 100vh;
           min-height: 100dvh;
@@ -291,48 +279,92 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           flex-direction: column;
           line-height: 1.6;
           overflow-x: hidden;
+          -webkit-text-size-adjust: 100%;
+          text-size-adjust: 100%;
+        }
+        .landing-root button, .landing-root a { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+        .landing-root img { max-width: 100%; }
+        :where(.landing-root) :where(h1, h2, h3, p) { margin: 0; }
+        .landing-root button { font-family: inherit; }
+        .landing-root :focus-visible { outline: 2px solid #1d5cd1; outline-offset: 3px; border-radius: 6px; }
+        .landing-root code {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 0.88em;
+          background: #eff3f8;
+          color: #0d3460;
+          padding: 2px 6px;
+          border-radius: 5px;
         }
 
-        /* Nav Bar */
+        /* 3-zone sticky top bar */
         .landing-nav {
           position: sticky;
           top: 0;
           z-index: 50;
           background: rgba(255, 255, 255, 0.92);
-          -webkit-backdrop-filter: blur(10px);
-          backdrop-filter: blur(10px);
-          border-bottom: 1px solid #e2e8f0;
-          height: 68px;
+          -webkit-backdrop-filter: blur(12px);
+          backdrop-filter: blur(12px);
+          border-bottom: 1px solid #e2e7ef;
+          height: 64px;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          gap: 12px;
-          padding: 0 clamp(16px, 4vw, 48px);
+          gap: 32px;
+          padding: 0 clamp(20px, 4vw, 56px);
         }
 
         .landing-nav-brand {
           background: none;
           border: none;
           padding: 0;
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          cursor: pointer;
+          white-space: nowrap;
+          flex-shrink: 0;
+        }
+        .landing-nav-logo {
+          height: 28px;
+          width: 28px;
+          object-fit: contain;
+          display: block;
+        }
+        .landing-nav-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 19px;
+          font-weight: 700;
+          color: #0d3460;
+          letter-spacing: -0.03em;
+          white-space: nowrap;
+        }
+
+        .landing-nav-links {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 28px;
+        }
+        .landing-nav-link {
+          color: #43536b;
+          font-size: 14px;
+          font-weight: 500;
           text-decoration: none;
-          cursor: pointer;
-        }
-
-        .landing-nav-logo {
-          height: 38px;
-          width: auto;
-          object-fit: contain;
-        }
-
-        .landing-nav-title {
           white-space: nowrap;
-          font-size: 18px;
-          font-weight: 800;
-          color: #0e3868;
-          letter-spacing: -0.02em;
+          flex-shrink: 0;
+          padding: 4px 0;
+          border-bottom: 1.5px solid transparent;
+          transition: color 0.15s ease, border-color 0.15s ease;
+        }
+        .landing-nav-link:hover {
+          color: #0d3460;
+          border-bottom-color: #0d3460;
+        }
+        .landing-nav-link-btn {
+          background: none;
+          border: none;
+          border-bottom: 1.5px solid transparent;
+          font-family: inherit;
+          cursor: pointer;
         }
 
         .landing-nav-actions {
@@ -342,853 +374,803 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           flex-shrink: 0;
         }
         .landing-nav-cta-short { display: none; }
-
-        .landing-nav-links {
-          display: flex;
-          align-items: center;
-          gap: 28px;
-        }
-
-        .landing-nav-link {
-          color: #475569;
-          font-size: 14px;
-          font-weight: 500;
-          text-decoration: none;
-          transition: color 0.15s ease;
-        }
-
-        .landing-nav-link:hover {
-          color: #0e3868;
-        }
-
-        .landing-nav-link-btn {
-          background: none;
-          border: none;
-          padding: 0;
-          font-family: inherit;
-          cursor: pointer;
-        }
-
         .landing-nav-cta {
           display: inline-flex;
           align-items: center;
           gap: 8px;
-          background: #0e3868;
+          background: #0d3460;
           color: #ffffff;
-          font-size: 13px;
+          font-size: 13.5px;
           font-weight: 600;
-          padding: 8px 16px;
-          border-radius: 6px;
+          padding: 9px 18px;
+          border-radius: 8px;
           border: none;
           cursor: pointer;
-          transition: all 0.15s ease;
-          box-shadow: 0 1px 2px rgba(14, 56, 104, 0.15);
+          white-space: nowrap;
+          flex-shrink: 0;
+          transition: background 0.15s ease, transform 0.15s ease;
         }
-
-        .landing-nav-cta:hover {
-          background: #144e8c;
-          transform: translateY(-1px);
-          box-shadow: 0 4px 12px rgba(14, 56, 104, 0.2);
-        }
-
-        /* Hero Section */
-        .landing-hero {
-          position: relative;
-          padding: 72px 24px 80px;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          text-align: center;
-          background: radial-gradient(circle at 50% 20%, #eff6ff 0%, #ffffff 70%);
-          border-bottom: 1px solid #e2e8f0;
-        }
-
-        .hero-pill-badge {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          text-align: left;
-          background: #e0f2fe;
-          border: 1px solid #bae6fd;
-          color: #0369a1;
-          font-size: 12px;
-          font-weight: 600;
-          padding: 6px 14px;
-          border-radius: 9999px;
-          margin-bottom: 28px;
-          max-width: 100%;
-          line-height: 1.4;
-          box-shadow: 0 1px 3px rgba(3, 105, 161, 0.08);
-        }
-        .hero-pill-badge svg { flex-shrink: 0; }
-
-        .hero-logo-showcase {
-          margin-bottom: 36px;
-          display: flex;
-          justify-content: center;
-          max-width: 100%;
-        }
-
-        .hero-main-logo {
-          max-width: min(320px, 100%);
-          height: auto;
-          filter: drop-shadow(0 10px 25px rgba(14, 56, 104, 0.12));
-          transition: transform 0.3s ease;
-        }
-
-        .hero-main-logo:hover {
-          transform: scale(1.02);
-        }
-
-        .hero-headline {
-          font-size: clamp(32px, 5.5vw, 56px);
-          font-weight: 800;
-          line-height: 1.15;
-          letter-spacing: -0.03em;
-          color: #0e3868;
-          max-width: 820px;
-          margin: 0 0 24px;
-          text-wrap: balance;
-        }
-
-        .hero-subhead {
-          font-size: clamp(16px, 2vw, 19px);
-          color: #475569;
-          max-width: 680px;
-          margin: 0 0 44px;
-          line-height: 1.6;
-          text-wrap: pretty;
-        }
-
-        /* Central Action Button */
-        .hero-cta-box {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 18px;
-          margin-bottom: 56px;
-        }
-
-        .hero-primary-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 12px;
-          background: #0e3868;
-          color: #ffffff;
-          font-size: 18px;
-          font-weight: 700;
-          padding: 18px 38px;
-          border-radius: 10px;
-          border: none;
-          cursor: pointer;
-          transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-          box-shadow: 0 10px 25px -3px rgba(14, 56, 104, 0.35), 0 4px 6px -2px rgba(14, 56, 104, 0.1);
-        }
-
-        .hero-primary-btn:hover {
-          background: #144e8c;
-          transform: translateY(-2px);
-          box-shadow: 0 16px 32px -4px rgba(14, 56, 104, 0.45), 0 6px 10px -3px rgba(14, 56, 104, 0.15);
-        }
-
-        .hero-primary-btn:active {
-          transform: translateY(0);
-        }
-
-        .hero-btn-arrow {
-          transition: transform 0.2s ease;
-        }
-
-        .hero-primary-btn:hover .hero-btn-arrow {
-          transform: translateX(4px);
-        }
-
-        .hero-secondary-btn {
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          background: #ffffff;
-          color: #0e3868;
-          font-size: 15px;
-          font-weight: 600;
-          padding: 12px 26px;
-          border-radius: 10px;
-          border: 1px solid #cbd5e1;
-          cursor: pointer;
-          transition: all 0.15s ease;
-        }
-        .hero-secondary-btn:hover {
-          border-color: #0e3868;
-          background: #f8fafc;
-        }
-
-        .hero-trust-row {
-          display: flex;
-          align-items: center;
-          gap: 14px;
-          flex-wrap: wrap;
-          justify-content: center;
-          font-size: 13px;
-          color: #64748b;
-        }
-
-        .hero-trust-item {
-          display: inline-flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        .hero-trust-check {
-          color: #16a34a;
-          display: inline-flex;
-        }
-
-        .hero-trust-dot {
-          color: #cbd5e1;
-        }
-
-        /* Feature Cards (Preferences) */
-        .hero-preference-grid {
-          display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(210px, 100%), 1fr));
-          gap: 16px;
-          max-width: 960px;
-          width: 100%;
-          margin-top: 10px;
-          text-align: left;
-          scroll-margin-top: 84px;
-        }
-
-        .pref-preview-card {
-          font: inherit;
-          color: inherit;
-          text-align: left;
-          cursor: pointer;
-          background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 10px;
-          padding: 16px 18px;
-          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-          transition: all 0.2s ease;
-        }
-
-        .pref-preview-card:hover {
-          border-color: #93c5fd;
-          transform: translateY(-2px);
-          box-shadow: 0 8px 20px rgba(14, 56, 104, 0.08);
-        }
-
-        .pref-icon-header {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          margin-bottom: 6px;
-        }
-
-        .pref-icon {
-          color: #2563eb;
-          display: inline-flex;
-        }
-
-        .pref-title {
-          font-size: 14px;
-          font-weight: 700;
-          color: #0e3868;
-        }
-
-        .pref-desc {
-          font-size: 13px;
-          color: #64748b;
-          line-height: 1.45;
-        }
-
-        .pref-link {
-          display: inline-block;
-          margin-top: 10px;
-          font-size: 12px;
-          font-weight: 600;
-          color: #2563eb;
-        }
+        .landing-nav-cta:hover { background: #144985; transform: translateY(-1px); }
 
         .landing-nav-menu-btn {
           display: none;
-          background: none;
-          border: 1px solid #cbd5e1;
+          background: #ffffff;
+          border: 1px solid #cbd3e1;
           border-radius: 8px;
           width: 44px;
           height: 44px;
           flex-shrink: 0;
           align-items: center;
           justify-content: center;
-          color: #0e3868;
+          color: #0d3460;
           cursor: pointer;
         }
-
-        /* Overlays the page instead of pushing it down. */
         .landing-mobile-menu {
           position: fixed;
-          top: 68px;
+          top: 64px;
           left: 0;
           right: 0;
           z-index: 49;
-          max-height: calc(100vh - 68px);
-          max-height: calc(100dvh - 68px);
+          max-height: calc(100dvh - 64px);
           overflow-y: auto;
           overscroll-behavior: contain;
           background: #ffffff;
-          border-bottom: 1px solid #e2e8f0;
-          box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
-          padding: 4px clamp(16px, 4vw, 48px) 12px;
+          border-bottom: 1px solid #e2e7ef;
+          box-shadow: 0 18px 36px rgba(13, 27, 46, 0.12);
+          padding: 6px clamp(16px, 4vw, 48px) calc(16px + env(safe-area-inset-bottom, 0px));
           display: flex;
           flex-direction: column;
         }
         .landing-menu-backdrop {
           position: fixed;
-          inset: 68px 0 0 0;
+          inset: 64px 0 0 0;
           z-index: 48;
-          background: rgba(15, 23, 42, 0.35);
+          background: rgba(13, 27, 46, 0.35);
         }
-        .landing-mobile-menu a:last-child, .landing-mobile-menu button:last-child { border-bottom: none; }
-
-        .landing-mobile-menu a, .landing-mobile-menu button {
+        .landing-mobile-menu a,
+        .landing-mobile-menu button {
           display: flex;
           align-items: center;
           width: 100%;
           min-height: 48px;
           background: none;
           border: none;
+          border-bottom: 1px solid #eff3f8;
           text-align: left;
           padding: 12px 0;
-          font-size: 15px;
+          font-size: 15.5px;
           font-weight: 600;
-          color: #0e3868;
+          color: #0d1b2e;
           text-decoration: none;
-          border-bottom: 1px solid #f1f5f9;
           cursor: pointer;
         }
+        .landing-mobile-menu a:last-child,
+        .landing-mobile-menu button:last-child { border-bottom: none; }
 
-        .faq-chevron {
-          flex-shrink: 0;
-          margin-left: 12px;
-          color: #0e3868;
-          transition: transform 0.2s ease;
+        /* Hero: asymmetric 2-column split + full-width preference strip */
+        .landing-hero {
+          background: #f6f8fb;
+          border-bottom: 1px solid #e2e7ef;
+          padding: 56px clamp(20px, 4vw, 56px) 0;
         }
-        .faq-chevron.is-open { transform: rotate(180deg); }
+        .hero-inner {
+          max-width: 1220px;
+          margin: 0 auto;
+        }
+        .hero-split {
+          display: grid;
+          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+          gap: clamp(32px, 5vw, 64px);
+          align-items: stretch;
+          padding-bottom: 52px;
+        }
+        .hero-copy-col {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          align-items: flex-start;
+        }
+        .hero-kicker {
+          font-size: 13.5px;
+          font-weight: 600;
+          color: #1d5cd1;
+          margin-bottom: 18px;
+        }
+        .hero-headline {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(2.4rem, 4.5vw, 3.65rem);
+          font-weight: 700;
+          line-height: 1.06;
+          letter-spacing: -0.035em;
+          color: #0d1b2e;
+          margin-bottom: 20px;
+          text-wrap: balance;
+        }
+        .hero-subhead {
+          font-size: clamp(15.5px, 1.5vw, 17.5px);
+          color: #43536b;
+          max-width: 52ch;
+          line-height: 1.62;
+          margin-bottom: 32px;
+          text-wrap: pretty;
+        }
+        .hero-cta-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 14px 20px;
+          margin-bottom: 28px;
+        }
+        .hero-primary-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 10px;
+          background: #0d3460;
+          color: #ffffff;
+          font-size: 15.5px;
+          font-weight: 600;
+          padding: 14px 28px;
+          border-radius: 10px;
+          border: none;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background 0.16s ease, transform 0.16s ease;
+        }
+        .hero-primary-btn:hover { background: #144985; transform: translateY(-1px); }
+        .hero-btn-arrow { transition: transform 0.16s ease; }
+        .hero-primary-btn:hover .hero-btn-arrow { transform: translateX(3px); }
 
-        .footer-action-btn {
+        .hero-secondary-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          color: #0d3460;
+          font-size: 14.5px;
+          font-weight: 600;
+          text-decoration: none;
+          padding: 10px 4px;
+          border-bottom: 1.5px solid #cbd3e1;
+          white-space: nowrap;
+          transition: border-color 0.15s ease, color 0.15s ease;
+        }
+        .hero-secondary-link:hover { color: #1d5cd1; border-bottom-color: #1d5cd1; }
+
+        .hero-trust-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 6px 12px;
+          font-size: 13px;
+          color: #64748b;
+        }
+        .hero-trust-sep { color: #cbd3e1; }
+
+        .hero-media-col {
+          display: flex;
+          align-items: stretch;
+        }
+        .hero-photo-frame {
+          position: relative;
+          width: 100%;
+          min-height: 360px;
+          border-radius: 18px;
+          overflow: hidden;
+          background: linear-gradient(135deg, #0d3460 0%, #1d5cd1 100%);
+          border: 1px solid #d7dfe9;
+        }
+        .hero-photo-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        /* Full-width 4-column preference strip sitting below the split */
+        .hero-preference-strip {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          border-top: 1px solid #e2e7ef;
+          background: #ffffff;
+          margin: 0 calc(-1 * clamp(20px, 4vw, 56px));
+          padding: 0 clamp(20px, 4vw, 56px);
+        }
+        .pref-preview-card {
+          font: inherit;
+          color: inherit;
+          text-align: left;
+          cursor: pointer;
           background: transparent;
           border: none;
-          padding: 0;
-          color: #60a5fa;
-          cursor: pointer;
-          font-size: 14px;
-          font-weight: 600;
+          border-right: 1px solid #e2e7ef;
+          padding: 24px 24px 26px;
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+          transition: background 0.15s ease;
         }
-        .footer-action-btn:hover { color: #93c5fd; }
+        .pref-preview-card:first-child { padding-left: 0; }
+        .pref-preview-card:last-child { border-right: none; padding-right: 0; }
+        .pref-preview-card:hover { background: #f6f8fb; }
+        .pref-icon-row {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          color: #0d3460;
+        }
+        .pref-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 16px;
+          font-weight: 700;
+          color: #0d1b2e;
+          letter-spacing: -0.015em;
+        }
+        .pref-desc {
+          font-size: 13.5px;
+          color: #43536b;
+          line-height: 1.5;
+        }
+        .pref-link {
+          margin-top: auto;
+          padding-top: 4px;
+          font-size: 12.5px;
+          font-weight: 600;
+          color: #1d5cd1;
+        }
 
-        .features-panel { background: #f8fafc; border-radius: 20px; max-width: 1180px; }
-
-        /* Section Container */
+        /* Sections */
         .landing-section {
-          padding: 80px 24px;
-          max-width: 1100px;
+          padding: 84px clamp(20px, 4vw, 56px);
+          max-width: 1220px;
           margin: 0 auto;
           width: 100%;
-          scroll-margin-top: 84px;
+          scroll-margin-top: 76px;
         }
-
-        .section-header-center {
+        .section-band-subtle {
+          background: #f6f8fb;
+          border-top: 1px solid #e2e7ef;
+          border-bottom: 1px solid #e2e7ef;
+        }
+        .section-head {
+          max-width: 640px;
+          margin-bottom: 44px;
+        }
+        .section-head-center {
           text-align: center;
-          margin-bottom: 56px;
+          max-width: 640px;
+          margin: 0 auto 44px;
         }
-
-        .section-tag {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 11px;
-          font-weight: 700;
-          color: #2563eb;
-          text-transform: uppercase;
-          letter-spacing: 0.08em;
+        .section-kicker {
+          display: block;
+          font-size: 13px;
+          font-weight: 600;
+          color: #1d5cd1;
           margin-bottom: 10px;
-          display: inline-block;
         }
-
         .section-title {
-          font-size: clamp(26px, 3.5vw, 36px);
-          font-weight: 800;
-          color: #0e3868;
-          letter-spacing: -0.02em;
-          margin-bottom: 14px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(28px, 3.4vw, 40px);
+          font-weight: 700;
+          color: #0d1b2e;
+          letter-spacing: -0.03em;
+          line-height: 1.12;
+          margin-bottom: 12px;
+          text-wrap: balance;
         }
-
         .section-desc {
           font-size: 16px;
-          color: #64748b;
-          max-width: 600px;
-          margin: 0 auto;
+          color: #43536b;
+          line-height: 1.6;
         }
 
-        /* Steps Row */
-        .steps-grid {
+        /* Hairline numbered steps (no nested boxed cards) */
+        .steps-row {
           display: grid;
-          grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-          gap: 28px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          border-top: 1px solid #e2e7ef;
         }
-
-        .step-card {
-          background: #f8fafc;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
-          padding: 32px 24px;
-          position: relative;
+        .step-item {
+          padding: 32px 32px 12px 0;
           display: flex;
           flex-direction: column;
-          gap: 14px;
-          transition: border-color 0.2s ease;
+          gap: 10px;
         }
-
-        .step-card:hover {
-          border-color: #94a3b8;
-          background: #ffffff;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        .step-item + .step-item {
+          padding-left: 32px;
+          border-left: 1px solid #e2e7ef;
         }
-
-        .step-num-pill {
-          width: 38px;
-          height: 38px;
-          border-radius: 10px;
-          background: #0e3868;
-          color: #ffffff;
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 15px;
+        .step-item:last-child { padding-right: 0; }
+        .step-num {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-variant-numeric: tabular-nums;
+          font-size: 13px;
           font-weight: 700;
-          display: flex;
-          align-items: center;
-          justify-content: center;
+          color: #1d5cd1;
         }
-
         .step-heading {
-          font-size: 18px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 20px;
           font-weight: 700;
-          color: #0f172a;
+          color: #0d1b2e;
+          letter-spacing: -0.02em;
         }
-
-        .step-text, .feature-desc, .faq-answer { overflow-wrap: anywhere; }
         .step-text {
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.5;
+          font-size: 14.5px;
+          color: #43536b;
+          line-height: 1.6;
+          overflow-wrap: anywhere;
         }
 
-        /* Features Grid */
-        .features-grid {
+        /* Asymmetric Bento Grid for capabilities */
+        .bento-grid {
           display: grid;
-          grid-template-columns: repeat(3, 1fr);
-          gap: 24px;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 18px;
         }
-        @media (max-width: 960px) {
-          .features-grid { grid-template-columns: repeat(2, 1fr); }
-        }
-        @media (max-width: 620px) {
-          .features-grid { grid-template-columns: 1fr; }
-        }
-
-        .feature-box {
+        .bento-card {
           background: #ffffff;
-          border: 1px solid #e2e8f0;
-          border-radius: 12px;
+          border: 1px solid #e2e7ef;
+          border-radius: 14px;
           padding: 28px;
-          box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-          transition: all 0.2s ease;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
         }
-
-        .feature-box:hover {
-          transform: translateY(-3px);
-          border-color: #bfdbfe;
-          box-shadow: 0 12px 28px rgba(14, 56, 104, 0.08);
+        .bento-span-2 { grid-column: span 2; }
+        .bento-card-dark {
+          background: #0d3460;
+          border-color: #0d3460;
+          color: #ffffff;
         }
-
-        .feature-icon-wrapper {
-          width: 44px;
-          height: 44px;
+        .bento-card-dark .feature-title { color: #ffffff; }
+        .bento-card-dark .feature-desc { color: rgba(255, 255, 255, 0.82); }
+        .bento-card-dark .feature-icon-wrap {
+          background: rgba(255, 255, 255, 0.12);
+          color: #ffffff;
+          border-color: rgba(255, 255, 255, 0.18);
+        }
+        .feature-icon-wrap {
+          width: 40px;
+          height: 40px;
           border-radius: 10px;
-          background: #eff6ff;
-          border: 1px solid #dbeafe;
+          background: #eff3f8;
+          border: 1px solid #e2e7ef;
           display: flex;
           align-items: center;
           justify-content: center;
-          color: #2563eb;
-          margin-bottom: 16px;
-        }
-
-        .feature-title {
-          font-size: 17px;
-          font-weight: 700;
-          color: #0e3868;
-          margin-bottom: 8px;
-        }
-
-        .feature-desc {
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.55;
-        }
-
-        /* Banner CTA */
-        .banner-cta-container {
-          background: linear-gradient(135deg, #0e3868 0%, #172554 100%);
-          border-radius: 0;
-          padding: 72px clamp(20px, 4vw, 48px);
-          text-align: center;
-          color: #ffffff;
-          margin: 0;
-          width: 100%;
-          max-width: none;
-          box-sizing: border-box;
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 20px;
-        }
-
-        .banner-logo-mark {
-          height: 64px;
-          width: auto;
-          object-fit: contain;
+          color: #0d3460;
           margin-bottom: 4px;
         }
-
-        .banner-headline {
-          font-size: clamp(24px, 3.5vw, 36px);
-          font-weight: 800;
-          letter-spacing: -0.02em;
-          max-width: 600px;
-        }
-
-        .banner-subhead {
-          font-size: 16px;
-          color: #93c5fd;
-          max-width: 520px;
-          line-height: 1.5;
-        }
-
-        .banner-btn {
-          background: #ffffff;
-          color: #0e3868;
-          font-size: 16px;
+        .feature-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 19px;
           font-weight: 700;
-          padding: 14px 32px;
-          border-radius: 8px;
-          border: none;
-          cursor: pointer;
-          transition: all 0.15s ease;
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+          color: #0d1b2e;
+          letter-spacing: -0.02em;
+        }
+        .feature-desc {
+          font-size: 14.5px;
+          color: #43536b;
+          line-height: 1.6;
+          max-width: 56ch;
+        }
+
+        /* Friends showcase band */
+        .friends-panel {
+          background: #0d1b2e;
+          color: #ffffff;
+          border-radius: 18px;
+          padding: clamp(32px, 5vw, 56px);
+          display: flex;
+          flex-direction: column;
+          gap: 36px;
+        }
+        .friends-panel-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: flex-end;
+          gap: 24px;
+          flex-wrap: wrap;
+        }
+        .friends-panel .section-kicker { color: #7db4ff; }
+        .friends-panel .section-title { color: #ffffff; margin-bottom: 10px; }
+        .friends-panel .section-desc { color: rgba(255, 255, 255, 0.78); max-width: 56ch; }
+        .friends-cta-btn {
           display: inline-flex;
           align-items: center;
           gap: 8px;
+          background: #ffffff;
+          color: #0d1b2e;
+          font-size: 14.5px;
+          font-weight: 700;
+          padding: 13px 24px;
+          border-radius: 9px;
+          border: none;
+          cursor: pointer;
+          white-space: nowrap;
+          transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .friends-cta-btn:hover { background: #eff6ff; transform: translateY(-1px); }
+        .friends-pillars {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 28px;
+          padding-top: 28px;
+          border-top: 1px solid rgba(255, 255, 255, 0.14);
+        }
+        .friends-pillar h3 {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 18px;
+          font-weight: 700;
+          color: #ffffff;
+          margin-bottom: 8px;
+          letter-spacing: -0.015em;
+        }
+        .friends-pillar p {
+          font-size: 14px;
+          color: rgba(255, 255, 255, 0.76);
+          line-height: 1.6;
         }
 
-        .banner-btn:hover {
-          background: #eff6ff;
-          transform: scale(1.03);
-          box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+        /* Textbook Marketplace split */
+        .market-split {
+          display: grid;
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+          gap: clamp(32px, 5vw, 64px);
+          align-items: stretch;
+        }
+        .market-photo-frame {
+          border-radius: 16px;
+          overflow: hidden;
+          border: 1px solid #e2e7ef;
+          background: #eff3f8;
+          min-height: 320px;
+        }
+        .market-photo-frame img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+        .market-copy {
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 20px;
+        }
+        .market-list {
+          display: flex;
+          flex-direction: column;
+          border-top: 1px solid #e2e7ef;
+          margin-top: 4px;
+        }
+        .market-list-item {
+          padding: 16px 0;
+          border-bottom: 1px solid #e2e7ef;
+          display: grid;
+          grid-template-columns: 32px 1fr;
+          gap: 12px;
+          align-items: flex-start;
+        }
+        .market-list-num {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 12px;
+          font-weight: 700;
+          color: #1d5cd1;
+          padding-top: 3px;
+        }
+        .market-list-item h3 {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 16.5px;
+          font-weight: 700;
+          color: #0d1b2e;
+          margin-bottom: 3px;
+        }
+        .market-list-item p {
+          font-size: 14px;
+          color: #43536b;
+          line-height: 1.55;
+        }
+        .market-cta-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          gap: 14px 22px;
+          margin-top: 4px;
+        }
+        .market-cta-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          background: #0d3460;
+          color: #ffffff;
+          font-size: 14.5px;
+          font-weight: 600;
+          padding: 13px 24px;
+          border-radius: 9px;
+          border: none;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background 0.15s ease;
+        }
+        .market-cta-btn:hover { background: #144985; }
+        .market-cta-link {
+          font-size: 14px;
+          font-weight: 600;
+          color: #1d5cd1;
+          text-decoration: none;
+        }
+        .market-cta-link:hover { text-decoration: underline; }
+
+        /* FAQ Accordion (clean hairline list) */
+        .faq-accordion {
+          max-width: 820px;
+          margin: 0 auto;
+          border-top: 1px solid #e2e7ef;
+        }
+        .faq-item {
+          border-bottom: 1px solid #e2e7ef;
+        }
+        .faq-question-btn {
+          width: 100%;
+          padding: 20px 0;
+          background: transparent;
+          border: none;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 17.5px;
+          font-weight: 600;
+          color: #0d1b2e;
+          text-align: left;
+          cursor: pointer;
+          transition: color 0.15s ease;
+        }
+        .faq-question-btn:hover { color: #0d3460; }
+        .faq-chevron {
+          flex-shrink: 0;
+          color: #64748b;
+          transition: transform 0.2s ease;
+        }
+        .faq-chevron.is-open { transform: rotate(180deg); color: #0d3460; }
+        .faq-answer {
+          padding: 0 0 22px;
+          font-size: 15px;
+          color: #43536b;
+          line-height: 1.65;
+          max-width: 68ch;
+          overflow-wrap: anywhere;
         }
 
+        /* Closing CTA banner */
+        .banner-cta-container {
+          background: #0d3460;
+          color: #ffffff;
+          padding: 76px clamp(20px, 4vw, 56px);
+          text-align: center;
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          gap: 18px;
+        }
+        .banner-headline {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(28px, 3.6vw, 40px);
+          font-weight: 700;
+          letter-spacing: -0.03em;
+          line-height: 1.12;
+          max-width: 18ch;
+          text-wrap: balance;
+        }
+        .banner-subhead {
+          font-size: 16px;
+          color: rgba(255, 255, 255, 0.8);
+          max-width: 50ch;
+          line-height: 1.6;
+        }
         .banner-btn-row {
           display: flex;
           flex-wrap: wrap;
           justify-content: center;
           gap: 12px;
+          margin-top: 6px;
         }
+        .banner-btn {
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 8px;
+          background: #ffffff;
+          color: #0d3460;
+          font-size: 15px;
+          font-weight: 700;
+          padding: 13px 26px;
+          border-radius: 9px;
+          border: 1px solid #ffffff;
+          text-decoration: none;
+          cursor: pointer;
+          transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .banner-btn:hover { background: #eff6ff; transform: translateY(-1px); }
         .banner-btn-outline {
           background: transparent;
           color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.5);
-          box-shadow: none;
+          border-color: rgba(255, 255, 255, 0.4);
         }
-        .banner-btn-outline:hover {
-          background: rgba(255, 255, 255, 0.1);
-          box-shadow: none;
-        }
+        .banner-btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
 
-        /* Textbook marketplace section */
-        .market-cta-row {
-          display: flex;
-          flex-direction: column;
-          align-items: center;
-          gap: 14px;
-          margin-top: 40px;
-        }
-        .market-cta-btn {
-          display: inline-flex;
-          align-items: center;
-          gap: 10px;
-          background: #0e3868;
-          color: #ffffff;
-          font-size: 15px;
-          font-weight: 700;
-          padding: 14px 30px;
-          border-radius: 10px;
-          border: none;
-          cursor: pointer;
-          transition: background 0.15s ease;
-        }
-        .market-cta-btn:hover { background: #144e8c; }
-        .market-cta-link {
-          background: none;
-          border: none;
-          font-family: inherit;
-          font-size: 14px;
-          font-weight: 600;
-          color: #2563eb;
-          cursor: pointer;
-        }
-        .market-cta-link:hover { text-decoration: underline; }
-
-        /* FAQ Accordion */
-        .faq-accordion {
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-          max-width: 780px;
-          margin: 0 auto;
-        }
-
-        .faq-item {
-          border: 1px solid #e2e8f0;
-          border-radius: 8px;
-          background: #ffffff;
-          overflow: hidden;
-          transition: border-color 0.15s ease;
-        }
-
-        .faq-item:hover {
-          border-color: #cbd5e1;
-        }
-
-        .faq-question-btn {
-          width: 100%;
-          padding: 18px 20px;
-          background: transparent;
-          border: none;
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          font-size: 15px;
-          font-weight: 600;
-          color: #0f172a;
-          text-align: left;
-          cursor: pointer;
-          min-height: 48px;
-          gap: 12px;
-        }
-
-        .faq-question-btn:hover {
-          color: #0e3868;
-        }
-
-        .faq-answer {
-          padding: 0 20px 18px;
-          font-size: 14px;
-          color: #64748b;
-          line-height: 1.6;
-        }
-
-        /* Footer */
+        /* Quiet Footer */
         .landing-footer {
-          background: #0f172a;
-          color: #94a3b8;
-          padding: 48px clamp(16px, 4vw, 48px) 36px;
-          border-top: 1px solid #1e293b;
+          background: #0d1b2e;
+          color: rgba(255, 255, 255, 0.65);
+          padding: 52px clamp(20px, 4vw, 56px) calc(40px + env(safe-area-inset-bottom, 0px));
         }
-
         .footer-content {
-          max-width: 1100px;
+          max-width: 1220px;
           margin: 0 auto;
           display: flex;
           flex-direction: column;
           gap: 32px;
         }
-
         .footer-top-row {
           display: flex;
           justify-content: space-between;
           align-items: flex-start;
           flex-wrap: wrap;
-          gap: 24px;
+          gap: 28px;
         }
-
         .footer-brand-block {
           display: flex;
           flex-direction: column;
           gap: 10px;
-          max-width: 360px;
+          max-width: 340px;
         }
-
         .footer-logo-row {
           display: flex;
           align-items: center;
           gap: 10px;
         }
-
-        .footer-logo-img {
-          height: 32px;
-          width: auto;
-          object-fit: contain;
-        }
-
+        .footer-logo-img { height: 28px; width: auto; object-fit: contain; }
         .footer-brand-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
           font-size: 18px;
-          font-weight: 800;
+          font-weight: 700;
           color: #ffffff;
+          letter-spacing: -0.02em;
         }
-
         .footer-brand-desc {
-          font-size: 13px;
-          color: #64748b;
-          line-height: 1.5;
+          font-size: 13.5px;
+          color: rgba(255, 255, 255, 0.58);
+          line-height: 1.55;
         }
-
         .footer-links-row {
           display: flex;
-          gap: 32px;
+          gap: 14px 28px;
           flex-wrap: wrap;
+          align-items: center;
         }
-
         .footer-link-item {
-          color: #cbd5e1;
+          color: rgba(255, 255, 255, 0.78);
           font-size: 14px;
           text-decoration: none;
           transition: color 0.15s ease;
         }
-
-        .footer-link-item:hover {
-          color: #ffffff;
+        .footer-link-item:hover { color: #ffffff; }
+        .footer-action-btn {
+          background: transparent;
+          border: none;
+          padding: 0;
+          color: #7db4ff;
+          cursor: pointer;
+          font-size: 14px;
+          font-weight: 600;
+          text-decoration: none;
         }
-
+        .footer-action-btn:hover { color: #b2d3ff; }
         .footer-legal-row {
           display: flex;
           align-items: center;
           gap: 10px;
         }
-
         .footer-legal-link {
           background: none;
           border: none;
           padding: 0;
           font: inherit;
-          font-size: 12px;
-          color: #94a3b8;
+          font-size: 12.5px;
+          color: rgba(255, 255, 255, 0.6);
           cursor: pointer;
-          transition: color 0.15s ease;
+          text-decoration: none;
         }
-
-        .footer-legal-link:hover {
-          color: #ffffff;
-          text-decoration: underline;
-        }
-
-        .footer-legal-sep {
-          color: #334155;
-          font-size: 12px;
-        }
-
+        .footer-legal-link:hover { color: #ffffff; text-decoration: underline; }
         .footer-disclaimer-card {
           padding-top: 24px;
-          border-top: 1px solid #1e293b;
+          border-top: 1px solid rgba(255, 255, 255, 0.12);
           display: flex;
           justify-content: space-between;
           align-items: center;
           flex-wrap: wrap;
-          gap: 14px;
-          font-size: 12px;
-          color: #64748b;
+          gap: 12px;
+          font-size: 12.5px;
+          color: rgba(255, 255, 255, 0.5);
         }
 
+        /* Responsive */
         @media (min-width: 769px) {
           .landing-mobile-menu, .landing-menu-backdrop { display: none; }
         }
-
+        @media (max-width: 980px) {
+          .hero-split { grid-template-columns: 1fr; padding-bottom: 40px; }
+          .hero-photo-frame { min-height: 280px; max-height: 360px; }
+          .hero-preference-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .pref-preview-card { padding: 20px; border-bottom: 1px solid #e2e7ef; }
+          .pref-preview-card:nth-child(2n) { border-right: none; }
+          .pref-preview-card:first-child { padding-left: 20px; }
+          .pref-preview-card:last-child { padding-right: 20px; }
+          .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+          .bento-span-2 { grid-column: span 2; }
+          .friends-pillars { grid-template-columns: 1fr; gap: 20px; }
+          .market-split { grid-template-columns: 1fr; }
+          .market-photo-frame { min-height: 240px; max-height: 320px; }
+        }
         @media (max-width: 768px) {
+          .landing-nav { gap: 12px; padding: 0 16px; }
           .landing-nav-links { display: none; }
-          .landing-nav-menu-btn { display: inline-flex; min-width: 44px; min-height: 44px; }
+          .landing-nav-menu-btn { display: inline-flex; }
           .landing-nav-cta { min-height: 44px; padding: 8px 14px; }
           .landing-nav-cta-full { display: none; }
           .landing-nav-cta-short { display: inline; }
-          .landing-mobile-menu { padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
 
-          .landing-hero { padding: 36px 20px 56px; }
-          .hero-pill-badge {
-            justify-content: center;
-            text-align: center;
-            border-radius: 14px;
-            padding: 8px 14px;
-            margin-bottom: 22px;
-          }
-          .hero-logo-showcase { margin-bottom: 24px; }
-          .hero-main-logo { max-width: min(260px, 100%); }
-          .hero-headline { margin-bottom: 18px; }
-          .hero-subhead { margin-bottom: 32px; }
-          .hero-cta-box { width: 100%; max-width: 420px; margin-bottom: 40px; }
-          .hero-primary-btn { width: 100%; padding: 16px 20px; font-size: 16px; min-height: 52px; }
-          .hero-secondary-btn { width: 100%; min-height: 48px; }
-          .hero-trust-row { flex-direction: column; gap: 8px; }
-          .hero-trust-dot { display: none; }
-          .hero-preference-grid { grid-template-columns: 1fr 1fr; }
+          .landing-hero { padding: 36px 16px 0; }
+          .hero-preference-strip { margin: 0 -16px; padding: 0; }
+          .hero-cta-row { width: 100%; }
+          .hero-primary-btn { width: 100%; min-height: 50px; }
+          .hero-secondary-link { min-height: 44px; }
 
-          .landing-section { padding: 52px 18px; }
-          .section-header-center { margin-bottom: 32px; }
-          .features-panel { border-radius: 0; }
-          .step-card { padding: 24px 18px; }
-          .feature-box { padding: 22px 18px; }
+          .landing-section { padding: 56px 16px; }
+          .section-head, .section-head-center { margin-bottom: 32px; }
+          .steps-row { grid-template-columns: 1fr; }
+          .step-item { padding: 24px 0; border-left: none !important; border-bottom: 1px solid #e2e7ef; }
+          .step-item:last-child { border-bottom: none; }
+          .step-item + .step-item { padding-left: 0; }
 
-          .market-cta-row { width: 100%; }
-          .market-cta-btn { width: 100%; max-width: 360px; justify-content: center; min-height: 48px; }
-          .market-cta-link { min-height: 44px; padding: 8px 12px; display: inline-flex; align-items: center; }
-          .faq-question-btn { padding: 16px; min-height: 52px; }
-          .faq-answer { padding: 0 16px 16px; }
+          .bento-grid { grid-template-columns: 1fr; }
+          .bento-span-2 { grid-column: span 1; }
+          .bento-card { padding: 22px 20px; }
 
-          .banner-cta-container { padding: 52px 20px; }
+          .friends-panel { padding: 28px 20px; border-radius: 14px; }
+          .friends-cta-btn { width: 100%; justify-content: center; min-height: 48px; }
+
+          .market-cta-btn { width: 100%; justify-content: center; min-height: 48px; }
+          .market-cta-link { min-height: 44px; display: inline-flex; align-items: center; }
+
+          .faq-question-btn { font-size: 16px; min-height: 52px; padding: 16px 0; }
+
+          .banner-cta-container { padding: 56px 16px; }
           .banner-btn-row { flex-direction: column; width: 100%; max-width: 360px; }
-          .banner-btn { width: 100%; justify-content: center; min-height: 48px; }
+          .banner-btn { width: 100%; min-height: 48px; }
 
-          .landing-footer { padding-top: 40px; padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px)); }
           .footer-top-row { flex-direction: column; }
-          .footer-links-row { gap: 8px 24px; }
-          .footer-link-item, .footer-action-btn { min-height: 40px; display: inline-flex; align-items: center; padding: 4px 0; }
-          .footer-legal-link { min-height: 40px; display: inline-flex; align-items: center; padding: 4px 2px; }
-          .footer-disclaimer-card { flex-direction: column; align-items: flex-start; gap: 10px; }
+          .footer-link-item, .footer-action-btn, .footer-legal-link { min-height: 40px; display: inline-flex; align-items: center; }
+          .footer-disclaimer-card { flex-direction: column; align-items: flex-start; }
         }
-
         @media (max-width: 520px) {
-          .hero-preference-grid { grid-template-columns: 1fr; }
+          .hero-preference-strip { grid-template-columns: 1fr; }
+          .pref-preview-card { border-right: none; padding: 18px 16px !important; }
         }
-
-        @media (max-width: 380px) {
-          .landing-nav { gap: 8px; }
-          .landing-nav-logo { height: 32px; }
-          .landing-nav-title { font-size: 16px; }
-          .landing-nav-cta svg { display: none; }
-          .hero-primary-btn { font-size: 15px; padding: 15px 16px; gap: 8px; }
-          .hero-btn-arrow { display: none; }
-        }
-
-        /* Hover lifts get "stuck" after a tap on touch screens. */
         @media (hover: none) {
-          .pref-preview-card:hover, .feature-box:hover, .hero-primary-btn:hover,
-          .landing-nav-cta:hover, .banner-btn:hover { transform: none; }
+          .landing-nav-cta:hover, .hero-primary-btn:hover, .friends-cta-btn:hover, .banner-btn:hover { transform: none; }
         }
-
         @media (prefers-reduced-motion: reduce) {
           .landing-root *, .landing-root *::before, .landing-root *::after { transition: none !important; }
         }
       `}</style>
 
-      {/* Top Navbar */}
+      {/* 3-Zone Top Bar */}
       <nav className="landing-nav">
-        <button type="button" className="landing-nav-brand" onClick={() => scrollToY(0)} aria-label="Back to top">
+        <button type="button" className="landing-nav-brand" onClick={() => scrollToY(0)} aria-label="StudyStack home">
           <img src="/studystack-mark.png" alt="" className="landing-nav-logo" />
           <span className="landing-nav-title">StudyStack</span>
         </button>
@@ -1198,20 +1180,15 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           <a href="#how-it-works" className="landing-nav-link" onClick={handleNavClick('how-it-works')}>How it works</a>
           <a href="#features" className="landing-nav-link" onClick={handleNavClick('features')}>Features</a>
           <a href="#friends" className="landing-nav-link" onClick={handleNavClick('friends')}>Friends</a>
-          <a href="#faq" className="landing-nav-link" onClick={handleNavClick('faq')}>FAQ</a>
-          <NavLink
-            view="books"
-            className="landing-nav-link landing-nav-link-btn"
-            onNavigate={onNavigate}
-          >
-            Textbook Market
+          <NavLink view="books" className="landing-nav-link landing-nav-link-btn" onNavigate={onNavigate}>
+            Textbooks
           </NavLink>
         </div>
 
         <div className="landing-nav-actions">
-          <button className="landing-nav-cta" onClick={onLaunchGenerator}>
-            <span className="landing-nav-cta-full">Open Generator</span>
-            <span className="landing-nav-cta-short">Generate</span>
+          <button type="button" className="landing-nav-cta" onClick={onLaunchGenerator}>
+            <span className="landing-nav-cta-full">Open generator</span>
+            <span className="landing-nav-cta-short">Start</span>
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
@@ -1226,8 +1203,10 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             aria-controls="landing-mobile-menu"
             onClick={() => setMenuOpen((o) => !o)}
           >
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" aria-hidden="true">
-              {menuOpen ? (<><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></>) : (<><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></>)}
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              {menuOpen
+                ? (<><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></>)
+                : (<><line x1="4" y1="7" x2="20" y2="7" /><line x1="4" y1="12" x2="20" y2="12" /><line x1="4" y1="17" x2="20" y2="17" /></>)}
             </svg>
           </button>
         </div>
@@ -1241,127 +1220,108 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           <a href="#features" onClick={handleNavClick('features')}>Features</a>
           <a href="#friends" onClick={handleNavClick('friends')}>Friends</a>
           <a href="#faq" onClick={handleNavClick('faq')}>FAQ</a>
-          <NavLink view="books" onNavigate={(v) => { setMenuOpen(false); onNavigate?.(v); }}>Textbook Market</NavLink>
+          <NavLink view="books" onNavigate={(v) => { setMenuOpen(false); onNavigate?.(v); }}>Textbooks</NavLink>
         </div>
       )}
 
       {/* Hero Section */}
       <section className="landing-hero">
-        <div className="hero-pill-badge">
-          <IconZap size={14} />
-          <span>Built for UP students · Your timetable stays in your browser</span>
-        </div>
+        <div className="hero-inner">
+          <div className="hero-split">
+            <div className="hero-copy-col">
+              <span className="hero-kicker">University of Pretoria (Tuks) timetable planner</span>
+              <h1 className="hero-headline">
+                Build a clash-free UP timetable in seconds.
+              </h1>
+              <p className="hero-subhead">
+                Upload your official <code>UP_MOD_XLS</code> PDF from the student portal. StudyStack tests lecture, practical, and tutorial combinations to give you a clean weekly schedule built around how you want your week to run.
+              </p>
 
-        <div className="hero-logo-showcase">
-          <img
-            src="/studystack-logo-cropped.png"
-            decoding="async"
-            fetchpriority="high"
-            width="320"
-            height="320"
-            alt="StudyStack – UP timetable generator logo"
-            className="hero-main-logo"
-          />
-        </div>
+              <div className="hero-cta-row">
+                <button type="button" className="hero-primary-btn" onClick={onLaunchGenerator}>
+                  <span>Generate timetable</span>
+                  <svg className="hero-btn-arrow" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <line x1="5" y1="12" x2="19" y2="12"></line>
+                    <polyline points="12 5 19 12 12 19"></polyline>
+                  </svg>
+                </button>
+                <NavLink view="books" className="hero-secondary-link" onNavigate={onNavigate}>
+                  Browse textbooks
+                </NavLink>
+              </div>
 
-        <h1 className="hero-headline">
-          UP Timetable Generator: <span style={{ whiteSpace: 'nowrap' }}>clash-free</span> schedules in seconds
-        </h1>
+              <div className="hero-trust-row">
+                <span>UP student email sign-in</span>
+                <span className="hero-trust-sep" aria-hidden="true">·</span>
+                <span>Raw PDF parsed in your browser</span>
+                <span className="hero-trust-sep" aria-hidden="true">·</span>
+                <span>Landscape A4 PDF export</span>
+              </div>
+            </div>
 
-        <p className="hero-subhead">
-          Upload your official University of Pretoria (Tuks) module timetable PDF. StudyStack automatically tests lecture,
-          practical, and tutorial combinations to find zero-clash schedules tailored to your lifestyle.
-          Then pick up the textbooks for your modules from other UP students.
-        </p>
-
-        {/* Central Hero Call to Action Button */}
-        <div className="hero-cta-box">
-          <button
-            className="hero-primary-btn"
-            onClick={onLaunchGenerator}
-          >
-            <IconZap size={18} />
-            <span>Generate Your Timetable</span>
-            <svg className="hero-btn-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </button>
-
-          <NavLink
-            view="books"
-            className="hero-secondary-btn"
-            onNavigate={onNavigate}
-          >
-            <IconBook size={16} />
-            <span>Browse UP Textbooks</span>
-          </NavLink>
-
-          <div className="hero-trust-row">
-            <span className="hero-trust-item">
-              <span className="hero-trust-check"><IconCheck /></span> Sign in with your UP student email
-            </span>
-            <span className="hero-trust-dot">•</span>
-            <span className="hero-trust-item">
-              <span className="hero-trust-check"><IconCheck /></span> Raw PDF parsed in your browser
-            </span>
-            <span className="hero-trust-dot">•</span>
-            <span className="hero-trust-item">
-              <span className="hero-trust-check"><IconCheck /></span> Instant UP_MOD_XLS parsing
-            </span>
+            <div className="hero-media-col">
+              <div className="hero-photo-frame">
+                <img
+                  src={campusHeroImg}
+                  alt="University of Pretoria sandstone courtyard and modern glass library surrounded by jacaranda trees"
+                  referrerPolicy="no-referrer"
+                  fetchpriority="high"
+                  decoding="async"
+                />
+              </div>
+            </div>
           </div>
-        </div>
 
-        {/* 4 Schedule Optimization Preferences Preview */}
-        <div id="preferences" className="hero-preference-grid">
-          <button type="button" className="pref-preview-card" onClick={() => openDemoFor('morning')}>
-            <div className="pref-icon-header">
-              <span className="pref-icon"><IconSunrise /></span>
-              <h3 className="pref-title">Morning Schedule</h3>
-            </div>
-            <p className="pref-desc">Prioritizes earlier classes so you finish early and free up afternoons.</p>
-            <span className="pref-link">See it in the demo →</span>
-          </button>
+          <div id="preferences" className="hero-preference-strip">
+            <button type="button" className="pref-preview-card" onClick={() => openDemoFor('morning')}>
+              <div className="pref-icon-row">
+                <IconSunrise size={17} />
+                <h3 className="pref-title">Morning classes</h3>
+              </div>
+              <p className="pref-desc">Finish earlier each day and keep your afternoons wide open.</p>
+              <span className="pref-link">Preview in demo →</span>
+            </button>
 
-          <button type="button" className="pref-preview-card" onClick={() => openDemoFor('afternoon')}>
-            <div className="pref-icon-header">
-              <span className="pref-icon"><IconSunset /></span>
-              <h3 className="pref-title">Afternoon Schedule</h3>
-            </div>
-            <p className="pref-desc">Schedules classes later in the day for late risers and commuters.</p>
-            <span className="pref-link">See it in the demo →</span>
-          </button>
+            <button type="button" className="pref-preview-card" onClick={() => openDemoFor('afternoon')}>
+              <div className="pref-icon-row">
+                <IconSunset size={17} />
+                <h3 className="pref-title">Afternoon start</h3>
+              </div>
+              <p className="pref-desc">Push sessions later for calmer mornings and easier commutes.</p>
+              <span className="pref-link">Preview in demo →</span>
+            </button>
 
-          <button type="button" className="pref-preview-card" onClick={() => openDemoFor('freeday')}>
-            <div className="pref-icon-header">
-              <span className="pref-icon"><IconCalendar /></span>
-              <h3 className="pref-title">Free Day Maximizer</h3>
-            </div>
-            <p className="pref-desc">Concentrates sessions into fewer days to unlock entire weekdays with 0 classes.</p>
-            <span className="pref-link">See it in the demo →</span>
-          </button>
+            <button type="button" className="pref-preview-card" onClick={() => openDemoFor('freeday')}>
+              <div className="pref-icon-row">
+                <IconCalendar size={17} />
+                <h3 className="pref-title">Free day</h3>
+              </div>
+              <p className="pref-desc">Pack classes together to open an entire weekday with zero lectures.</p>
+              <span className="pref-link">Preview in demo →</span>
+            </button>
 
-          <button type="button" className="pref-preview-card" onClick={() => openDemoFor('earlyfriday')}>
-            <div className="pref-icon-header">
-              <span className="pref-icon"><IconFastForward /></span>
-              <h3 className="pref-title">Early Friday</h3>
-            </div>
-            <p className="pref-desc">Finishes your Friday schedule early so your weekend starts ahead of time.</p>
-            <span className="pref-link">See it in the demo →</span>
-          </button>
+            <button type="button" className="pref-preview-card" onClick={() => openDemoFor('earlyfriday')}>
+              <div className="pref-icon-row">
+                <IconFastForward size={17} />
+                <h3 className="pref-title">Early Friday</h3>
+              </div>
+              <p className="pref-desc">Wrap up Friday sessions sooner so your weekend starts earlier.</p>
+              <span className="pref-link">Preview in demo →</span>
+            </button>
+          </div>
         </div>
       </section>
 
-      {/* Live demo */}
-      <section id="demo" className="landing-section" style={{ paddingTop: 40 }}>
-        <div className="section-header-center">
-          <span className="section-tag">Live Demo</span>
-          <h2 className="section-title">See It Work</h2>
+      {/* Live Demo */}
+      <section id="demo" className="landing-section">
+        <div className="section-head-center">
+          <span className="section-kicker">Interactive preview</span>
+          <h2 className="section-title">See how each preference reshapes your week</h2>
           <p className="section-desc">
-            Pick a preference and flick through the options. Each one produces a genuinely different week, and every schedule is clash-free.
+            Switch between Morning, Afternoon, Free day, and Early Friday on a real sample semester. Every option is clash-free.
           </p>
         </div>
-        <Suspense fallback={<div style={{ minHeight: 400 }} />}>
+        <Suspense fallback={<div style={{ minHeight: 380 }} />}>
           <TimetableDemo
             onLaunchGenerator={onLaunchGenerator}
             preference={demoPref}
@@ -1370,257 +1330,247 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         </Suspense>
       </section>
 
-      {/* How it works Section */}
-      <section id="how-it-works" className="landing-section">
-        <div className="section-header-center">
-          <span className="section-tag">Simple 3-Step Process</span>
-          <h2 className="section-title">How StudyStack Works</h2>
+      {/* How it works */}
+      <section id="how-it-works" className="section-band-subtle">
+        <div className="landing-section">
+          <div className="section-head">
+            <span className="section-kicker">How it works</span>
+            <h2 className="section-title">From portal PDF to printed schedule in three steps</h2>
+            <p className="section-desc">
+              No manual data entry or cross-referencing overlapping tables in a spreadsheet.
+            </p>
+          </div>
+
+          <div className="steps-row">
+            <div className="step-item">
+              <span className="step-num">01</span>
+              <h3 className="step-heading">Export from the UP Portal</h3>
+              <p className="step-text">
+                Download your official module timetable PDF from Student Centre (filename starts with <code>UP_MOD_XLS</code>).
+              </p>
+            </div>
+
+            <div className="step-item">
+              <span className="step-num">02</span>
+              <h3 className="step-heading">Choose modules and style</h3>
+              <p className="step-text">
+                Select your Semester 1 or 2 modules, allow group mixing where needed, and pick your preferred schedule goal.
+              </p>
+            </div>
+
+            <div className="step-item">
+              <span className="step-num">03</span>
+              <h3 className="step-heading">Export or share with friends</h3>
+              <p className="step-text">
+                Download a crisp landscape A4 PDF, export raw CSV data, or send a link or QR code to line up free gaps with friends.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Asymmetric Bento Features */}
+      <section id="features" className="landing-section">
+        <div className="section-head">
+          <span className="section-kicker">Built for UP registration</span>
+          <h2 className="section-title">Every detail tailored to Tuks timetables</h2>
           <p className="section-desc">
-            Skip hours of cross-referencing conflicting PDF tables. Let our backtracking algorithm solve your schedule.
+            Designed specifically around the official UP module timetable layout, multi-lab practicals, and group rules.
           </p>
         </div>
 
-        <div className="steps-grid">
-          <div className="step-card">
-            <div className="step-num-pill">01</div>
-            <h3 className="step-heading">Download your UP PDF</h3>
-            <p className="step-text">
-              Log into your UP student portal and export your official module timetable PDF (file name begins with <code>UP_MOD_XLS</code>).
+        <div className="bento-grid">
+          <div className="bento-card bento-span-2 bento-card-dark">
+            <div className="feature-icon-wrap"><IconCpu size={19} /></div>
+            <h3 className="feature-title">Smart clash-free solver</h3>
+            <p className="feature-desc">
+              Tests lecture, practical, and tutorial combinations across your modules to find schedules with zero overlapping minutes — and ranks them around your preferred mornings, afternoons, free days, or early Fridays.
             </p>
           </div>
 
-          <div className="step-card">
-            <div className="step-num-pill">02</div>
-            <h3 className="step-heading">Pick Modules & Preference</h3>
-            <p className="step-text">
-              Pick your enrolled modules for Semester 1 or 2, and select your preferred schedule style (Morning, Afternoon, Free Day, Early Friday).
+          <div className="bento-card">
+            <div className="feature-icon-wrap"><IconLock size={19} /></div>
+            <h3 className="feature-title">Private in your browser</h3>
+            <p className="feature-desc">
+              Your raw PDF is read locally on your device and never uploaded. No ad networks or analytics trackers.
             </p>
           </div>
 
-          <div className="step-card">
-            <div className="step-num-pill">03</div>
-            <h3 className="step-heading">Export Clash-Free Schedule</h3>
-            <p className="step-text">
-              View your clean interactive timetable grid, inspect room assignments, and export a high-resolution landscape PDF ready to print.
+          <div className="bento-card">
+            <div className="feature-icon-wrap"><IconShuffle size={19} /></div>
+            <h3 className="feature-title">Lock or mix groups</h3>
+            <p className="feature-desc">
+              Want to attend a specific practical with a friend? Switch any group manually and see clashes recalculate instantly.
+            </p>
+          </div>
+
+          <div className="bento-card">
+            <div className="feature-icon-wrap"><IconUpload size={19} /></div>
+            <h3 className="feature-title">Direct PDF reading</h3>
+            <p className="feature-desc">
+              Merges parallel lab venues automatically and recognizes year, semester, and quarter module codes.
+            </p>
+          </div>
+
+          <div className="bento-card">
+            <div className="feature-icon-wrap"><IconPrinter size={19} /></div>
+            <h3 className="feature-title">Sharp vector PDF & CSV</h3>
+            <p className="feature-desc">
+              Generates a clean, printable landscape A4 PDF straight from your schedule data so nothing ever gets cut off.
             </p>
           </div>
         </div>
       </section>
 
-      {/* Features Section */}
-      <section id="features" className="landing-section features-panel">
-        <div className="section-header-center">
-          <span className="section-tag">Engineered for Students</span>
-          <h2 className="section-title">Everything You Need to Ace Registration</h2>
-          <p className="section-desc">
-            Built specifically around the University of Pretoria's unique timetable format.
-          </p>
-        </div>
-
-        <div className="features-grid">
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconUpload /></div>
-            <h3 className="feature-title">100% Automated PDF Parsing</h3>
-            <p className="feature-desc">
-              No manual typing. Directly reads complex UP column layouts, merging multi-lab practicals and detecting period slots.
-            </p>
+      {/* Friends & Free Time Showcase */}
+      <section id="friends" className="landing-section" style={{ paddingTop: 12 }}>
+        <div className="friends-panel">
+          <div className="friends-panel-head">
+            <div>
+              <span className="section-kicker">Friends & free time</span>
+              <h2 className="section-title">Line up lunch breaks and classes with friends</h2>
+              <p className="section-desc">
+                Share a link or scannable QR code. StudyStack highlights mutual free windows, shared classes, and quick WhatsApp meetup invites.
+              </p>
+            </div>
+            <button type="button" className="friends-cta-btn" onClick={onLaunchGenerator}>
+              <IconUsers size={17} />
+              <span>Open Friends in generator</span>
+            </button>
           </div>
 
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconCpu /></div>
-            <h3 className="feature-title">Constraint Satisfaction Solver</h3>
-            <p className="feature-desc">
-              Backtracking search tests hundreds of group arrangements across Lectures, Practicals, and Tutorials to ensure zero overlapping periods.
-            </p>
-          </div>
-
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconLock /></div>
-            <h3 className="feature-title">Private by Design</h3>
-            <p className="feature-desc">
-              Your raw PDF is parsed directly in your browser and never uploaded. Saved schedules stay private to your account, and no advertising or analytics trackers are used.
-            </p>
-          </div>
-
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconShuffle /></div>
-            <h3 className="feature-title">Custom Group Overrides</h3>
-            <p className="feature-desc">
-              Want a specific practical group with friends? Lock individual group codes for any activity and see updated clashes live.
-            </p>
-          </div>
-
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconPrinter /></div>
-            <h3 className="feature-title">Crisp PDF & CSV Export</h3>
-            <p className="feature-desc">
-              Download your schedule formatted specifically for A4 landscape printing, or export raw CSV data to import into spreadsheets.
-            </p>
-          </div>
-
-          <div className="feature-box">
-            <div className="feature-icon-wrapper"><IconSearch /></div>
-            <h3 className="feature-title">Session & Venue Inspector</h3>
-            <p className="feature-desc">
-              Click any class block in the grid to view venue details, campus locations, activity designations, and period numbers.
-            </p>
+          <div className="friends-pillars">
+            <div className="friends-pillar">
+              <h3>Shared free windows</h3>
+              <p>Filter by day and minimum gap length to immediately see when everyone in your group is free on campus.</p>
+            </div>
+            <div className="friends-pillar">
+              <h3>Weekly overlap grid</h3>
+              <p>Scan Monday to Friday at a glance, tap any slot to see who is free or in class, and save favourite friend groups.</p>
+            </div>
+            <div className="friends-pillar">
+              <h3>Same modules & swaps</h3>
+              <p>Spot lectures you share right now, and see which group switch puts you and a friend in the same class.</p>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Friends & Free Time Section */}
-      <section id="friends" className="landing-section">
-        <div className="section-header-center">
-          <span className="section-tag">Friends & Free Time</span>
-          <h2 className="section-title">Compare Timetables & Sit Together in Class</h2>
-          <p className="section-desc">
-            Share your timetable with friends with a single link. StudyStack calculates when you're all free,
-            finds shared lectures, and spots group swap opportunities.
-          </p>
-        </div>
-
-        <div className="steps-grid">
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconZap size={20} /></div>
-            <h3 className="step-heading">Instant Best Times Matching</h3>
-            <p className="step-text">
-              See automatically ranked free windows across the week. Filter by 30-minute, 1-hour, or 2-hour gaps so you can coordinate campus lunches and study sessions effortlessly.
-            </p>
-          </div>
-
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconCalendar size={20} /></div>
-            <h3 className="step-heading">Interactive 5-Day Heatmap</h3>
-            <p className="step-text">
-              View a visual weekly heat track comparing everyone's busy blocks. Tap any period to inspect who is free, who is busy, and what module they are in.
-            </p>
-          </div>
-
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconUsers size={20} /></div>
-            <h3 className="step-heading">Shared Classes & Group Swaps</h3>
-            <p className="step-text">
-              Spot mutual lectures, practicals, and tutorials you share. If you're enrolled in different groups for the same module, StudyStack recommends which group to switch into so you can attend together.
-            </p>
-          </div>
-        </div>
-
-        <div className="market-cta-row" style={{ marginTop: 36 }}>
-          <button type="button" className="market-cta-btn" onClick={onLaunchGenerator}>
-            <IconUsers size={18} />
-            <span>Try Friends Sharing in Generator</span>
-          </button>
-        </div>
-      </section>
-
-      {/* Textbook Marketplace Section */}
+      {/* Textbook Marketplace Split */}
       <section id="textbooks" className="landing-section">
-        <div className="section-header-center">
-          <span className="section-tag">Textbook Marketplace</span>
-          <h2 className="section-title">Buy and Sell Textbooks with Other UP Students</h2>
-          <p className="section-desc">
-            Got your timetable sorted? Find last semester's prescribed books second-hand, or sell the ones
-            you no longer need.
-          </p>
-        </div>
-
-        <div className="steps-grid">
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconSearch /></div>
-            <h3 className="step-heading">Search by module code</h3>
-            <p className="step-text">
-              Type a module like <code>COS 132</code> and see who is selling the prescribed book, with its
-              edition, condition and price. Browsing is open to everyone.
-            </p>
+        <div className="market-split">
+          <div className="market-photo-frame">
+            <img
+              src={textbooksImg}
+              alt="Neatly stacked university hardcover textbooks beside a notebook and laptop on a pale oak desk"
+              referrerPolicy="no-referrer"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
 
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconMail /></div>
-            <h3 className="step-heading">Request the seller's contact</h3>
-            <p className="step-text">
-              Found a match? Send a short request with your name and how to reach you. The seller reviews it
-              and approves or declines.
-            </p>
-          </div>
+          <div className="market-copy">
+            <div>
+              <span className="section-kicker">Textbook marketplace</span>
+              <h2 className="section-title">Buy and sell textbooks with other UP students</h2>
+              <p className="section-desc">
+                Once your timetable is set, pick up last semester’s prescribed books second-hand or pass yours on to another Tuks student.
+              </p>
+            </div>
 
-          <div className="step-card">
-            <div className="feature-icon-wrapper" style={{ marginBottom: 0 }}><IconLock /></div>
-            <h3 className="step-heading">Contact shared only once approved</h3>
-            <p className="step-text">
-              Sellers' email or WhatsApp stays hidden until they say yes, so you choose who gets your details.
-              Then arrange a hand-over on campus.
-            </p>
-          </div>
-        </div>
+            <div className="market-list">
+              <div className="market-list-item">
+                <span className="market-list-num">01</span>
+                <div>
+                  <h3>Search by module code</h3>
+                  <p>Filter by codes like <code>COS 132</code> to compare editions, condition, and ZAR pricing.</p>
+                </div>
+              </div>
+              <div className="market-list-item">
+                <span className="market-list-num">02</span>
+                <div>
+                  <h3>Request contact details</h3>
+                  <p>Send a short request to the seller. Their email or WhatsApp stays private until they approve.</p>
+                </div>
+              </div>
+              <div className="market-list-item">
+                <span className="market-list-num">03</span>
+                <div>
+                  <h3>Meet on campus</h3>
+                  <p>Agree on a hand-over point around Hatfield or your faculty with zero middleman fees.</p>
+                </div>
+              </div>
+            </div>
 
-        <div className="market-cta-row">
-          <NavLink view="books" onNavigate={onNavigate} className="market-cta-btn">
-            <IconBook size={18} />
-            <span>Browse Textbooks</span>
-          </NavLink>
-          <NavLink view="books" onNavigate={onNavigate} className="market-cta-link">
-            Have a book to sell? List it in a minute →
-          </NavLink>
+            <div className="market-cta-row">
+              <NavLink view="books" onNavigate={onNavigate} className="market-cta-btn">
+                <IconBook size={17} />
+                <span>Browse textbooks</span>
+              </NavLink>
+              <NavLink view="books" onNavigate={onNavigate} className="market-cta-link">
+                Sell a book in a minute →
+              </NavLink>
+            </div>
+          </div>
         </div>
       </section>
 
       {/* FAQ Section */}
-      <section id="faq" className="landing-section">
-        <div className="section-header-center">
-          <span className="section-tag">Frequently Asked Questions</span>
-          <h2 className="section-title">Got Questions? We've Got Answers</h2>
-          <p className="section-desc">
-            Quick answers about using StudyStack for your UP timetable.
-          </p>
-        </div>
+      <section id="faq" className="section-band-subtle">
+        <div className="landing-section">
+          <div className="section-head-center">
+            <span className="section-kicker">FAQ</span>
+            <h2 className="section-title">Common questions</h2>
+            <p className="section-desc">
+              Quick answers on exporting your PDF, privacy, and sharing schedules.
+            </p>
+          </div>
 
-        <div className="faq-accordion">
-          {faqs.map((faq, idx) => {
-            const isOpen = activeFaq === idx;
-            return (
-              <div key={idx} className="faq-item">
-                <button
-                  type="button"
-                  id={`faq-q-${idx}`}
-                  className="faq-question-btn"
-                  aria-expanded={isOpen}
-                  aria-controls={`faq-a-${idx}`}
-                  onClick={() => setActiveFaq(isOpen ? null : idx)}
-                >
-                  <span>{faq.q}</span>
-                  <svg className={`faq-chevron${isOpen ? ' is-open' : ''}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                    <polyline points="6 9 12 15 18 9"></polyline>
-                  </svg>
-                </button>
-                <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`} className="faq-answer" hidden={!isOpen}>
-                  {faq.a}
+          <div className="faq-accordion">
+            {faqs.map((faq, idx) => {
+              const isOpen = activeFaq === idx;
+              return (
+                <div key={idx} className="faq-item">
+                  <button
+                    type="button"
+                    id={`faq-q-${idx}`}
+                    className="faq-question-btn"
+                    aria-expanded={isOpen}
+                    aria-controls={`faq-a-${idx}`}
+                    onClick={() => setActiveFaq(isOpen ? null : idx)}
+                  >
+                    <span>{faq.q}</span>
+                    <svg className={`faq-chevron${isOpen ? ' is-open' : ''}`} width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                      <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                  </button>
+                  <div id={`faq-a-${idx}`} role="region" aria-labelledby={`faq-q-${idx}`} className="faq-answer" hidden={!isOpen}>
+                    {faq.a}
+                  </div>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Call to action Banner */}
+      {/* Closing CTA Banner */}
       <div className="banner-cta-container">
-        <img src="/studystack-mark.png" alt="" className="banner-logo-mark" loading="lazy" decoding="async" />
-        <h2 className="banner-headline">Ready to generate your conflict-free timetable?</h2>
+        <h2 className="banner-headline">Ready to sort out your semester?</h2>
         <p className="banner-subhead">
-          Join UP students who build their class schedules in seconds, then find the textbooks to match.
+          Upload your UP timetable PDF and get a clash-free weekly schedule in seconds.
         </p>
         <div className="banner-btn-row">
-          <button className="banner-btn" onClick={onLaunchGenerator}>
-            <IconZap size={18} />
-            <span>Launch Timetable Generator</span>
+          <button type="button" className="banner-btn" onClick={onLaunchGenerator}>
+            <span>Open generator</span>
           </button>
           <NavLink view="books" onNavigate={onNavigate} className="banner-btn banner-btn-outline">
-            <IconBook size={18} />
-            <span>Browse Textbooks</span>
+            <span>Browse textbooks</span>
           </NavLink>
         </div>
       </div>
 
-      {/* Footer */}
+      {/* Quiet Footer */}
       <footer className="landing-footer">
         <div className="footer-content">
           <div className="footer-top-row">
@@ -1630,7 +1580,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
                 <span className="footer-brand-title">StudyStack</span>
               </div>
               <p className="footer-brand-desc">
-                Fast, private, clash-free timetable generator and student textbook marketplace for University of Pretoria (Tuks) students.
+                Clash-free timetable generator and second-hand textbook marketplace for University of Pretoria students.
               </p>
             </div>
 
@@ -1639,13 +1589,12 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
               <a href="#how-it-works" className="footer-link-item" onClick={handleNavClick('how-it-works')}>How it works</a>
               <a href="#features" className="footer-link-item" onClick={handleNavClick('features')}>Features</a>
               <a href="#friends" className="footer-link-item" onClick={handleNavClick('friends')}>Friends</a>
-              <a href="#textbooks" className="footer-link-item" onClick={handleNavClick('textbooks')}>Textbooks</a>
               <a href="#faq" className="footer-link-item" onClick={handleNavClick('faq')}>FAQ</a>
               <NavLink view="books" onNavigate={onNavigate} className="footer-action-btn">
-                Browse Textbooks →
+                Textbooks →
               </NavLink>
               <button type="button" className="footer-action-btn" onClick={onLaunchGenerator}>
-                Open Generator →
+                Open generator →
               </button>
             </div>
           </div>
@@ -1654,7 +1603,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             <NavLink view="terms" onNavigate={onNavigate} className="footer-legal-link">
               Terms of Service
             </NavLink>
-            <span className="footer-legal-sep" aria-hidden="true">·</span>
+            <span aria-hidden="true">·</span>
             <NavLink view="privacy" onNavigate={onNavigate} className="footer-legal-link">
               Privacy Policy
             </NavLink>

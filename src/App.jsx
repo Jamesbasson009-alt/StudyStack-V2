@@ -649,26 +649,28 @@ function App() {
       <GeneratorSeo />
       <style>{`
         :root {
-          --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          --font-mono: 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
-          --bg-canvas: #f1f5f9;
-          --bg-surface: #ffffff;
-          --bg-subtle: #f8fafc;
-          --border-color: #e2e8f0;
-          --border-subtle: #edf2f7;
-          --text-primary: #0f172a;
-          --text-secondary: #475569;
-          --text-muted: #64748b;
-          --accent-blue: #0284c7;
-          --accent-blue-subtle: #f0f9ff;
-          --success: #16a34a;
-          --success-bg: #f0fdf4;
-          --success-border: #bbf7d0;
-          --danger: #dc2626;
-          --danger-bg: #fef2f2;
-          --danger-border: #fecaca;
-          --action-primary: #0f172a;
-          --action-primary-hover: #1e293b;
+          --font-sans: var(--ss-font-body, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+          --font-display: var(--ss-font-display, 'Bricolage Grotesque', 'Plus Jakarta Sans', sans-serif);
+          --font-mono: var(--ss-font-mono, 'JetBrains Mono', 'SFMono-Regular', Menlo, Monaco, Consolas, monospace);
+          --bg-canvas: var(--ss-canvas, #f6f8fb);
+          --bg-surface: var(--ss-surface, #ffffff);
+          --bg-subtle: var(--ss-subtle, #eff3f8);
+          --border-color: var(--ss-line, #e2e7ef);
+          --border-subtle: #edf1f6;
+          --border-strong: var(--ss-line-strong, #cbd3e1);
+          --text-primary: var(--ss-ink, #0d1b2e);
+          --text-secondary: var(--ss-ink-secondary, #43536b);
+          --text-muted: var(--ss-ink-muted, #64748b);
+          --accent-blue: var(--ss-cobalt, #1d5cd1);
+          --accent-blue-subtle: #eff6ff;
+          --success: var(--ss-ok, #15803d);
+          --success-bg: var(--ss-ok-bg, #f0fdf4);
+          --success-border: var(--ss-ok-line, #bbf7d0);
+          --danger: var(--ss-err, #b91c1c);
+          --danger-bg: var(--ss-err-bg, #fef2f2);
+          --danger-border: var(--ss-err-line, #fecaca);
+          --action-primary: var(--ss-navy, #0d3460);
+          --action-primary-hover: var(--ss-navy-hover, #144985);
         }
 
         * {
@@ -695,8 +697,9 @@ function App() {
 
         /* Top Header Bar */
         .header-bar {
-          height: 58px;
-          background: var(--bg-surface);
+          height: 60px;
+          background: rgba(255, 255, 255, 0.94);
+          backdrop-filter: blur(8px);
           border-bottom: 1px solid var(--border-color);
           display: flex;
           align-items: center;
@@ -705,23 +708,25 @@ function App() {
           position: sticky;
           top: 0;
           z-index: 40;
+          gap: 12px;
         }
 
         .header-brand {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 10px;
         }
 
         .brand-logo-mark {
           width: 34px;
           height: 34px;
-          background: #0f172a;
-          border-radius: 6px;
+          background: #ffffff;
+          border-radius: 9px;
           display: flex;
           align-items: center;
           justify-content: center;
-          border: 1px solid #1e293b;
+          border: 1px solid var(--border-color);
+          overflow: hidden;
           flex-shrink: 0;
         }
 
@@ -738,21 +743,11 @@ function App() {
         }
 
         .brand-title-main {
-          font-size: 15px;
+          font-family: var(--font-display);
+          font-size: 18px;
           font-weight: 700;
-          color: var(--text-primary);
-          letter-spacing: -0.01em;
-        }
-
-        .brand-tag {
-          font-family: var(--font-mono);
-          font-size: 10px;
-          font-weight: 600;
-          background: #0284c7;
-          color: #ffffff;
-          padding: 2px 6px;
-          border-radius: 3px;
-          text-transform: uppercase;
+          color: var(--action-primary);
+          letter-spacing: -0.025em;
         }
 
         .brand-subtext {
@@ -764,49 +759,50 @@ function App() {
         .header-tabs {
           display: flex;
           align-items: center;
-          gap: 6px;
+          gap: 4px;
+          height: 100%;
         }
 
         .tab-item {
-          font-size: 13px;
+          font-family: var(--font-sans);
+          font-size: 13.5px;
           font-weight: 500;
           color: var(--text-secondary);
           background: transparent;
-          border: 1px solid transparent;
-          padding: 7px 12px;
-          border-radius: 4px;
+          border: none;
+          border-bottom: 2px solid transparent;
+          padding: 0 12px;
+          height: 100%;
           cursor: pointer;
           display: flex;
           align-items: center;
           gap: 6px;
-          transition: all 0.1s ease;
+          transition: color 0.14s ease, border-color 0.14s ease;
         }
 
         .tab-item:hover {
           color: var(--text-primary);
-          background: var(--bg-subtle);
         }
 
         .tab-item.active {
-          color: var(--text-primary);
-          background: var(--bg-subtle);
-          border-color: var(--border-color);
+          color: var(--action-primary);
+          border-bottom-color: var(--action-primary);
           font-weight: 600;
         }
 
         .header-actions {
           display: flex;
           align-items: center;
-          gap: 10px;
+          gap: 8px;
         }
 
         /* Buttons & Segmented Controls */
         .btn {
           font-family: var(--font-sans);
           font-size: 13px;
-          font-weight: 500;
-          padding: 6px 12px;
-          border-radius: 4px;
+          font-weight: 600;
+          padding: 7px 13px;
+          border-radius: 9px;
           border: 1px solid var(--border-color);
           background: var(--bg-surface);
           color: var(--text-primary);
@@ -815,12 +811,12 @@ function App() {
           align-items: center;
           gap: 6px;
           white-space: nowrap;
-          transition: all 0.1s ease;
+          transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
         }
 
         .btn:hover {
           background: var(--bg-subtle);
-          border-color: #cbd5e1;
+          border-color: var(--border-strong);
         }
 
         .btn-primary {
@@ -836,7 +832,8 @@ function App() {
 
         .btn-sm {
           font-size: 12px;
-          padding: 4px 8px;
+          padding: 5px 10px;
+          border-radius: 7px;
         }
 
         .btn:disabled {
@@ -848,17 +845,17 @@ function App() {
           display: inline-flex;
           background: var(--bg-subtle);
           border: 1px solid var(--border-color);
-          border-radius: 4px;
-          padding: 2px;
+          border-radius: 9px;
+          padding: 3px;
           gap: 2px;
         }
 
         .segmented-btn {
           font-family: var(--font-sans);
           font-size: 12px;
-          font-weight: 500;
-          padding: 5px 9px;
-          border-radius: 3px;
+          font-weight: 600;
+          padding: 5px 10px;
+          border-radius: 6px;
           border: none;
           background: transparent;
           color: var(--text-muted);
@@ -866,6 +863,7 @@ function App() {
           display: inline-flex;
           align-items: center;
           gap: 4px;
+          transition: background 0.12s ease, color 0.12s ease;
         }
 
         .segmented-btn:hover {
@@ -874,9 +872,8 @@ function App() {
 
         .segmented-btn.active {
           background: var(--bg-surface);
-          color: var(--text-primary);
-          font-weight: 600;
-          box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+          color: var(--action-primary);
+          box-shadow: 0 1px 2px rgba(13, 27, 46, 0.08);
         }
 
         /* Workstation Layout */
@@ -917,25 +914,25 @@ function App() {
 
         /* Dropzone Component */
         .dropzone {
-          border: 1px dashed var(--border-color);
-          background: var(--bg-subtle);
-          border-radius: 4px;
-          padding: 12px;
+          border: 1.5px dashed var(--border-strong);
+          background: var(--bg-canvas);
+          border-radius: 10px;
+          padding: 16px 12px;
           text-align: center;
           cursor: pointer;
-          transition: all 0.15s ease;
+          transition: border-color 0.15s ease, background 0.15s ease;
         }
 
         .dropzone:hover {
-          border-color: #94a3b8;
-          background: #e2e8f0;
+          border-color: var(--accent-blue);
+          background: #eff6ff;
         }
 
         .dropzone-label {
           font-size: 13px;
-          font-weight: 500;
+          font-weight: 600;
           color: var(--text-primary);
-          margin-top: 4px;
+          margin-top: 6px;
         }
 
         .dropzone-hint {
@@ -947,10 +944,10 @@ function App() {
 
         .file-status-card {
           margin-top: 10px;
-          padding: 8px 10px;
+          padding: 10px 12px;
           background: var(--bg-subtle);
           border: 1px solid var(--border-color);
-          border-radius: 4px;
+          border-radius: 10px;
           font-size: 12px;
           display: flex;
           flex-direction: column;
@@ -959,7 +956,7 @@ function App() {
 
         .file-status-name {
           font-family: var(--font-mono);
-          font-weight: 500;
+          font-weight: 600;
           color: var(--text-primary);
           word-break: break-all;
         }
@@ -969,16 +966,17 @@ function App() {
           display: flex;
           align-items: center;
           gap: 5px;
+          font-variant-numeric: tabular-nums;
         }
 
         .alert-error {
           margin-top: 10px;
-          padding: 8px 10px;
+          padding: 10px 12px;
           background: var(--danger-bg);
           border: 1px solid var(--danger-border);
           color: var(--danger);
           font-size: 13px;
-          border-radius: 4px;
+          border-radius: 10px;
           display: flex;
           align-items: flex-start;
           gap: 6px;
@@ -988,8 +986,8 @@ function App() {
         .schedule-status-banner {
           background: var(--success-bg);
           border: 1px solid var(--success-border);
-          padding: 10px 12px;
-          border-radius: 4px;
+          padding: 11px 13px;
+          border-radius: 10px;
           font-size: 12px;
         }
 
@@ -1014,8 +1012,9 @@ function App() {
         .schedule-status-meta {
           color: var(--text-secondary);
           font-family: var(--font-mono);
-          font-size: 12px;
-          line-height: 1.4;
+          font-size: 11.5px;
+          line-height: 1.45;
+          font-variant-numeric: tabular-nums;
         }
 
         /* Solution Carousel Navigator */
@@ -1025,7 +1024,7 @@ function App() {
           justify-content: space-between;
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 4px;
+          border-radius: 9px;
           padding: 6px 10px;
           margin-top: 10px;
           gap: 8px;
@@ -1037,6 +1036,7 @@ function App() {
           font-weight: 600;
           color: var(--text-primary);
           text-align: center;
+          font-variant-numeric: tabular-nums;
         }
 
         .enrolled-module-list {
@@ -1048,14 +1048,14 @@ function App() {
         .enrolled-module-card {
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 4px;
+          border-radius: 10px;
           padding: 10px 12px;
-          transition: all 0.1s ease;
+          transition: border-color 0.12s ease, background 0.12s ease;
         }
 
         .enrolled-module-card.focused {
-          border-color: #0284c7;
-          background: #f0f9ff;
+          border-color: var(--accent-blue);
+          background: #eff6ff;
         }
 
         .enrolled-module-row {
@@ -1140,30 +1140,34 @@ function App() {
         .setup-workflow-card {
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 8px;
-          padding: 32px 28px;
+          border-radius: 16px;
+          padding: 36px 32px;
           max-width: 980px;
-          margin: 30px auto;
-          box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+          margin: 28px auto;
         }
 
         .setup-workflow-header {
           text-align: center;
-          margin-bottom: 24px;
+          margin-bottom: 26px;
         }
 
         .setup-workflow-title {
-          font-size: 22px;
+          font-family: var(--font-display);
+          font-size: clamp(22px, 2.5vw, 28px);
           font-weight: 700;
+          letter-spacing: -0.025em;
           color: var(--text-primary);
           margin-top: 8px;
-          margin-bottom: 6px;
+          margin-bottom: 8px;
+          text-wrap: balance;
         }
 
         .setup-workflow-desc {
-          font-size: 14px;
+          font-size: 14.5px;
           color: var(--text-secondary);
-          line-height: 1.5;
+          line-height: 1.55;
+          max-width: 58ch;
+          margin: 0 auto;
         }
 
         .setup-steps-grid-3 {
@@ -1173,10 +1177,10 @@ function App() {
         }
 
         .setup-step-card {
-          background: var(--bg-subtle);
+          background: var(--bg-canvas);
           border: 1px solid var(--border-color);
-          border-radius: 6px;
-          padding: 16px;
+          border-radius: 12px;
+          padding: 18px;
           display: flex;
           flex-direction: column;
           gap: 12px;
@@ -1188,19 +1192,20 @@ function App() {
           font-weight: 700;
           color: var(--accent-blue);
           text-transform: uppercase;
-          letter-spacing: 0.05em;
+          letter-spacing: 0.06em;
         }
 
         .setup-step-label {
-          font-size: 14px;
-          font-weight: 600;
+          font-family: var(--font-display);
+          font-size: 15.5px;
+          font-weight: 700;
           color: var(--text-primary);
         }
 
         .setup-step-subdesc {
-          font-size: 12px;
+          font-size: 12.5px;
           color: var(--text-muted);
-          line-height: 1.4;
+          line-height: 1.45;
         }
 
         .module-checkbox-grid {
@@ -1209,10 +1214,10 @@ function App() {
           gap: 6px;
           max-height: 200px;
           overflow-y: auto;
-          padding: 6px;
+          padding: 8px;
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 4px;
+          border-radius: 10px;
         }
 
         .module-checkbox-label {
@@ -1221,8 +1226,8 @@ function App() {
           display: flex;
           align-items: center;
           gap: 6px;
-          padding: 5px 8px;
-          border-radius: 3px;
+          padding: 6px 8px;
+          border-radius: 6px;
           cursor: pointer;
           border: 1px solid transparent;
         }
@@ -1234,7 +1239,7 @@ function App() {
         .module-checkbox-label.selected {
           background: #eff6ff;
           border-color: #bfdbfe;
-          color: #1e40af;
+          color: var(--action-primary);
           font-weight: 600;
         }
 
@@ -1252,24 +1257,24 @@ function App() {
         .setup-option-btn {
           border: 1px solid var(--border-color);
           background: var(--bg-surface);
-          padding: 10px 12px;
-          border-radius: 4px;
+          padding: 11px 13px;
+          border-radius: 10px;
           cursor: pointer;
           text-align: left;
-          transition: all 0.1s ease;
+          transition: border-color 0.12s ease, background 0.12s ease;
           display: flex;
           flex-direction: column;
           gap: 3px;
         }
 
         .setup-option-btn:hover {
-          border-color: #94a3b8;
+          border-color: var(--border-strong);
         }
 
         .setup-option-btn.active {
-          border-color: #0284c7;
-          background: #f0f9ff;
-          box-shadow: 0 0 0 1px #0284c7;
+          border-color: var(--action-primary);
+          background: #eff6ff;
+          box-shadow: 0 0 0 1px var(--action-primary);
         }
 
         /* Main Workspace Canvas */
@@ -1302,12 +1307,14 @@ function App() {
 
         .status-chip {
           font-family: var(--font-mono);
-          font-size: 12px;
-          background: #e0f2fe;
-          color: #0369a1;
-          padding: 3px 8px;
-          border-radius: 3px;
-          border: 1px solid #bae6fd;
+          font-size: 11.5px;
+          font-weight: 600;
+          background: var(--bg-subtle);
+          color: var(--action-primary);
+          padding: 3px 9px;
+          border-radius: 6px;
+          border: 1px solid var(--border-color);
+          font-variant-numeric: tabular-nums;
         }
 
         .clash-warning-box {
@@ -1341,7 +1348,7 @@ function App() {
         .timetable-board {
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 6px;
+          border-radius: 14px;
           overflow-x: auto;
           overflow-y: hidden;
           -webkit-overflow-scrolling: touch;
@@ -1357,11 +1364,11 @@ function App() {
         .grid-header-cell {
           background: var(--bg-subtle);
           color: var(--text-secondary);
-          font-size: 12px;
-          font-weight: 600;
+          font-size: 11.5px;
+          font-weight: 700;
           text-transform: uppercase;
-          letter-spacing: 0.04em;
-          padding: 10px 12px;
+          letter-spacing: 0.05em;
+          padding: 11px 12px;
           border-bottom: 1px solid var(--border-color);
           border-right: 1px solid var(--border-color);
           text-align: center;
@@ -1372,12 +1379,13 @@ function App() {
           position: sticky;
           left: 0;
           z-index: 3;
-          box-shadow: 2px 0 6px -2px rgba(15, 23, 42, 0.08);
+          box-shadow: 2px 0 6px -2px rgba(13, 27, 46, 0.06);
         }
         .time-col-cell {
           font-family: var(--font-mono);
-          font-size: 12px;
+          font-size: 11.5px;
           font-weight: 600;
+          font-variant-numeric: tabular-nums;
           color: var(--text-muted);
           background: var(--bg-subtle);
           padding: 10px 8px;
@@ -1447,11 +1455,11 @@ function App() {
 
         /* Class Block Cards */
         .class-block {
-          border-radius: 4px;
+          border-radius: 8px;
           padding: 8px 10px;
           border: 1px solid transparent;
           cursor: pointer;
-          transition: transform 0.05s ease, border-color 0.1s ease;
+          transition: transform 0.06s ease, border-color 0.12s ease;
           display: flex;
           flex-direction: column;
           justify-content: space-between;
@@ -1459,11 +1467,12 @@ function App() {
         }
 
         .class-block.class-block-clashing {
-          border-left: 4px solid #ef4444 !important;
+          border: 1.5px solid #ef4444 !important;
+          background: #fff1f2 !important;
         }
 
         .class-block:hover {
-          border-color: #64748b !important;
+          border-color: var(--border-strong) !important;
         }
 
         .class-block-header {
@@ -1673,7 +1682,7 @@ function App() {
         .data-table-wrap {
           background: var(--bg-surface);
           border: 1px solid var(--border-color);
-          border-radius: 6px;
+          border-radius: 14px;
           overflow-x: auto;
           -webkit-overflow-scrolling: touch;
           max-height: calc(100vh - 240px);
@@ -1683,13 +1692,17 @@ function App() {
           width: 100%;
           border-collapse: collapse;
           font-size: 13px;
+          font-variant-numeric: tabular-nums;
           text-align: left;
         }
 
         .data-table th {
           background: var(--bg-subtle);
           color: var(--text-secondary);
-          font-weight: 600;
+          font-size: 11.5px;
+          font-weight: 700;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
           padding: 10px 14px;
           position: sticky;
           top: 0;
@@ -1699,7 +1712,8 @@ function App() {
         }
 
         .data-table td {
-          padding: 10px 14px;
+          padding: 9px 14px;
+          height: 40px;
           border-bottom: 1px solid var(--border-subtle);
           color: var(--text-primary);
           white-space: nowrap;
@@ -1867,13 +1881,12 @@ function App() {
           onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') navigateTo('landing'); }}
           title="Back to StudyStack Landing Page"
         >
-          <div className="brand-logo-mark" aria-hidden="true" style={{ background: '#ffffff', border: '1px solid #cbd5e1', padding: 2, overflow: 'hidden' }}>
-            <img src="/studystack-mark.png" alt="StudyStack" width="28" height="28" style={{ objectFit: 'contain', display: 'block' }} />
+          <div className="brand-logo-mark" aria-hidden="true">
+            <img src="/studystack-mark.png" alt="StudyStack" width="26" height="26" style={{ objectFit: 'contain', display: 'block' }} />
           </div>
           <div className="brand-text-block">
             <div className="brand-title-row">
-              <span className="brand-title-main" style={{ fontSize: 16, fontWeight: 800, letterSpacing: '-0.02em', color: '#0e3868' }}>StudyStack</span>
-              <span className="brand-tag" style={{ background: '#0e3868' }}>UP</span>
+              <span className="brand-title-main">StudyStack</span>
             </div>
           </div>
         </div>
@@ -2362,7 +2375,9 @@ function App() {
                       <div style={{ display: 'flex', justifyContent: 'center', marginBottom: 12 }}>
                         <img src="/studystack-mark.png" alt="StudyStack" width="36" height="36" style={{ objectFit: 'contain' }} />
                       </div>
-                      <span className="brand-tag" style={{ background: '#0e3868' }}>Auto Timetable Generator</span>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--accent-blue)' }}>
+                        Auto Timetable Generator
+                      </div>
                       <h2 className="setup-workflow-title">Select Modules & Preferences</h2>
                       <p className="setup-workflow-desc">
                         {records.length} schedule entries extracted. Customize your enrolled modules, group mixing flexibility, and optimization goal.
@@ -2595,15 +2610,15 @@ function App() {
                     alt="StudyStack Logo"
                     style={{ height: 72, width: 'auto', objectFit: 'contain', marginBottom: 16 }}
                   />
-                  <div style={{ fontSize: 18, fontWeight: 800, color: '#0e3868', marginBottom: 6, letterSpacing: '-0.02em' }}>
+                  <div style={{ fontFamily: 'var(--font-display)', fontSize: 22, fontWeight: 700, color: 'var(--action-primary)', marginBottom: 8, letterSpacing: '-0.025em' }}>
                     Welcome to StudyStack
                   </div>
-                  <div style={{ fontSize: 13, color: 'var(--text-muted)', maxWidth: 420, margin: '0 auto 20px', lineHeight: 1.6 }}>
-                    Upload your official University of Pretoria module timetable PDF (<code style={{ fontFamily: 'var(--font-mono)', background: 'var(--bg-subtle)', padding: '2px 6px', borderRadius: 4 }}>UP_MOD_XLS*.pdf</code>) to automatically resolve clashes and generate your schedule.
+                  <div style={{ fontSize: 13.5, color: 'var(--text-secondary)', maxWidth: 440, margin: '0 auto 22px', lineHeight: 1.6 }}>
+                    Upload your official University of Pretoria module timetable PDF (<code style={{ fontFamily: 'var(--font-mono)', background: 'var(--bg-subtle)', padding: '2px 6px', borderRadius: 5, fontSize: 12.5 }}>UP_MOD_XLS*.pdf</code>) to automatically resolve clashes and generate your schedule.
                   </div>
                   <button
                     className="btn btn-primary"
-                    style={{ padding: '11px 24px', fontSize: 14, fontWeight: 600, background: '#0e3868', borderColor: '#0e3868' }}
+                    style={{ padding: '11px 24px', fontSize: 14, fontWeight: 600 }}
                     onClick={() => fileInputRef.current?.click()}
                   >
                     <Icons.Upload />

@@ -675,7 +675,7 @@ function ShareCard({
                   value={link}
                   size={172}
                   level="M"
-                  fgColor="#0e3868"
+                  fgColor="#0d3460"
                   bgColor="#ffffff"
                   marginSize={1}
                 />
@@ -1773,13 +1773,13 @@ const FS2_CSS = `
     height: min(760px, calc(100dvh - 40px));
     display: flex;
     flex-direction: column;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+    background: var(--ss-canvas, #f6f8fb);
+    border: 1px solid var(--ss-line, #e2e7ef);
     border-radius: 16px;
-    box-shadow: 0 24px 60px -16px rgba(14, 56, 104, 0.28);
+    box-shadow: 0 24px 60px -16px rgba(13, 27, 46, 0.28);
     overflow: hidden;
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    color: #0f172a;
+    font-family: var(--ss-font-body, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+    color: var(--ss-ink, #0d1b2e);
   }
   .fs2-shell *, .fs2-shell *::before, .fs2-shell *::after { box-sizing: border-box; }
   .fs2-sheet-handle { display: none; }
@@ -1792,20 +1792,21 @@ const FS2_CSS = `
     gap: 12px;
     padding: 16px 22px;
     background: #ffffff;
-    border-bottom: 1px solid #e2e8f0;
+    border-bottom: 1px solid var(--ss-line, #e2e7ef);
     flex-shrink: 0;
   }
   .fs2-title {
     margin: 0;
-    font-size: 17px;
+    font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: 19px;
     font-weight: 700;
-    letter-spacing: -0.02em;
-    color: #0e3868;
+    letter-spacing: -0.025em;
+    color: var(--ss-ink, #0d1b2e);
   }
   .fs2-subtitle {
     margin: 2px 0 0;
     font-size: 12.5px;
-    color: #64748b;
+    color: var(--ss-ink-muted, #64748b);
   }
   .fs2-close-btn {
     width: 36px;
@@ -1940,7 +1941,7 @@ const FS2_CSS = `
     outline: none;
     transition: border-color 0.14s ease, box-shadow 0.14s ease;
   }
-  .fs2-input:focus { border-color: #0e3868; box-shadow: 0 0 0 3px rgba(14, 56, 104, 0.1); }
+  .fs2-input:focus { border-color: #0d3460; box-shadow: 0 0 0 3px rgba(14, 56, 104, 0.1); }
   .fs2-input-compact { height: 32px; font-size: 12.5px; padding: 0 8px; }
 
   .fs2-btn {
@@ -1965,14 +1966,14 @@ const FS2_CSS = `
   .fs2-btn-sm { height: 32px; padding: 0 10px; font-size: 12px; }
   .fs2-btn-icon-only { width: 38px; padding: 0; flex-shrink: 0; }
 
-  .fs2-btn-primary { background: #0e3868; color: #ffffff; }
+  .fs2-btn-primary { background: #0d3460; color: #ffffff; }
   .fs2-btn-primary:hover:not(:disabled) { background: #144987; }
   .fs2-btn-subtle { background: #f1f5f9; color: #0f172a; border-color: #e2e8f0; }
   .fs2-btn-subtle:hover:not(:disabled) { background: #e2e8f0; }
   .fs2-btn-whatsapp { background: #f0fdf4; color: #166534; border-color: #bbf7d0; }
   .fs2-btn-whatsapp:hover { background: #dcfce7; }
-  .fs2-btn-qr { height: 34px; background: #f8fafc; color: #0e3868; border-color: #cbd5e1; }
-  .fs2-btn-qr:hover, .fs2-btn-qr.is-open { background: #0e3868; color: #ffffff; border-color: #0e3868; }
+  .fs2-btn-qr { height: 34px; background: #f8fafc; color: #0d3460; border-color: #cbd5e1; }
+  .fs2-btn-qr:hover, .fs2-btn-qr.is-open { background: #0d3460; color: #ffffff; border-color: #0d3460; }
 
   .fs2-link-btn {
     display: inline-flex;
@@ -1984,7 +1985,7 @@ const FS2_CSS = `
     font: inherit;
     font-size: 12px;
     font-weight: 600;
-    color: #0e3868;
+    color: #0d3460;
     cursor: pointer;
     white-space: nowrap;
   }
@@ -2004,7 +2005,7 @@ const FS2_CSS = `
     font-size: 18px;
     font-weight: 700;
     letter-spacing: 0.04em;
-    color: #0e3868;
+    color: #0d3460;
     font-variant-numeric: tabular-nums;
   }
   .fs2-qr-panel {
@@ -2067,7 +2068,7 @@ const FS2_CSS = `
     font: inherit;
     font-size: 11.5px;
     font-weight: 600;
-    color: #0e3868;
+    color: #0d3460;
     cursor: pointer;
   }
   .fs2-group-btn:hover { background: #eff6ff; }
@@ -2151,7 +2152,7 @@ const FS2_CSS = `
     flex-shrink: 0;
     transition: background 0.14s ease, border-color 0.14s ease;
   }
-  .fs2-check.is-on { background: #0e3868; border-color: #0e3868; }
+  .fs2-check.is-on { background: #0d3460; border-color: #0d3460; }
   .fs2-remove-btn {
     width: 34px;
     height: 46px;
@@ -2204,7 +2205,7 @@ const FS2_CSS = `
     transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
   }
   .fs2-chip:hover { border-color: #cbd5e1; color: #0f172a; }
-  .fs2-chip.is-on { background: #eff6ff; border-color: #93c5fd; color: #0e3868; font-weight: 600; }
+  .fs2-chip.is-on { background: #eff6ff; border-color: #93c5fd; color: #0d3460; font-weight: 600; }
   .fs2-chip-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; opacity: 0.7; }
   .fs2-chip.is-on .fs2-chip-dot { opacity: 1; }
   .fs2-chips-action { flex-shrink: 0; }
@@ -2216,18 +2217,19 @@ const FS2_CSS = `
     align-items: center;
     justify-content: space-between;
     gap: 14px;
-    padding: 16px 18px;
-    border-radius: 12px;
-    background: #0e3868;
+    padding: 18px 20px;
+    border-radius: 14px;
+    background: var(--ss-navy, #0d3460);
     color: #ffffff;
   }
   .fs2-next-card.is-now { background: #14532d; }
   .fs2-next-main { min-width: 0; }
-  .fs2-next-kicker { display: block; font-size: 12px; color: rgba(255, 255, 255, 0.78); margin-bottom: 3px; }
+  .fs2-next-kicker { display: block; font-family: var(--ss-font-mono, 'JetBrains Mono', monospace); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: rgba(255, 255, 255, 0.72); margin-bottom: 4px; }
   .fs2-next-time {
-    font-size: 18px;
+    font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+    font-size: 20px;
     font-weight: 700;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
     font-variant-numeric: tabular-nums;
   }
   .fs2-next-sub { margin-top: 3px; font-size: 12.5px; color: rgba(255, 255, 255, 0.85); }
@@ -2280,7 +2282,7 @@ const FS2_CSS = `
   }
   .fs2-seg-btn.is-active {
     background: #ffffff;
-    color: #0e3868;
+    color: #0d3460;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
   }
   .fs2-seg-count {
@@ -2312,7 +2314,7 @@ const FS2_CSS = `
     cursor: pointer;
     white-space: nowrap;
   }
-  .fs2-day-btn.is-active { background: #0e3868; border-color: #0e3868; color: #ffffff; }
+  .fs2-day-btn.is-active { background: #0d3460; border-color: #0d3460; color: #ffffff; }
 
   .fs2-filter-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .fs2-min-seg {
@@ -2333,7 +2335,7 @@ const FS2_CSS = `
     font-weight: 600;
     cursor: pointer;
   }
-  .fs2-min-btn.is-active { background: #ffffff; color: #0e3868; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+  .fs2-min-btn.is-active { background: #ffffff; color: #0d3460; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
 
   .fs2-slider {
     display: inline-flex;
@@ -2344,7 +2346,7 @@ const FS2_CSS = `
     color: #334155;
     font-variant-numeric: tabular-nums;
   }
-  .fs2-slider input[type="range"] { width: 72px; accent-color: #0e3868; cursor: pointer; }
+  .fs2-slider input[type="range"] { width: 72px; accent-color: #0d3460; cursor: pointer; }
 
   /* Best Times Rows */
   .fs2-windows { display: flex; flex-direction: column; gap: 8px; }
@@ -2402,7 +2404,7 @@ const FS2_CSS = `
     border-radius: 9px;
     border: 1px solid #e2e8f0;
     background: #f8fafc;
-    color: #0e3868;
+    color: #0d3460;
     font: inherit;
     font-size: 12.5px;
     font-weight: 600;
@@ -2439,7 +2441,7 @@ const FS2_CSS = `
     font-weight: 700;
     color: #334155;
   }
-  .fs2-heat-col.is-today .fs2-heat-dayhead { color: #0e3868; }
+  .fs2-heat-col.is-today .fs2-heat-dayhead { color: #0d3460; }
   .fs2-heat-track {
     position: relative;
     border-radius: 8px;
@@ -2476,7 +2478,7 @@ const FS2_CSS = `
   .fs2-seg.tier-most { background: #e0f2fe; color: #075985; }
   .fs2-seg.tier-some { background: #f1f5f9; color: #475569; }
   .fs2-seg.tier-busy { background: #e2e8f0; color: #64748b; }
-  .fs2-seg.is-picked { outline: 2px solid #0e3868; outline-offset: -2px; z-index: 2; }
+  .fs2-seg.is-picked { outline: 2px solid #0d3460; outline-offset: -2px; z-index: 2; }
 
   .fs2-shared-chip {
     position: absolute;
@@ -2513,7 +2515,7 @@ const FS2_CSS = `
   .fs2-leg i.sw-all { background: #dcfce7; border: 1px solid #86efac; }
   .fs2-leg i.sw-most { background: #e0f2fe; border: 1px solid #7dd3fc; }
   .fs2-leg i.sw-busy { background: #e2e8f0; border: 1px solid #cbd5e1; }
-  .fs2-leg i.sw-class { background: #0e3868; }
+  .fs2-leg i.sw-class { background: #0d3460; }
 
   .fs2-inspector {
     padding: 12px 14px;
@@ -2558,7 +2560,7 @@ const FS2_CSS = `
   }
   .fs2-class-row.is-apart { border-color: #fde68a; background: #fffdf5; }
   .fs2-class-title { font-size: 13px; color: #0f172a; display: flex; align-items: center; flex-wrap: wrap; }
-  .fs2-class-mod { font-weight: 700; color: #0e3868; }
+  .fs2-class-mod { font-weight: 700; color: #0d3460; }
   .fs2-class-act, .fs2-class-grp { color: #475569; font-weight: 500; font-size: 12.5px; }
   .fs2-class-sub { margin-top: 3px; font-size: 12px; color: #475569; }
   .fs2-class-when {
@@ -2675,7 +2677,7 @@ const FS2_CSS = `
     }
     .fs2-mobile-tab.is-active {
       background: #eff6ff;
-      color: #0e3868;
+      color: #0d3460;
     }
   }
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { NavLink } from '../components/NavLink.jsx';
 import { useSeo } from '../lib/useSeo.js';
+import campusHeroImg from '../assets/images/campus_study_hero_1797915920305.jpg';
 import {
   AuthError,
   MIN_PASSWORD_LENGTH,
@@ -307,9 +308,9 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
     <div className="auth-root">
       <style>{`
         .auth-root {
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-          color: #0f172a;
-          background: #ffffff;
+          font-family: var(--ss-font-body, 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif);
+          color: var(--ss-ink, #0d1b2e);
+          background: var(--ss-canvas, #f6f8fb);
           /* Pin to the viewport so no parent padding, margin or max-width can leave white
              strips around the blue panel. Taller content (sign-up) scrolls inside. */
           position: fixed;
@@ -319,29 +320,44 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           -webkit-overflow-scrolling: touch;
           -webkit-text-size-adjust: 100%;
           display: grid;
-          grid-template-columns: minmax(340px, 5fr) 6fr;
+          grid-template-columns: minmax(360px, 5fr) 6fr;
         }
 
         /* Side panel */
         .auth-aside {
-          background: #0e3868;
+          position: relative;
+          background: var(--ss-navy, #0d3460);
           color: #ffffff;
-          padding: 36px clamp(28px, 4vw, 56px);
+          padding: 40px clamp(30px, 4.5vw, 60px);
           display: flex;
           flex-direction: column;
           justify-content: space-between;
           gap: 32px;
+          overflow: hidden;
+        }
+        .auth-aside::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background-image: linear-gradient(165deg, rgba(13, 52, 96, 0.88) 0%, rgba(13, 27, 46, 0.94) 100%), url(${campusHeroImg});
+          background-size: cover;
+          background-position: center;
+          pointer-events: none;
+        }
+        .auth-aside > * {
+          position: relative;
+          z-index: 1;
         }
         .auth-brand {
           display: flex;
           align-items: center;
-          gap: 12px;
+          gap: 11px;
         }
         .auth-brand-plate {
-          width: 40px;
-          height: 40px;
+          width: 36px;
+          height: 36px;
           background: #ffffff;
-          border-radius: 8px;
+          border-radius: 9px;
           display: flex;
           align-items: center;
           justify-content: center;
@@ -349,30 +365,23 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           flex-shrink: 0;
         }
         .auth-brand-plate img {
-          width: 32px;
-          height: 32px;
+          width: 28px;
+          height: 28px;
           object-fit: contain;
           display: block;
         }
         .auth-brand-name {
-          font-size: 18px;
-          font-weight: 800;
-          letter-spacing: -0.02em;
-        }
-        .auth-brand-badge {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 10px;
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: 19px;
           font-weight: 700;
-          padding: 2px 7px;
-          border-radius: 4px;
-          background: rgba(255, 255, 255, 0.16);
-          letter-spacing: 0.05em;
+          letter-spacing: -0.025em;
         }
         .auth-preview {
-          background: rgba(255, 255, 255, 0.06);
-          border: 1px solid rgba(255, 255, 255, 0.14);
-          border-radius: 12px;
-          padding: 16px 16px 18px;
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.16);
+          backdrop-filter: blur(8px);
+          border-radius: 14px;
+          padding: 18px 18px 20px;
           max-width: 420px;
         }
         .auth-preview-days,
@@ -383,32 +392,50 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
         }
         .auth-preview-days {
           margin-bottom: 8px;
-          font-size: 11px;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 10.5px;
           font-weight: 500;
-          color: rgba(255, 255, 255, 0.6);
+          color: rgba(255, 255, 255, 0.68);
           text-align: center;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
         }
         .auth-preview-grid {
           grid-template-rows: repeat(6, 26px);
         }
         .auth-preview-block {
-          border-radius: 5px;
-          border-left: 3px solid;
+          border-radius: 6px;
+          border: 1px solid rgba(255, 255, 255, 0.4);
+          opacity: 0.92;
+        }
+        .auth-aside-kicker {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 0.08em;
+          text-transform: uppercase;
+          color: rgba(255, 255, 255, 0.66);
+          margin: 0 0 10px;
         }
         .auth-aside-copy {
-          font-size: 17px;
-          font-weight: 500;
-          line-height: 1.5;
-          max-width: 32ch;
-          color: rgba(255, 255, 255, 0.92);
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
+          font-size: clamp(20px, 2vw, 24px);
+          font-weight: 600;
+          letter-spacing: -0.02em;
+          line-height: 1.32;
+          max-width: 28ch;
+          color: #ffffff;
+          margin: 0;
+          text-wrap: balance;
         }
 
         /* Form column */
         .auth-main {
           display: flex;
           flex-direction: column;
-          padding: 24px clamp(20px, 5vw, 72px) 40px;
+          padding: 28px clamp(20px, 5vw, 72px) 44px;
           min-width: 0;
+          background: var(--ss-canvas, #f6f8fb);
         }
         .auth-back {
           align-self: flex-start;
@@ -417,48 +444,54 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           gap: 6px;
           background: none;
           border: none;
-          padding: 6px 8px;
-          margin-left: -8px;
-          border-radius: 6px;
+          padding: 6px 10px;
+          margin-left: -10px;
+          border-radius: 8px;
           font: inherit;
-          font-size: 14px;
+          font-size: 13.5px;
           font-weight: 500;
-          color: #475569;
+          color: var(--ss-ink-secondary, #43536b);
           cursor: pointer;
+          transition: color 0.14s ease, background 0.14s ease;
         }
-        .auth-back:hover { color: #0e3868; background: #f1f5f9; }
+        .auth-back:hover { color: var(--ss-navy, #0d3460); background: var(--ss-subtle, #eff3f8); }
         .auth-card {
           width: 100%;
-          max-width: 400px;
+          max-width: 440px;
           margin: auto;
-          padding: 24px 0;
+          background: var(--ss-surface, #ffffff);
+          border: 1px solid var(--ss-line, #e2e7ef);
+          border-radius: 16px;
+          padding: 36px 34px 32px;
         }
-        .auth-brand-mobile { display: none; margin-bottom: 28px; }
-        .auth-brand-mobile .auth-brand-name { color: #0e3868; }
-        .auth-brand-mobile .auth-brand-plate { border: 1px solid #cbd5e1; }
-        .auth-brand-mobile .auth-brand-badge { background: #0e3868; color: #ffffff; }
+        .auth-brand-mobile { display: none; margin-bottom: 24px; }
+        .auth-brand-mobile .auth-brand-name { color: var(--ss-navy, #0d3460); }
+        .auth-brand-mobile .auth-brand-plate { border: 1px solid var(--ss-line, #e2e7ef); }
 
         .auth-title {
+          font-family: var(--ss-font-display, 'Bricolage Grotesque', sans-serif);
           font-size: 28px;
-          font-weight: 800;
+          font-weight: 700;
           letter-spacing: -0.03em;
-          line-height: 1.15;
-          color: #0e3868;
+          line-height: 1.14;
+          color: var(--ss-ink, #0d1b2e);
           margin: 0 0 8px;
+          text-wrap: balance;
         }
         .auth-sub {
-          font-size: 15px;
-          color: #475569;
-          line-height: 1.5;
+          font-size: 14.5px;
+          color: var(--ss-ink-secondary, #43536b);
+          line-height: 1.55;
           margin: 0 0 24px;
         }
 
         .auth-switch {
           display: flex;
-          gap: 2px;
-          padding: 3px;
-          background: #f1f5f9;
-          border-radius: 8px;
+          gap: 3px;
+          padding: 4px;
+          background: var(--ss-subtle, #eff3f8);
+          border: 1px solid var(--ss-line, #e2e7ef);
+          border-radius: 10px;
           margin-bottom: 24px;
         }
         .auth-switch button {
@@ -468,17 +501,17 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           font: inherit;
           font-size: 13.5px;
           font-weight: 600;
-          color: #64748b;
+          color: var(--ss-ink-muted, #64748b);
           padding: 8px 10px;
-          border-radius: 6px;
+          border-radius: 7px;
           cursor: pointer;
-          transition: background 0.12s ease, color 0.12s ease;
+          transition: background 0.14s ease, color 0.14s ease;
         }
-        .auth-switch button:hover { color: #0e3868; }
+        .auth-switch button:hover { color: var(--ss-ink, #0d1b2e); }
         .auth-switch button[aria-pressed="true"] {
           background: #ffffff;
-          color: #0e3868;
-          box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+          color: var(--ss-navy, #0d3460);
+          box-shadow: 0 1px 2px rgba(13, 27, 46, 0.1);
         }
 
         .auth-field { margin-bottom: 18px; }
@@ -494,18 +527,18 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           align-items: stretch;
           height: 46px;
           background: #ffffff;
-          border: 1px solid #cbd5e1;
-          border-radius: 8px;
+          border: 1px solid var(--ss-line-strong, #cbd3e1);
+          border-radius: 10px;
           overflow: hidden;
           transition: border-color 0.12s ease, box-shadow 0.12s ease;
         }
         .auth-input-wrap:focus-within {
-          border-color: #2563eb;
-          box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+          border-color: var(--ss-cobalt, #1d5cd1);
+          box-shadow: 0 0 0 3px rgba(29, 92, 209, 0.15);
         }
         .auth-input-wrap[data-invalid="true"] { border-color: #dc2626; }
         .auth-input-wrap[data-invalid="true"]:focus-within {
-          box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.16);
+          box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.14);
         }
         .auth-input {
           flex: 1;
@@ -516,44 +549,45 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           padding: 0 12px;
           font: inherit;
           font-size: 16px; /* 16px stops iOS from zooming on focus */
-          color: #0f172a;
+          color: var(--ss-ink, #0d1b2e);
         }
         .auth-input-mono {
-          font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-          letter-spacing: 0.06em;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          letter-spacing: 0.05em;
+          font-variant-numeric: tabular-nums;
         }
         .auth-affix {
           display: flex;
           align-items: center;
           padding: 0 12px;
-          background: #f8fafc;
-          font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-          font-size: 14px;
-          color: #64748b;
+          background: var(--ss-subtle, #eff3f8);
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 13.5px;
+          color: var(--ss-ink-muted, #64748b);
           user-select: none;
         }
         .auth-affix-lead {
-          color: #0e3868;
+          color: var(--ss-navy, #0d3460);
           font-weight: 700;
-          border-right: 1px solid #e2e8f0;
+          border-right: 1px solid var(--ss-line, #e2e7ef);
         }
-        .auth-affix-trail { border-left: 1px solid #e2e8f0; }
+        .auth-affix-trail { border-left: 1px solid var(--ss-line, #e2e7ef); }
         .auth-toggle {
           border: none;
           background: transparent;
           font: inherit;
           font-size: 13px;
           font-weight: 600;
-          color: #2563eb;
+          color: var(--ss-cobalt, #1d5cd1);
           padding: 0 14px;
           cursor: pointer;
         }
-        .auth-toggle:hover { color: #0e3868; }
+        .auth-toggle:hover { color: var(--ss-navy, #0d3460); }
 
         .auth-hint {
           margin: 6px 0 0;
           font-size: 12.5px;
-          color: #64748b;
+          color: var(--ss-ink-muted, #64748b);
           line-height: 1.45;
         }
         .auth-error {
@@ -569,7 +603,7 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           margin-left: 4px;
           font: inherit;
           font-weight: 600;
-          color: #2563eb;
+          color: var(--ss-cobalt, #1d5cd1);
           cursor: pointer;
         }
         .auth-link:hover { text-decoration: underline; }
@@ -577,7 +611,7 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           background: #fef2f2;
           border: 1px solid #fecaca;
           color: #991b1b;
-          border-radius: 8px;
+          border-radius: 10px;
           padding: 10px 12px;
           font-size: 13px;
           line-height: 1.45;
@@ -588,22 +622,22 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           width: 100%;
           height: 46px;
           border: none;
-          border-radius: 8px;
-          background: #0e3868;
+          border-radius: 10px;
+          background: var(--ss-navy, #0d3460);
           color: #ffffff;
           font: inherit;
-          font-size: 15px;
+          font-size: 14.5px;
           font-weight: 600;
           cursor: pointer;
           margin-top: 6px;
-          transition: background 0.12s ease;
+          transition: background 0.14s ease;
         }
-        .auth-submit:hover:not(:disabled) { background: #144e8c; }
+        .auth-submit:hover:not(:disabled) { background: var(--ss-navy-hover, #144985); }
         .auth-submit:disabled { opacity: 0.65; cursor: progress; }
         .auth-note {
           margin: 16px 0 0;
           font-size: 12.5px;
-          color: #64748b;
+          color: var(--ss-ink-muted, #64748b);
           line-height: 1.5;
         }
         .auth-note button { margin-left: 0; }
@@ -617,7 +651,7 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           gap: 9px;
           font-size: 13px;
           line-height: 1.5;
-          color: #334155;
+          color: var(--ss-ink-secondary, #43536b);
           cursor: pointer;
         }
         .auth-consent-label input[type='checkbox'] {
@@ -625,7 +659,7 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           width: 15px;
           height: 15px;
           flex-shrink: 0;
-          accent-color: #0e3868;
+          accent-color: var(--ss-navy, #0d3460);
           cursor: pointer;
         }
         .auth-link-inline {
@@ -635,7 +669,7 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           margin: 0;
           font: inherit;
           font-weight: 600;
-          color: #2563eb;
+          color: var(--ss-cobalt, #1d5cd1);
           cursor: pointer;
         }
         .auth-link-inline:hover { text-decoration: underline; }
@@ -651,45 +685,45 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
           display: flex;
           align-items: center;
           justify-content: center;
-          width: 48px;
-          height: 48px;
+          width: 46px;
+          height: 46px;
           border-radius: 12px;
-          background: #eff6ff;
-          border: 1px solid #bfdbfe;
-          color: #0e3868;
+          background: var(--ss-subtle, #eff3f8);
+          border: 1px solid var(--ss-line, #e2e7ef);
+          color: var(--ss-navy, #0d3460);
           margin-bottom: 20px;
         }
         .auth-sent .auth-title:focus { outline: none; }
         .auth-sent .auth-sub { margin-bottom: 12px; }
         .auth-sent .auth-hint { margin: 0 0 22px; }
         .auth-sent-address {
-          font-family: 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
-          font-size: 14px;
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 13.5px;
           font-weight: 600;
-          color: #0e3868;
+          color: var(--ss-navy, #0d3460);
           overflow-wrap: anywhere;
         }
         .auth-secondary {
           width: 100%;
           height: 46px;
-          border: 1px solid #cbd5e1;
-          border-radius: 8px;
+          border: 1px solid var(--ss-line-strong, #cbd3e1);
+          border-radius: 10px;
           background: #ffffff;
-          color: #0e3868;
+          color: var(--ss-navy, #0d3460);
           font: inherit;
-          font-size: 15px;
+          font-size: 14.5px;
           font-weight: 600;
           cursor: pointer;
           transition: background 0.12s ease, border-color 0.12s ease;
         }
-        .auth-secondary:hover:not(:disabled) { background: #f8fafc; border-color: #94a3b8; }
+        .auth-secondary:hover:not(:disabled) { background: var(--ss-subtle, #eff3f8); border-color: #94a3b8; }
         .auth-secondary:disabled { color: #64748b; cursor: default; }
         .auth-status {
           min-height: 20px;
           margin: 10px 0 0;
           font-size: 13px;
           line-height: 1.45;
-          color: #475569;
+          color: var(--ss-ink-secondary, #43536b);
         }
         .auth-status[data-kind="ok"] { color: #15803d; }
         .auth-status[data-kind="error"] { color: #b91c1c; }
@@ -702,23 +736,24 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
         }
 
         .auth-root button:focus-visible {
-          outline: 2px solid #2563eb;
+          outline: 2px solid var(--ss-cobalt, #1d5cd1);
           outline-offset: 2px;
         }
 
         @media (max-width: 900px) {
           .auth-input-mono { font-size: 16px; } /* iOS zooms into fields under 16px */
-          .auth-main { padding-bottom: calc(32px + env(safe-area-inset-bottom, 0px)); }
+          .auth-main { padding: 16px 16px calc(32px + env(safe-area-inset-bottom, 0px)); background: var(--ss-surface, #ffffff); }
+          .auth-card { border: none; border-radius: 0; padding: 16px 4px 8px; background: transparent; }
           .auth-back { min-height: 44px; }
           .auth-switch button { min-height: 44px; }
           .auth-toggle { min-height: 44px; min-width: 56px; }
           .auth-consent-label input[type='checkbox'] { width: 18px; height: 18px; margin-top: 2px; }
-          .auth-root { grid-template-columns: 1fr; }
+          .auth-root { grid-template-columns: 1fr; background: var(--ss-surface, #ffffff); }
           .auth-aside { display: none; }
           .auth-brand-mobile { display: flex; }
         }
         @media (max-width: 420px) {
-          .auth-card { padding: 16px 0 8px; }
+          .auth-card { padding: 12px 0 8px; }
           .auth-title { font-size: 24px; }
           .auth-sub { font-size: 14px; margin-bottom: 20px; }
           .auth-affix { padding: 0 8px; font-size: 12.5px; }
@@ -735,7 +770,6 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
             <img src="/studystack-mark.png" alt="" />
           </span>
           <span className="auth-brand-name">StudyStack</span>
-          <span className="auth-brand-badge">UP</span>
         </div>
 
         <div className="auth-preview">
@@ -753,16 +787,19 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
                   gridColumn: b.col,
                   gridRow: `${b.row} / span ${b.span}`,
                   background: TONES[b.tone].bg,
-                  borderLeftColor: TONES[b.tone].edge,
+                  borderColor: TONES[b.tone].edge,
                 }}
               />
             ))}
           </div>
         </div>
 
-        <p className="auth-aside-copy">
-          Upload your UP_MOD_XLS PDF, pick your modules, and get a weekly schedule with no clashes.
-        </p>
+        <div>
+          <p className="auth-aside-kicker">University of Pretoria</p>
+          <p className="auth-aside-copy">
+            Upload your UP_MOD_XLS PDF, pick your modules, and build a clash-free week in seconds.
+          </p>
+        </div>
       </aside>
 
       <main className="auth-main">
@@ -779,7 +816,6 @@ export function AuthPage({ onAuthenticated, onBack, onNavigate }) {
               <img src="/studystack-mark.png" alt="" />
             </span>
             <span className="auth-brand-name">StudyStack</span>
-            <span className="auth-brand-badge">UP</span>
           </div>
 
           {pendingEmail ? (
