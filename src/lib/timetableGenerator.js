@@ -48,7 +48,7 @@ export function parseTimeRange(timeRangeStr) {
   if (!timeRangeStr) {
     return { startStr: '00:00', endStr: '00:00', startMinutes: 0, endMinutes: 0, durationMinutes: 0 };
   }
-  const parts = timeRangeStr.split(' - ').map(s => s.trim());
+  const parts = timeRangeStr.split(/\s*[-–]\s*/).map(s => s.trim());
   const startStr = parts[0] || '00:00';
   const endStr = parts[1] || startStr;
   const startMinutes = timeToMinutes(startStr);
@@ -424,7 +424,9 @@ export function computeSolutionStats(currentMeetings, currentAssignment, normPre
   const selectedGroupsMap = {};
   currentAssignment.forEach(opt => {
     selectedGroupsMap[opt.unitKey] = opt.group;
-    selectedGroupsMap[`${opt.module}_${opt.activity}`] = opt.group;
+    if (!opt.unitKey.includes('_L_')) {
+      selectedGroupsMap[`${opt.module}_${opt.activity}`] = opt.group;
+    }
     if (opt.period) {
       selectedGroupsMap[`${opt.module}_${opt.activity}_${opt.period}`] = opt.group;
     }
@@ -619,6 +621,11 @@ function findMinimumClashAssignment(decisionUnits, normPreference) {
       if (normPreference === 'free_day') {
         const fridayMeetings = opt.meetings.filter(m => m.day === 'Friday');
         score += fridayMeetings.length * 100;
+      } else if (normPreference === 'early_friday') {
+        const fridayMeetings = opt.meetings.filter(m => m.day === 'Friday');
+        if (fridayMeetings.length > 0) {
+          score += Math.max(...fridayMeetings.map(m => m.endMinutes));
+        }
       } else if (normPreference === 'afternoon') {
         const avgStart = opt.meetings.reduce((s, m) => s + m.startMinutes, 0) / (opt.meetings.length || 1);
         score -= avgStart;
@@ -964,7 +971,8 @@ export function generateTimetable(records, enrolledModules, preferenceMode = 'mo
         const optDays = option._days;
         if (optDays) {
           for (let j = 0; j < optDays.length; j++) {
-            if (++dayUsageCounts[optDays[j]] === 1) uniqueDaysUsed++;
+            const d = optDays[j];
+            if (dayUsageCounts[d] !== undefined && ++dayUsageCounts[d] === 1) uniqueDaysUsed++;
           }
         }
 
@@ -972,7 +980,8 @@ export function generateTimetable(records, enrolledModules, preferenceMode = 'mo
 
         if (optDays) {
           for (let j = 0; j < optDays.length; j++) {
-            if (--dayUsageCounts[optDays[j]] === 0) uniqueDaysUsed--;
+            const d = optDays[j];
+            if (dayUsageCounts[d] !== undefined && --dayUsageCounts[d] === 0) uniqueDaysUsed--;
           }
         }
 

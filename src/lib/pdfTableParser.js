@@ -110,7 +110,7 @@ export function parseRows(rows) {
     const campusText = (cellsByCol.campus || []).join(' ').trim();
     const periodText = (cellsByCol.period || []).join(' ').trim();
 
-    if (!DAYS_SET.has(dayText) || !timeText) continue;
+    if (!DAYS_SET.has(dayText) || !/\d{1,2}:\d{2}/.test(timeText)) continue;
 
     let module, semester, group, language, activity;
 

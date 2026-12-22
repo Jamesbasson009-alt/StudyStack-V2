@@ -64,14 +64,16 @@ export function recordsToEvents(records, moduleThemesMap) {
     const key = `${r.module}_${act}_${r.group}_${dayShort}_${r.time}`;
 
     if (!mergedMap[key]) {
-      const parts = r.time.split(' - ');
+      const parts = String(r.time || '').split(/\s*[-–]\s*/);
       const startTime = parts[0]?.trim();
       let duration = 1;
       if (parts.length === 2) {
         const [sh, sm] = startTime.split(':').map(Number);
-        const [eh, em] = parts[1].split(':').map(Number);
+        const [eh, em] = parts[1].trim().split(':').map(Number);
         const diffMin = (eh * 60 + em) - (sh * 60 + sm);
-        duration = Math.max(1, Math.round(diffMin / 60));
+        if (!Number.isNaN(diffMin)) {
+          duration = Math.max(1, Math.round(diffMin / 60));
+        }
       }
 
       const startSlot = findMatchingPeriod(startTime);

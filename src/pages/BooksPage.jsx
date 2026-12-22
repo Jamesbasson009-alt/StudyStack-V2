@@ -6,6 +6,8 @@ import {
   CONDITIONS,
   conditionLabel,
   MarketplaceError,
+  MAX_PRICE,
+  isSafeImageUrl,
   getListings,
   getMySellerProfile,
   getMySellerContact,
@@ -635,7 +637,7 @@ export function BooksPage({ session, authChecked, onNavigate }) {
             {listings.map((l) => (
               <button type="button" key={l.id} className="mkt-card" onClick={() => openListing(l)}>
                 <div className="mkt-card-thumb">
-                  {l.image_url ? <img src={l.image_url} alt="" /> : <Icon.Book />}
+                  {isSafeImageUrl(l.image_url) ? <img src={l.image_url} alt="" /> : <Icon.Book />}
                 </div>
                 <div className="mkt-card-body">
                   <div className="mkt-card-top">
@@ -665,7 +667,7 @@ export function BooksPage({ session, authChecked, onNavigate }) {
             </div>
             <div className="mkt-panel-body">
               <div className="mkt-detail-thumb">
-                {selectedListing.image_url ? <img src={selectedListing.image_url} alt="" /> : <Icon.Book />}
+                {isSafeImageUrl(selectedListing.image_url) ? <img src={selectedListing.image_url} alt="" /> : <Icon.Book />}
               </div>
               <div className="mkt-detail-meta">
                 {selectedListing.module_code && <span className="mkt-module-tag">{selectedListing.module_code}</span>}
@@ -765,7 +767,7 @@ export function BooksPage({ session, authChecked, onNavigate }) {
                   {myListings.map((l) => (
                     <div className="mkt-my-listing" key={l.id}>
                       <div className="mkt-my-listing-thumb">
-                        {l.image_url ? <img src={l.image_url} alt="" /> : <Icon.Book />}
+                        {isSafeImageUrl(l.image_url) ? <img src={l.image_url} alt="" /> : <Icon.Book />}
                       </div>
                       <div className="mkt-my-listing-info">
                         <div className="mkt-my-listing-top">
@@ -1013,7 +1015,7 @@ function ListingFormModal({ listing, onClose, onSubmit, fileInputRef }) {
 
           <div className="mkt-image-picker">
             <div className="mkt-image-preview">
-              {imageUrl ? <img src={imageUrl} alt="" /> : <Icon.Image />}
+              {isSafeImageUrl(imageUrl) ? <img src={imageUrl} alt="" /> : <Icon.Image />}
             </div>
             <div>
               <input ref={fileInputRef} type="file" accept="image/jpeg,image/png,image/webp" onChange={handleImagePick} disabled={uploading} />
@@ -1053,7 +1055,7 @@ function ListingFormModal({ listing, onClose, onSubmit, fileInputRef }) {
           </div>
           <label className="mkt-field">
             <span>Price (ZAR)</span>
-            <input type="number" min="0" step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required />
+            <input type="number" min="0" max={MAX_PRICE} step="0.01" value={price} onChange={(e) => setPrice(e.target.value)} required />
           </label>
           <label className="mkt-field">
             <span>Description (optional)</span>

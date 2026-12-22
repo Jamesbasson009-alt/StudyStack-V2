@@ -9,10 +9,11 @@ import { useSeo } from '../lib/useSeo.js';
  *   - CONTACT_EMAIL: where account-deletion / data / legal requests should land.
  *   - EFFECTIVE_DATE: bump this any time you materially change either document.
  *
- * Everything else was written to match how StudyStack actually works: Supabase handles auth
- * AND the textbook marketplace (sellers, seller contacts, listings, contact requests, and
- * listing photos in Supabase Storage - see marketplace_schema.sql), while the uploaded
- * timetable PDF is still parsed client-side (parsePdf) and never reaches a server.
+ * Everything else was written to match how StudyStack actually works: Supabase handles auth,
+ * saved timetables (saved_timetables), optional friend sharing (shared_timetables and
+ * timetable_friends), and the textbook marketplace (sellers, seller contacts, listings,
+ * contact requests, and listing photos in Supabase Storage - see marketplace_schema.sql),
+ * while the raw uploaded timetable PDF is still parsed client-side (parsePdf) and never uploaded.
  * If that changes (analytics, payments, notifications, a new subprocessor), update below.
  * Have a South African lawyer review this before launch; it is a good-faith draft, not legal advice.
  */
@@ -227,14 +228,19 @@ function PrivacyContent() {
           detail and message you provide, plus whether the seller approved or declined. Please don't put
           anything sensitive in listing descriptions, photos or messages.
         </p>
-        <p><strong>The timetable file you upload.</strong> StudyStack processes your timetable PDF entirely
-          in your own browser to work out a clash-free schedule. That file — and the module, group, venue
-          and time details inside it — is not uploaded to, or stored on, any StudyStack server. It stays on
-          your device for the current session and is cleared when you close or reload the tab.
+        <p><strong>The timetable PDF you upload.</strong> StudyStack parses your raw timetable PDF in your
+          own browser using client-side JavaScript. The original PDF file itself is not uploaded to any
+          StudyStack server.
         </p>
-        <p><strong>Your selections in the app.</strong> The modules, groups, and schedule preferences you
-          pick while using the generator are likewise only ever held in your browser to build your
-          timetable — we don't transmit or store them on a server.
+        <p><strong>Your saved timetable &amp; selections.</strong> When you're signed in, the parsed schedule
+          entries, file name, selected semester, enrolled modules, mixable module settings, chosen groups,
+          and schedule preference are saved privately to your account in our database (Supabase) so your
+          timetable is still there when you return or switch devices.
+        </p>
+        <p><strong>Friends sharing (optional).</strong> If you choose to turn on Friends sharing, we store
+          your chosen display name, semester, share code, and compact class time slots (day, time, module
+          code, activity type, and group) in Supabase. You can pause sharing or generate a new link at any
+          time to revoke access through the old link.
         </p>
         <p><strong>Basic technical information.</strong> Our hosting provider may automatically log routine
           technical details (like IP address and browser type) for security and reliability, the way most
@@ -246,14 +252,16 @@ function PrivacyContent() {
         <p>
           StudyStack doesn't use advertising or tracking cookies. Our authentication provider (Supabase)
           keeps a session token in your browser's local storage so you don't have to sign in every time you
-          open the app. That token is only used to keep you signed in, and is cleared when you sign out.
+          open the app. We also temporarily store a pending friend invite code and your last-used sharing
+          display name in local storage for convenience.
         </p>
       </Section>
 
       <Section title="4. Why we process your information">
         <ul>
           <li>To create, secure, and let you sign in to your account.</li>
-          <li>To generate your timetable, inside your own browser.</li>
+          <li>To generate your timetable and save your schedule to your account across sessions.</li>
+          <li>To let you optionally share your class times and compare free time with friends you connect with.</li>
           <li>To run the textbook marketplace: showing listings, passing your contact requests to sellers,
             and revealing a seller's contact to a buyer the seller has approved.</li>
           <li>To keep StudyStack secure and prevent misuse of the Service.</li>
@@ -263,13 +271,18 @@ function PrivacyContent() {
 
       <Section title="5. Who we share information with">
         <ul>
-          <li><strong>Other students</strong> — but only what's described in section 2: listings and seller
-            display names are visible to everyone; a buyer's name, contact detail and message go to the seller
-            they asked; and a seller's contact goes to a buyer once that seller approves.</li>
-          <li><strong>Supabase, Inc.</strong> — our authentication, database and file-storage provider. It stores your
-            account email and hashed password, and your marketplace information and listing photos, on our behalf, under its own security practices. Supabase's infrastructure
-            may be located outside South Africa (for example, in the EU or US); using StudyStack means this
-            transfer happens as a necessary part of giving you an account.</li>
+          <li><strong>Friends you choose to connect with</strong> — only when you turn on Friends sharing:
+            anyone with your active share link can add you and view your display name, semester, and class
+            time slots. You can pause sharing or rotate your link at any time.</li>
+          <li><strong>Other students in the marketplace</strong> — only what's described in section 2:
+            listings and seller display names are visible to everyone; a buyer's name, contact detail and
+            message go to the seller they asked; and a seller's contact goes to a buyer once that seller
+            approves.</li>
+          <li><strong>Supabase, Inc.</strong> — our authentication, database and file-storage provider. It
+            stores your account email and hashed password, your saved timetable, optional friend-sharing data,
+            and your marketplace information and listing photos on our behalf, under its own security
+            practices. Supabase's infrastructure may be located outside South Africa (for example, in the EU
+            or US); using StudyStack means this transfer happens as a necessary part of giving you an account.</li>
           <li><strong>Our website hosting provider</strong> — to serve you the StudyStack pages themselves.</li>
         </ul>
         <p>
@@ -280,13 +293,14 @@ function PrivacyContent() {
 
       <Section title="6. How long we keep it">
         <p>
-          We keep your account email and password for as long as your account exists. Marketplace
-          listings, requests and photos are kept until you delete them or your account is deleted (deleting a listing
-          also removes its photo, and deleting your account removes your seller profile, listings and requests). If you ask us to
-          delete your account (see your rights below), we delete that account record from our authentication
-          provider. As explained above, we don't retain your uploaded timetable file, your module
-          selections, or your generated schedule at all, so there's nothing server-side to delete for those.
-          Note that if a buyer has already been shown your contact detail, we can't make them forget it.
+          We keep your account email, hashed password, saved timetable, and any friend-sharing data for as
+          long as your account exists (or until you pause sharing / rotate your link). Marketplace listings,
+          requests and photos are kept until you delete them or your account is deleted (deleting a listing
+          also removes its photo, and deleting your account removes your seller profile, listings and
+          requests). If you ask us to delete your account (see your rights below), we delete that account
+          record and associated timetable/marketplace records from our database and authentication provider.
+          Your raw PDF file itself is never stored server-side. Note that if a buyer or friend has already
+          been shown your contact detail or shared schedule, we can't make them forget it.
         </p>
       </Section>
 
@@ -348,7 +362,7 @@ export function LegalPage({ page, onNavigate }) {
       ? 'Privacy Policy | StudyStack'
       : 'Terms of Service | StudyStack',
     description: isPrivacy
-      ? 'How StudyStack handles your personal information under POPIA. Your timetable stays in your browser.'
+      ? 'How StudyStack handles your personal information under POPIA, including saved timetables, optional friend sharing, and the textbook marketplace.'
       : 'Terms of Service for StudyStack, the independent timetable generator and textbook marketplace for University of Pretoria students.',
     path: isPrivacy ? '/privacy' : '/terms',
   });

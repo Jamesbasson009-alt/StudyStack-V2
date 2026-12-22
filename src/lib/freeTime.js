@@ -11,7 +11,7 @@ export const FULL_DAY_NAMES = {
 export const DAY_START = 7 * 60 + 30;
 export const DAY_END = 18 * 60 + 30;
 
-const TIME_RE = /(\d{1,2}):(\d{2})\s*-\s*(\d{1,2}):(\d{2})/;
+const TIME_RE = /(\d{1,2}):(\d{2})\s*[-–]\s*(\d{1,2}):(\d{2})/;
 
 /**
  * Timetable events (from recordsToEvents) -> compact, shareable busy slots:
@@ -57,72 +57,6 @@ export function fmtDuration(min) {
   return `${m}m`;
 }
 
-/**
- * people: [{ name: 'You', events: busySlots }, { name: 'Alex', events: busySlots }, ...]
- * Returns { days: { Mon: { windows, minutes }, ... }, totalMinutes, longest }.
- * Each window: { start, end, minutes, wholeDay, after: [...], before: [...] } where
- * after/before list the classes that bound the window ({ who, module, activity }).
- */
-export function freeTogether(people, minMinutes = 60) {
-  const days = {};
-  let totalMinutes = 0;
-  let longest = null;
-
-  for (const day of WEEKDAYS) {
-    const tagged = [];
-    for (const p of people) {
-      for (const ev of p.events || []) {
-        if (ev.d === day) tagged.push({ who: p.name, module: ev.m, activity: ev.a, s: ev.s, e: ev.e });
-      }
-    }
-
-    // Union of everyone's busy time, clamped to the campus day.
-    const busy = tagged
-      .map((t) => [Math.max(t.s, DAY_START), Math.min(t.e, DAY_END)])
-      .filter(([s, e]) => e > s)
-      .sort((a, b) => a[0] - b[0]);
-    const merged = [];
-    for (const [s, e] of busy) {
-      const last = merged[merged.length - 1];
-      if (last && s <= last[1]) last[1] = Math.max(last[1], e);
-      else merged.push([s, e]);
-    }
-
-    const gaps = [];
-    let cursor = DAY_START;
-    for (const [s, e] of merged) {
-      if (s > cursor) gaps.push([cursor, s]);
-      cursor = Math.max(cursor, e);
-    }
-    if (cursor < DAY_END) gaps.push([cursor, DAY_END]);
-
-    const windows = gaps
-      .filter(([s, e]) => e - s >= minMinutes)
-      .map(([s, e]) => ({
-        start: s,
-        end: e,
-        minutes: e - s,
-        wholeDay: s === DAY_START && e === DAY_END,
-        // Boundaries of a gap are real class edges, so match on exact times.
-        after: s > DAY_START
-          ? tagged.filter((t) => t.e === s).map(({ who, module, activity }) => ({ who, module, activity }))
-          : [],
-        before: e < DAY_END
-          ? tagged.filter((t) => t.s === e).map(({ who, module, activity }) => ({ who, module, activity }))
-          : [],
-      }));
-
-    const minutes = windows.reduce((sum, w) => sum + w.minutes, 0);
-    totalMinutes += minutes;
-    for (const w of windows) {
-      if (!longest || w.minutes > longest.minutes) longest = { ...w, day };
-    }
-    days[day] = { windows, minutes };
-  }
-
-  return { days, totalMinutes, longest };
-}
-
 function describeClasses(list) {
   const seen = new Set();
   const parts = [];
@@ -145,19 +79,6 @@ export function describeWindow(w) {
   const from = w.after.length ? `After ${describeClasses(w.after)}` : 'From the start of the day';
   const to = w.before.length ? `until ${describeClasses(w.before)}` : 'to the end of the day';
   return `${from}, ${to}`;
-}
-
-/** Plain-text version of the result, for pasting into a chat. */
-export function summaryText({ names, semester, result }) {
-  const lines = [`Free together (${names.join(' + ')}, ${semester}):`];
-  for (const day of WEEKDAYS) {
-    const d = result.days[day];
-    if (!d.windows.length) continue;
-    const slots = d.windows.map((w) => (w.wholeDay ? 'all day' : `${fmtTime(w.start)}-${fmtTime(w.end)}`));
-    lines.push(`${FULL_DAY_NAMES[day]}: ${slots.join(', ')}`);
-  }
-  if (lines.length === 1) lines.push('No shared free time of that length.');
-  return lines.join('\n');
 }
 
 /* ------------------------------------------------------------------ */
@@ -224,7 +145,7 @@ export function availabilityGrid(people) {
 /**
  * Windows where at least `minFree` people are free for at least `minMinutes`, best first
  * (most people free, then longest). minFree = grid.total gives "everyone free".
- * Each window carries after/before (like freeTogether) so describeWindow() works.
+ * Each window carries after/before so describeWindow() works.
  */
 export function bestWindows(grid, minFree, minMinutes = 60) {
   const out = [];

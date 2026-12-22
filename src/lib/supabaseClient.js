@@ -104,7 +104,12 @@ function createStubClient() {
       resend: async () => ({ error: createMissingSupabaseError() }),
     },
     from: () => createQueryStub(),
-    rpc: async () => ({ data: [], error: null }),
+    rpc: async (fnName) => {
+      if (fnName === 'get_friend_timetables') {
+        return { data: [], error: null };
+      }
+      return { data: null, error: createMissingSupabaseError() };
+    },
     storage: {
       from: () => ({
         upload: async () => ({ data: null, error: createMissingSupabaseError() }),

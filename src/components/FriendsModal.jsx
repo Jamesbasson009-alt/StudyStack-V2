@@ -115,9 +115,10 @@ export function useFriendsShare({ userKey, events, semester, ready }) {
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
-      const code = url.searchParams.get('friend');
-      if (code) {
-        localStorage.setItem(PENDING_KEY, code);
+      const rawCode = url.searchParams.get('friend');
+      if (rawCode) {
+        const cleanCode = extractCode(rawCode);
+        if (cleanCode) localStorage.setItem(PENDING_KEY, cleanCode);
         url.searchParams.delete('friend');
         window.history.replaceState({}, '', url.pathname + url.search + url.hash);
       }
@@ -587,6 +588,7 @@ export function FriendsModal({ share }) {
   const [showAll, setShowAll] = useState(false);
   const [copied, setCopied] = useState('');
   const [isEditingName, setIsEditingName] = useState(false);
+  const [confirmRotate, setConfirmRotate] = useState(false);
 
   useEffect(() => {
     if (mine?.name) {
@@ -607,8 +609,10 @@ export function FriendsModal({ share }) {
   const link = mine?.code ? shareUrl(mine.code) : '';
 
   // Comparable friends
-  const comparable = (f) => f.enabled && f.semester === semester;
-  const chosen = friends.filter((f) => selected.includes(f.code) && comparable(f));
+  const chosen = useMemo(
+    () => friends.filter((f) => selected.includes(f.code) && f.enabled && f.semester === semester),
+    [friends, selected, semester]
+  );
 
   const people = useMemo(() => {
     if (!hasTimetable || chosen.length === 0) return null;
@@ -839,18 +843,38 @@ export function FriendsModal({ share }) {
                               Pause sharing
                             </button>
                             <span className="fs-divider">•</span>
-                            <button
-                              type="button"
-                              className="fs-text-btn text-danger"
-                              onClick={() => {
-                                if (window.confirm('Create a new link? Your current link will stop working for everyone.')) {
-                                  rotateLink();
-                                }
-                              }}
-                              disabled={busy}
-                            >
-                              New link
-                            </button>
+                            {confirmRotate ? (
+                              <>
+                                <button
+                                  type="button"
+                                  className="fs-text-btn text-danger"
+                                  onClick={() => {
+                                    setConfirmRotate(false);
+                                    rotateLink();
+                                  }}
+                                  disabled={busy}
+                                >
+                                  Confirm new link
+                                </button>
+                                <button
+                                  type="button"
+                                  className="fs-text-btn text-muted"
+                                  onClick={() => setConfirmRotate(false)}
+                                  disabled={busy}
+                                >
+                                  Cancel
+                                </button>
+                              </>
+                            ) : (
+                              <button
+                                type="button"
+                                className="fs-text-btn text-danger"
+                                onClick={() => setConfirmRotate(true)}
+                                disabled={busy}
+                              >
+                                New link
+                              </button>
+                            )}
                           </div>
                         </div>
                       </>

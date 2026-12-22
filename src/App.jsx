@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import { createRoot } from 'react-dom/client';
-import { generateTimetable, isMatchingSemester } from './lib/timetableGenerator.js';
+import { generateTimetable, isMatchingSemester, parseTimeRange } from './lib/timetableGenerator.js';
 import { parsePdf } from './lib/pdfParser.js';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
@@ -42,12 +42,16 @@ function App() {
 
   useEffect(() => {
     let live = true;
-    getSession().then((s) => {
-      if (live) {
-        setSession(s);
-        setAuthReady(true);
-      }
-    });
+    getSession()
+      .then((s) => {
+        if (live) {
+          setSession(s);
+          setAuthReady(true);
+        }
+      })
+      .catch(() => {
+        if (live) setAuthReady(true);
+      });
     const stop = onSessionChange((s) => {
       setSession(s);
       setAuthReady(true);
@@ -98,20 +102,18 @@ function App() {
 
   const records = parsedData?.records || [];
 
-  // Semester distribution stats
+  // Semester distribution stats (matches isMatchingSemester: Y/J apply to both S1 and S2)
   const semesterStats = useMemo(() => {
     let s1 = 0;
     let s2 = 0;
     let other = 0;
     records.forEach((r) => {
       const s = (r.semester || '').toUpperCase().trim();
-      if (s.startsWith('S1') || s.startsWith('Q1') || s.startsWith('Q2') || s === '1') {
-        s1++;
-      } else if (s.startsWith('S2') || s.startsWith('Q3') || s.startsWith('Q4') || s === '2') {
-        s2++;
-      } else {
-        other++;
-      }
+      const inS1 = isMatchingSemester(s, 'S1');
+      const inS2 = isMatchingSemester(s, 'S2');
+      if (inS1) s1++;
+      if (inS2) s2++;
+      if (!inS1 && !inS2) other++;
     });
     return { s1, s2, other, total: records.length };
   }, [records]);
@@ -300,6 +302,12 @@ function App() {
     const nextMix = mixableModules.filter(m => nextMods.includes(m));
     setEnrolledModules(nextMods);
     setMixableModules(nextMix);
+    if (nextMods.length === 0) {
+      setSelectedGroups({});
+      setGeneratorResult(null);
+      setSolutionIndex(0);
+      return;
+    }
     runSolver(nextMods, selectedSemester, schedulePreference, nextMix);
   };
 
@@ -329,7 +337,9 @@ function App() {
       const isMixed = mixableModules.includes(r.module) && act === 'L';
       const period = r.period || (act + '1');
       const unitKey = isMixed ? `${r.module}_${act}_${period}` : `${r.module}_${act}`;
-      const chosenGroup = selectedGroups[unitKey] || selectedGroups[`${r.module}_${act}`] || selectedGroups[`${r.module}_${act}_${period}`];
+      const chosenGroup = isMixed
+        ? (selectedGroups[unitKey] || selectedGroups[`${r.module}_${act}`])
+        : selectedGroups[unitKey];
       if (chosenGroup) {
         return r.group === chosenGroup;
       }
@@ -435,18 +445,33 @@ function App() {
     return grid;
   }, [events]);
 
-  const totalClashes = useMemo(() => {
-    let count = 0;
-    schedule.forEach((row) => {
-      row.forEach((slot) => {
-        const distinctMod = new Set(slot.map((e) => e.title));
-        if (distinctMod.size > 1) {
-          count++;
-        }
-      });
+  const { clashingEventIds, totalClashes } = useMemo(() => {
+    const clashIds = new Set();
+    let pairCount = 0;
+    const byDay = {};
+    events.forEach((ev) => {
+      const range = parseTimeRange(ev.fullTime || ev.time);
+      const start = range.startMinutes;
+      const end = range.durationMinutes > 0 ? range.endMinutes : start + (ev.duration || 1) * 60;
+      if (!byDay[ev.day]) byDay[ev.day] = [];
+      byDay[ev.day].push({ ev, start, end });
     });
-    return count;
-  }, [schedule]);
+    Object.values(byDay).forEach((dayItems) => {
+      for (let i = 0; i < dayItems.length; i++) {
+        for (let j = i + 1; j < dayItems.length; j++) {
+          const a = dayItems[i];
+          const b = dayItems[j];
+          if (a.ev.id === b.ev.id) continue;
+          if (a.start < b.end && b.start < a.end) {
+            clashIds.add(a.ev.id);
+            clashIds.add(b.ev.id);
+            pairCount++;
+          }
+        }
+      }
+    });
+    return { clashingEventIds: clashIds, totalClashes: pairCount };
+  }, [events]);
 
   // Picks the dominant semester and pre-selects its modules on the setup screen.
   const initSetup = (recs) => {
@@ -2104,6 +2129,10 @@ function App() {
                     <button
                       className="btn btn-sm"
                       onClick={() => {
+                        setSetupSemester(selectedSemester || setupSemester);
+                        setSetupEnrolledModules([...enrolledModules]);
+                        setSetupMixableModules([...mixableModules]);
+                        setSetupPreference(schedulePreference);
                         setSelectedSemester(null); // Re-open configuration
                       }}
                       title="Add or remove enrolled modules"
@@ -2270,9 +2299,7 @@ function App() {
                           <div className="time-col-cell">{period}</div>
                           {DAYS.map((day, colIndex) => {
                             const slotEvents = schedule[rowIndex][colIndex] || [];
-                            const distinctMod = new Set(slotEvents.map((e) => e.title));
-                            const hasClash = distinctMod.size > 1;
-
+                            const hasClash = slotEvents.some((e) => clashingEventIds.has(e.id));
                             return (
                               <div
                                 className={`slot-cell ${hasClash ? 'has-clash' : ''}`}
@@ -2281,18 +2308,28 @@ function App() {
                                 {hasClash && (
                                   <div className="clash-indicator-badge">
                                     <span className="clash-dot" />
-                                    <span>Clash ({slotEvents.length})</span>
+                                    <span>Clash</span>
                                   </div>
                                 )}
-                                {slotEvents.map((event) => (
+                                {slotEvents.map((event) => {
+                                  const isClashing = clashingEventIds.has(event.id);
+                                  return (
                                   <div
                                     key={event.id}
-                                    className={`class-block ${hasClash ? 'class-block-clashing' : ''}`}
+                                    role="button"
+                                    tabIndex={0}
+                                    className={`class-block ${isClashing ? 'class-block-clashing' : ''}`}
                                     style={{
                                       background: event.theme.bg,
                                       borderColor: event.theme.border,
                                     }}
                                     onClick={() => setSelectedEvent(event)}
+                                    onKeyDown={(e) => {
+                                      if (e.key === 'Enter' || e.key === ' ') {
+                                        e.preventDefault();
+                                        setSelectedEvent(event);
+                                      }
+                                    }}
                                   >
                                     <div className="class-block-header">
                                       <span
@@ -2312,7 +2349,8 @@ function App() {
                                       </div>
                                     </div>
                                   </div>
-                                ))}
+                                  );
+                                })}
                               </div>
                             );
                           })}
@@ -2407,6 +2445,7 @@ function App() {
                                       setSetupEnrolledModules(prev => [...prev, mod].sort());
                                     } else {
                                       setSetupEnrolledModules(prev => prev.filter(m => m !== mod));
+                                      setSetupMixableModules(prev => prev.filter(m => m !== mod));
                                     }
                                   }}
                                 />
@@ -2573,6 +2612,12 @@ function App() {
                     <Icons.Upload />
                     <span>Select UP module PDF</span>
                   </button>
+                  {uploadError && (
+                    <div className="alert-error" style={{ marginTop: 16, maxWidth: 420, textAlign: 'left' }}>
+                      <Icons.AlertCircle />
+                      <span>{uploadError}</span>
+                    </div>
+                  )}
                   <button type="button" className="guide-link" onClick={() => setGuideOpen(true)}>
                     Where do I get this file?
                   </button>

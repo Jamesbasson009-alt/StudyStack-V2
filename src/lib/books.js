@@ -48,7 +48,23 @@ function requireUser(user) {
 
 export const MAX_IMAGE_BYTES = 5 * 1024 * 1024; // matches the bucket's file_size_limit in marketplace_schema.sql
 export const ALLOWED_IMAGE_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
+const IMAGE_EXT_BY_TYPE = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+};
 export const MAX_PRICE = 10000;
+
+/** Only allows http/https image URLs (rejects javascript:, data:, vbscript:, etc.). */
+export function isSafeImageUrl(url) {
+  if (!url || typeof url !== 'string') return false;
+  try {
+    const parsed = new URL(url.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -82,6 +98,9 @@ function validateListingFields(f) {
   if (price > MAX_PRICE) throw new MarketplaceError('invalid_listing', `Prices are capped at R${MAX_PRICE.toLocaleString('en-ZA')}.`);
   if (f.description && f.description.length > 2000) {
     throw new MarketplaceError('invalid_listing', 'Keep the description under 2000 characters.');
+  }
+  if (f.imageUrl && !isSafeImageUrl(f.imageUrl)) {
+    throw new MarketplaceError('invalid_listing', 'Image URL must start with https:// or http://.');
   }
 }
 
@@ -225,9 +244,12 @@ export async function createListing(fields) {
 }
 
 export async function updateListing(id, fields) {
+  requireUser(await currentUser());
   if (fields.title !== undefined || fields.price !== undefined) {
     // full-form edits always send both; status-only patches (sold/relist) skip this
-    validateListingFields({ title: fields.title ?? 'x', price: fields.price ?? 0, description: fields.description });
+    validateListingFields({ title: fields.title ?? 'x', price: fields.price ?? 0, description: fields.description, imageUrl: fields.imageUrl });
+  } else if (fields.imageUrl && !isSafeImageUrl(fields.imageUrl)) {
+    throw new MarketplaceError('invalid_listing', 'Image URL must start with https:// or http://.');
   }
   const patch = {};
   if (fields.title !== undefined) patch.title = fields.title.trim();
@@ -237,7 +259,7 @@ export async function updateListing(id, fields) {
   if (fields.condition !== undefined) patch.condition = fields.condition;
   if (fields.price !== undefined) patch.price = Number(fields.price);
   if (fields.description !== undefined) patch.description = fields.description?.trim() || null;
-  if (fields.imageUrl !== undefined) patch.image_url = fields.imageUrl || null;
+  if (fields.imageUrl !== undefined) patch.image_url = fields.imageUrl ? fields.imageUrl.trim() : null;
   if (fields.status !== undefined) patch.status = fields.status;
 
   const { error } = await supabase.from('book_listings').update(patch).eq('id', id);
@@ -261,6 +283,7 @@ function imagePathFromUrl(url) {
 }
 
 export async function deleteListing(id) {
+  requireUser(await currentUser());
   const { data: row } = await supabase.from('book_listings').select('image_url').eq('id', id).maybeSingle();
 
   const { error } = await supabase.from('book_listings').delete().eq('id', id);
@@ -276,13 +299,13 @@ export async function deleteListing(id) {
 /** Uploads to the `book-images` storage bucket (see marketplace_schema.sql) and returns its public URL. */
 export async function uploadListingImage(file) {
   const user = requireUser(await currentUser());
-  if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+  const ext = IMAGE_EXT_BY_TYPE[file?.type];
+  if (!ext) {
     throw new MarketplaceError('upload_failed', 'Use a JPG, PNG, or WebP photo.');
   }
   if (file.size > MAX_IMAGE_BYTES) {
     throw new MarketplaceError('upload_failed', 'That photo is over 5 MB. Try a smaller one.');
   }
-  const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
   const path = `${user.id}/${Date.now()}.${ext}`;
 
   const { error } = await supabase.storage.from('book-images').upload(path, file, {
@@ -369,6 +392,7 @@ export async function getPendingRequestCount() {
 }
 
 export async function respondToRequest(requestId, approve) {
+  requireUser(await currentUser());
   const { error } = await supabase
     .from('contact_requests')
     .update({ status: approve ? 'approved' : 'declined' }) // responded_at is stamped by a DB trigger

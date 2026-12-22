@@ -1,8 +1,17 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Icons } from './Icons.jsx';
 
 /** Slide-over with the full details of one timetable block. Renders nothing when event is null. */
 export function EventInspector({ event, onClose }) {
+  useEffect(() => {
+    if (!event) return undefined;
+    const onKey = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [event, onClose]);
+
   if (!event) return null;
   return (
     <div className="inspector-overlay" role="presentation" onClick={onClose}>
@@ -12,7 +21,6 @@ export function EventInspector({ event, onClose }) {
         aria-modal="true"
         aria-labelledby="inspector-title"
         onClick={(e) => e.stopPropagation()}
-        onKeyDown={(e) => { if (e.key === 'Escape') onClose(); }}
         tabIndex={-1}
       >
         <div className="inspector-header">

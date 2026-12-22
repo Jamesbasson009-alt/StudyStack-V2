@@ -213,7 +213,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
     },
     {
       q: "Is my personal student schedule data private?",
-      a: "Yes. StudyStack processes your timetable right inside your browser using client-side JavaScript. Your PDF file, course selections, and generated timetable never get sent to any server or cloud database. Only your account (your UP email and a hashed password) is stored, by our authentication provider. If you use the textbook marketplace, the listings and contact details you choose to share are stored too. See our Privacy Policy for the details."
+      a: "Your raw PDF is parsed right inside your browser using client-side JavaScript — the PDF file itself is never uploaded. When you're signed in, your parsed timetable data, module choices, selected groups, and preferences are saved privately to your account in Supabase so your schedule stays synced across sessions. If you turn on Friends sharing, your display name, semester, and class time slots are shared with friends who have your link. If you use the textbook marketplace, your listings and approved contact details are stored too. See our Privacy Policy for the details."
     },
     {
       q: "How does the textbook marketplace work?",
@@ -1300,7 +1300,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             </span>
             <span className="hero-trust-dot">•</span>
             <span className="hero-trust-item">
-              <span className="hero-trust-check"><IconCheck /></span> Timetable never leaves your browser
+              <span className="hero-trust-check"><IconCheck /></span> Raw PDF parsed in your browser
             </span>
             <span className="hero-trust-dot">•</span>
             <span className="hero-trust-item">
@@ -1435,7 +1435,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             <div className="feature-icon-wrapper"><IconLock /></div>
             <h3 className="feature-title">Private by Design</h3>
             <p className="feature-desc">
-              Your timetable and academic data never leave your device. No analytics trackers and no cloud uploads of your PDF.
+              Your raw PDF is parsed directly in your browser and never uploaded. Saved schedules stay private to your account, and no advertising or analytics trackers are used.
             </p>
           </div>
 
