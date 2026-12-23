@@ -880,18 +880,26 @@ export function ClassListView({
 
         @media (max-width: 640px) {
           .clv-root { gap: 14px; }
-          .clv-next-card { padding: 15px 14px; gap: 12px; }
-          .clv-next-top { flex-direction: column; gap: 10px; }
-          .clv-next-info { flex: 1 1 auto; width: 100%; }
-          .clv-next-right {
-            width: 100%;
+          .clv-next-card { padding: 13px 14px; gap: 10px; }
+          .clv-next-top {
             flex-direction: row;
             align-items: center;
-            justify-content: space-between;
-            padding-top: 8px;
-            border-top: 1px solid var(--border-subtle);
+            flex-wrap: nowrap;
+            gap: 10px;
           }
-          .clv-next-action { min-height: 40px; padding: 8px 14px; }
+          .clv-next-info { flex: 1 1 auto; min-width: 0; gap: 3px; }
+          .clv-next-headline { font-size: 18px; }
+          .clv-next-meta { font-size: 12.5px; }
+          .clv-next-right {
+            flex-direction: column;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 4px;
+            flex-shrink: 0;
+          }
+          .clv-next-countdown { font-size: 12px; }
+          .clv-next-action { min-height: 38px; padding: 6px 11px; font-size: 12px; }
+          .clv-timeline-wrap { padding-top: 9px; gap: 4px; }
           .clv-title { font-size: 22px; }
           .clv-search-input { font-size: 16px; height: 46px; }
           .clv-filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -1020,7 +1028,7 @@ export function ClassListView({
                 className="clv-next-action"
                 onClick={() => jumpToEvent(upNext.primary)}
               >
-                {upNext.kind === 'in_class' ? 'View class' : 'Jump to class'}
+                View
               </button>
             </div>
           </div>

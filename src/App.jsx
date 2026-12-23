@@ -94,10 +94,32 @@ function App() {
   const [solutionIndex, setSolutionIndex] = useState(0);
 
   const [guideOpen, setGuideOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const [busyLabel, setBusyLabel] = useState('');
   const [hydrated, setHydrated] = useState(false); // saved timetable has been loaded (or there was none)
 
   const fileInputRef = useRef(null);
+  const menuRef = useRef(null);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onPointerDown = (e) => {
+      if (menuRef.current && !menuRef.current.contains(e.target)) {
+        setMenuOpen(false);
+      }
+    };
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    document.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('touchstart', onPointerDown);
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', onPointerDown);
+      document.removeEventListener('touchstart', onPointerDown);
+      document.removeEventListener('keydown', onKeyDown);
+    };
+  }, [menuOpen]);
 
   const records = parsedData?.records || [];
 
@@ -791,46 +813,10 @@ function App() {
           align-items: center;
           gap: 8px;
           flex-shrink: 0;
+          position: relative;
         }
 
-        .btn-friends {
-          background: #eff6ff;
-          border-color: #bfdbfe;
-          color: var(--action-primary);
-        }
-
-        .btn-friends:hover {
-          background: #dbeafe;
-          border-color: #93c5fd;
-        }
-
-        .btn-friends .badge-tag {
-          background: var(--action-primary);
-          color: #ffffff;
-          border-color: var(--action-primary);
-          font-weight: 700;
-          padding: 1px 6px;
-        }
-
-        /* Workspace Toolbar (replaces crowded scrollable header strip) */
-        .workspace-bar {
-          background: var(--bg-surface);
-          border-bottom: 1px solid var(--border-color);
-          padding: 12px 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 12px;
-        }
-
-        .workspace-bar-top {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 10px 16px;
-        }
-
-        .workspace-view-tabs {
+        .header-center-tabs {
           display: inline-flex;
           align-items: center;
           gap: 2px;
@@ -848,7 +834,7 @@ function App() {
           background: transparent;
           border: none;
           border-radius: 7px;
-          padding: 7px 13px;
+          padding: 6px 12px;
           cursor: pointer;
           display: inline-flex;
           align-items: center;
@@ -867,53 +853,248 @@ function App() {
           box-shadow: 0 1px 2px rgba(13, 27, 46, 0.08);
         }
 
-        .workspace-primary-actions {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          flex-wrap: wrap;
+        /* User / Controls Dropdown Menu */
+        .user-menu-wrap {
+          position: relative;
         }
 
-        .workspace-controls {
+        .user-menu-trigger {
+          font-family: var(--font-sans);
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--text-primary);
+          background: var(--bg-surface);
+          border: 1px solid var(--border-color);
+          border-radius: 9px;
+          padding: 6px 11px;
+          min-height: 38px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          gap: 7px;
+          white-space: nowrap;
+          transition: background 0.12s ease, border-color 0.12s ease;
+        }
+
+        .user-menu-trigger:hover,
+        .user-menu-trigger[aria-expanded="true"] {
+          background: var(--bg-subtle);
+          border-color: var(--border-strong);
+        }
+
+        .user-menu-trigger:focus-visible {
+          outline: 2px solid var(--accent-blue);
+          outline-offset: 2px;
+        }
+
+        .user-menu-label-desktop {
+          font-family: var(--font-mono);
+          font-size: 12.5px;
+          font-weight: 600;
+          color: var(--action-primary);
+        }
+
+        .user-menu-label-mobile {
+          display: none;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--text-primary);
+        }
+
+        .user-menu-chevron {
+          display: inline-flex;
+          color: var(--text-muted);
+          transition: transform 0.15s ease;
+        }
+
+        .user-menu-trigger[aria-expanded="true"] .user-menu-chevron {
+          transform: rotate(180deg);
+          color: var(--action-primary);
+        }
+
+        .user-menu-backdrop {
+          display: none;
+        }
+
+        .user-menu-panel {
+          position: absolute;
+          top: calc(100% + 8px);
+          right: 0;
+          width: 304px;
+          max-height: calc(100dvh - 76px);
+          overflow-y: auto;
+          background: var(--bg-surface);
+          border: 1px solid var(--border-color);
+          border-radius: 14px;
+          box-shadow: 0 12px 32px rgba(13, 27, 46, 0.14), 0 2px 6px rgba(13, 27, 46, 0.06);
+          z-index: 60;
+          padding: 6px;
+          display: flex;
+          flex-direction: column;
+        }
+
+        .menu-section {
+          padding: 8px 10px;
+          display: flex;
+          flex-direction: column;
+          gap: 7px;
+        }
+
+        .menu-section + .menu-section {
+          border-top: 1px solid var(--border-subtle);
+        }
+
+        .menu-section-mobile-only {
+          display: none;
+        }
+
+        .menu-account-email {
+          font-family: var(--font-mono);
+          font-size: 12px;
+          color: var(--text-secondary);
+          overflow-wrap: anywhere;
+        }
+
+        .menu-account-sub {
+          font-size: 12px;
+          color: var(--text-muted);
+        }
+
+        .menu-label {
+          font-size: 11px;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.05em;
+          color: var(--text-muted);
+        }
+
+        .menu-item-btn {
+          width: 100%;
           display: flex;
           align-items: center;
           justify-content: space-between;
-          flex-wrap: wrap;
-          gap: 10px 18px;
-          padding-top: 10px;
-          border-top: 1px solid var(--border-color);
+          gap: 10px;
+          padding: 9px 10px;
+          min-height: 40px;
+          background: transparent;
+          border: none;
+          border-radius: 8px;
+          font-family: var(--font-sans);
+          font-size: 13.5px;
+          font-weight: 600;
+          color: var(--text-primary);
+          cursor: pointer;
+          text-align: left;
+          transition: background 0.12s ease, color 0.12s ease;
         }
 
-        .workspace-controls-left {
-          display: flex;
+        .menu-item-btn:hover:not(:disabled) {
+          background: var(--bg-subtle);
+        }
+
+        .menu-item-btn:disabled {
+          opacity: 0.5;
+          cursor: not-allowed;
+        }
+
+        .menu-item-left {
+          display: inline-flex;
           align-items: center;
-          flex-wrap: wrap;
-          gap: 10px 16px;
+          gap: 9px;
         }
 
-        .control-group {
-          display: flex;
-          align-items: center;
-          gap: 8px;
-          flex-wrap: wrap;
-        }
-
-        .control-label {
+        .menu-item-meta {
+          font-family: var(--font-mono);
           font-size: 11.5px;
           font-weight: 600;
-          text-transform: uppercase;
-          letter-spacing: 0.04em;
           color: var(--text-muted);
-          white-space: nowrap;
         }
 
-        .pref-segmented {
-          display: inline-flex;
+        .menu-item-primary {
+          color: var(--action-primary);
+        }
+
+        .menu-item-danger {
+          color: var(--danger);
+        }
+
+        .menu-view-grid {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 3px;
           background: var(--bg-subtle);
           border: 1px solid var(--border-color);
           border-radius: 9px;
           padding: 3px;
-          gap: 2px;
+        }
+
+        .menu-sem-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 3px;
+          background: var(--bg-subtle);
+          border: 1px solid var(--border-color);
+          border-radius: 9px;
+          padding: 3px;
+        }
+
+        .menu-pref-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4px;
+          background: var(--bg-subtle);
+          border: 1px solid var(--border-color);
+          border-radius: 9px;
+          padding: 3px;
+        }
+
+        .menu-seg-btn {
+          font-family: var(--font-sans);
+          font-size: 12.5px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          background: transparent;
+          border: none;
+          border-radius: 6px;
+          padding: 7px 6px;
+          min-height: 36px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 5px;
+          white-space: nowrap;
+          transition: background 0.12s ease, color 0.12s ease;
+        }
+
+        .menu-seg-btn:hover {
+          color: var(--text-primary);
+        }
+
+        .menu-seg-btn.active {
+          background: var(--bg-surface);
+          color: var(--action-primary);
+          box-shadow: 0 1px 2px rgba(13, 27, 46, 0.08);
+        }
+
+        /* Slim conditional notice bar (only when filtered or clashing) */
+        .focus-notice-bar {
+          margin: 12px 20px 0;
+          padding: 9px 14px;
+          background: var(--accent-blue-subtle);
+          border: 1px solid #bfdbfe;
+          border-radius: 10px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          font-size: 13px;
+          color: var(--action-primary);
+        }
+
+        .table-back-mobile {
+          display: none;
+          align-self: flex-start;
         }
 
         /* Buttons & Segmented Controls */
@@ -1902,77 +2083,44 @@ function App() {
             grid-template-columns: 1fr;
           }
 
-          /* Header stays a single calm row — zero sideways scrolling. */
+          /* Header stays a single ultra-calm row; everything else lives in the menu dropdown. */
           .header-bar {
-            height: auto;
+            height: 54px;
             min-height: 54px;
             flex-wrap: nowrap;
             gap: 8px;
-            padding: 8px 12px;
-            position: static;
+            padding: 0 12px;
+            position: sticky;
+            top: 0;
           }
-          .workspace-bar {
-            padding: 12px;
-            gap: 10px;
-          }
-          .workspace-bar-top {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-          }
-          .workspace-view-tabs {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            width: 100%;
-          }
-          .view-tab-btn {
-            justify-content: center;
-            min-height: 42px;
-            padding: 8px 8px;
-          }
-          .workspace-primary-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            width: 100%;
-            gap: 8px;
-          }
-          .workspace-primary-actions .btn {
-            justify-content: center;
-            min-height: 44px;
-            width: 100%;
-          }
-          .workspace-controls {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-          }
-          .workspace-controls-left {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 10px;
-          }
-          .control-group {
-            flex-direction: column;
-            align-items: stretch;
-            gap: 5px;
-          }
-          .segmented-group {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            width: 100%;
-          }
-          .pref-segmented {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            width: 100%;
-            gap: 4px;
-          }
-          .segmented-btn {
+          .header-center-tabs { display: none; }
+          .menu-section-mobile-only { display: flex; }
+          .table-back-mobile { display: inline-flex; }
+          .user-menu-trigger {
             min-height: 40px;
-            justify-content: center;
-            white-space: nowrap;
-            padding: 7px 10px;
+            padding: 6px 11px;
           }
+          .user-menu-backdrop {
+            display: block;
+            position: fixed;
+            inset: 0;
+            background: rgba(13, 27, 46, 0.24);
+            z-index: 55;
+          }
+          .user-menu-panel {
+            position: fixed;
+            top: 58px;
+            right: 12px;
+            left: 12px;
+            width: auto;
+            max-width: 380px;
+            margin-left: auto;
+            max-height: calc(100dvh - 76px);
+          }
+          .menu-item-btn { min-height: 44px; }
+          .menu-seg-btn { min-height: 42px; }
+          .focus-notice-bar { margin: 10px 12px 0; }
+
           .btn { min-height: 40px; }
           .btn-sm { min-height: 38px; }
           .module-checkbox-label { min-height: 40px; padding: 8px 10px; }
@@ -1993,7 +2141,8 @@ function App() {
         @media (max-width: 640px) {
           .header-home-link { display: none; }
           .account-chip { display: none; }
-          .view-tab-btn .badge-tag { display: none; }
+          .user-menu-label-desktop { display: none; }
+          .user-menu-label-mobile { display: inline; }
           .timetable-grid { grid-template-columns: 52px repeat(5, minmax(132px, 1fr)); }
           .time-col-cell { padding: 10px 4px; font-size: 11px; }
           .setup-options-grid-2 { grid-template-columns: 1fr; }
@@ -2084,33 +2233,252 @@ function App() {
           </button>
         </div>
 
-        <div className="header-actions">
-          {!(records.length > 0 && selectedSemester && activeTab !== 'table') && (
+        {records.length > 0 && (
+          <div className="header-center-tabs" role="tablist" aria-label="Workspace view">
             <button
               type="button"
-              className="btn btn-friends"
-              onClick={share.openModal}
-              title="Share your timetable and find free time with friends"
+              role="tab"
+              aria-selected={activeTab === 'list'}
+              className={`view-tab-btn ${activeTab === 'list' ? 'active' : ''}`}
+              onClick={() => setActiveTab('list')}
             >
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                <circle cx="9" cy="7" r="4"></circle>
-                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-              </svg>
-              <span>Friends</span>
-              {share.friends.length > 0 && <span className="badge-tag">{share.friends.length}</span>}
+              <Icons.List />
+              <span>List</span>
             </button>
-          )}
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'grid'}
+              className={`view-tab-btn ${activeTab === 'grid' ? 'active' : ''}`}
+              onClick={() => setActiveTab('grid')}
+            >
+              <Icons.Calendar />
+              <span>Grid</span>
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'table'}
+              className={`view-tab-btn ${activeTab === 'table' ? 'active' : ''}`}
+              onClick={() => setActiveTab('table')}
+            >
+              <Icons.Table />
+              <span>Records</span>
+            </button>
+          </div>
+        )}
 
-          {session ? (
-            <>
-              <span className="account-chip" title={session.email}>u{session.studentNumber}</span>
-              <button className="btn" onClick={handleSignOut}>Sign out</button>
-            </>
-          ) : (
-            <button className="btn btn-primary" onClick={() => navigateTo('auth')}>Sign in</button>
-          )}
+        <div className="header-actions">
+          <div className="user-menu-wrap" ref={menuRef}>
+            <button
+              type="button"
+              className="user-menu-trigger"
+              aria-haspopup="menu"
+              aria-expanded={menuOpen}
+              aria-label="Open menu"
+              onClick={() => setMenuOpen((o) => !o)}
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+              <span className="user-menu-label-desktop">
+                {session ? `u${session.studentNumber}` : 'Menu'}
+              </span>
+              <span className="user-menu-label-mobile">Menu</span>
+              <span className="user-menu-chevron" aria-hidden="true">
+                <Icons.ChevronDown />
+              </span>
+            </button>
+
+            {menuOpen && (
+              <>
+                <div
+                  className="user-menu-backdrop"
+                  onClick={() => setMenuOpen(false)}
+                  aria-hidden="true"
+                />
+                <div className="user-menu-panel" role="menu" aria-label="Account and timetable options">
+                  {session && (
+                    <div className="menu-section">
+                      <span className="menu-account-email">{session.email}</span>
+                      {records.length > 0 && selectedSemester && (
+                        <span className="menu-account-sub">
+                          {selectedSemester === 'S1' ? 'Semester 1' : 'Semester 2'} · {events.length} session{events.length === 1 ? '' : 's'}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  {records.length > 0 && (
+                    <div className="menu-section menu-section-mobile-only">
+                      <span className="menu-label">View</span>
+                      <div className="menu-view-grid" role="group" aria-label="Workspace view">
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${activeTab === 'list' ? 'active' : ''}`}
+                          onClick={() => { setActiveTab('list'); setMenuOpen(false); }}
+                        >
+                          <Icons.List />
+                          <span>List</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${activeTab === 'grid' ? 'active' : ''}`}
+                          onClick={() => { setActiveTab('grid'); setMenuOpen(false); }}
+                        >
+                          <Icons.Calendar />
+                          <span>Grid</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${activeTab === 'table' ? 'active' : ''}`}
+                          onClick={() => { setActiveTab('table'); setMenuOpen(false); }}
+                        >
+                          <Icons.Table />
+                          <span>Records</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="menu-section">
+                    <span className="menu-label">Actions</span>
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="menu-item-btn menu-item-primary"
+                      onClick={() => { setMenuOpen(false); share.openModal(); }}
+                    >
+                      <span className="menu-item-left">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                          <circle cx="9" cy="7" r="4"></circle>
+                          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                        </svg>
+                        <span>Friends</span>
+                      </span>
+                      <span className="menu-item-meta">
+                        {share.friends.length > 0 ? share.friends.length : 'Free time'}
+                      </span>
+                    </button>
+
+                    {records.length > 0 && selectedSemester && (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="menu-item-btn"
+                        disabled={isExporting}
+                        onClick={() => { setMenuOpen(false); downloadPdf(); }}
+                      >
+                        <span className="menu-item-left">
+                          <Icons.Download />
+                          <span>{isExporting ? 'Exporting PDF…' : 'Export PDF'}</span>
+                        </span>
+                        <span className="menu-item-meta">A4</span>
+                      </button>
+                    )}
+                  </div>
+
+                  {records.length > 0 && selectedSemester && (
+                    <div className="menu-section">
+                      <span className="menu-label">Semester</span>
+                      <div className="menu-sem-grid" role="group" aria-label="Semester">
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${selectedSemester === 'S1' ? 'active' : ''}`}
+                          onClick={() => handleSwitchSemester('S1')}
+                        >
+                          S1
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${selectedSemester === 'S2' ? 'active' : ''}`}
+                          onClick={() => handleSwitchSemester('S2')}
+                        >
+                          S2
+                        </button>
+                      </div>
+
+                      <span className="menu-label" style={{ marginTop: 4 }}>Schedule style</span>
+                      <div className="menu-pref-grid" role="group" aria-label="Schedule style">
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
+                          onClick={() => handleTogglePreference('morning')}
+                        >
+                          <Icons.Sun />
+                          <span>Morning</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
+                          onClick={() => handleTogglePreference('afternoon')}
+                        >
+                          <Icons.Sunset />
+                          <span>Afternoon</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
+                          onClick={() => handleTogglePreference('free_day')}
+                        >
+                          <Icons.Coffee />
+                          <span>Free day</span>
+                        </button>
+                        <button
+                          type="button"
+                          className={`menu-seg-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
+                          onClick={() => handleTogglePreference('early_friday')}
+                        >
+                          <Icons.Zap />
+                          <span>Early Fri</span>
+                        </button>
+                      </div>
+                    </div>
+                  )}
+
+                  <div className="menu-section">
+                    <button
+                      type="button"
+                      role="menuitem"
+                      className="menu-item-btn"
+                      onClick={() => { setMenuOpen(false); navigateTo('landing'); }}
+                    >
+                      <span className="menu-item-left">
+                        <Icons.ChevronLeft />
+                        <span>Back to home</span>
+                      </span>
+                    </button>
+                    {session ? (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="menu-item-btn menu-item-danger"
+                        onClick={() => { setMenuOpen(false); handleSignOut(); }}
+                      >
+                        <span className="menu-item-left">
+                          <span>Sign out</span>
+                        </span>
+                      </button>
+                    ) : (
+                      <button
+                        type="button"
+                        role="menuitem"
+                        className="menu-item-btn menu-item-primary"
+                        onClick={() => { setMenuOpen(false); navigateTo('auth'); }}
+                      >
+                        <span className="menu-item-left">
+                          <span>Sign in</span>
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
         </div>
       </header>
 
@@ -2329,172 +2697,18 @@ function App() {
             )}
           </aside>
 
-          {/* Main Canvas */}
+          {/* Main Canvas — starts straight with your classes, no heavy toolbar */}
           <main className="main-canvas">
-            {records.length > 0 && (
-              <div className="workspace-bar">
-                <div className="workspace-bar-top">
-                  <div className="workspace-view-tabs" role="tablist" aria-label="Workspace view">
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === 'list'}
-                      className={`view-tab-btn ${activeTab === 'list' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('list')}
-                    >
-                      <Icons.List />
-                      <span>List</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === 'grid'}
-                      className={`view-tab-btn ${activeTab === 'grid' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('grid')}
-                    >
-                      <Icons.Calendar />
-                      <span>Grid</span>
-                    </button>
-                    <button
-                      type="button"
-                      role="tab"
-                      aria-selected={activeTab === 'table'}
-                      className={`view-tab-btn ${activeTab === 'table' ? 'active' : ''}`}
-                      onClick={() => setActiveTab('table')}
-                    >
-                      <Icons.Table />
-                      <span>Records</span>
-                      <span className="badge-tag">{records.length}</span>
-                    </button>
-                  </div>
-
-                  {selectedSemester && (
-                    <div className="workspace-primary-actions">
-                      <button
-                        type="button"
-                        className="btn btn-friends"
-                        onClick={share.openModal}
-                        title="Share your timetable and find free time with friends"
-                      >
-                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                          <circle cx="9" cy="7" r="4"></circle>
-                          <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                          <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                        </svg>
-                        <span>Friends</span>
-                        {share.friends.length > 0 && <span className="badge-tag">{share.friends.length}</span>}
-                      </button>
-
-                      <button
-                        type="button"
-                        className="btn btn-primary"
-                        onClick={downloadPdf}
-                        disabled={isExporting}
-                      >
-                        <Icons.Download />
-                        <span>{isExporting ? 'Exporting…' : 'Export PDF'}</span>
-                      </button>
-                    </div>
-                  )}
-                </div>
-
-                {selectedSemester && (
-                  <div className="workspace-controls">
-                    <div className="workspace-controls-left">
-                      <div className="control-group">
-                        <span className="control-label">Semester</span>
-                        <div className="segmented-group" role="group" aria-label="Semester">
-                          <button
-                            type="button"
-                            className={`segmented-btn ${selectedSemester === 'S1' ? 'active' : ''}`}
-                            onClick={() => handleSwitchSemester('S1')}
-                          >
-                            S1
-                          </button>
-                          <button
-                            type="button"
-                            className={`segmented-btn ${selectedSemester === 'S2' ? 'active' : ''}`}
-                            onClick={() => handleSwitchSemester('S2')}
-                          >
-                            S2
-                          </button>
-                        </div>
-                      </div>
-
-                      <div className="control-group">
-                        <span className="control-label">Style</span>
-                        <div className="pref-segmented" role="group" aria-label="Schedule style">
-                          <button
-                            type="button"
-                            className={`segmented-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
-                            onClick={() => handleTogglePreference('morning')}
-                            title="Earlier classes first"
-                          >
-                            <Icons.Sun />
-                            <span>Morning</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={`segmented-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
-                            onClick={() => handleTogglePreference('afternoon')}
-                            title="Later classes first"
-                          >
-                            <Icons.Sunset />
-                            <span>Afternoon</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={`segmented-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
-                            onClick={() => handleTogglePreference('free_day')}
-                            title="Maximize days with 0 classes or lightest day"
-                          >
-                            <Icons.Coffee />
-                            <span>Free day</span>
-                          </button>
-                          <button
-                            type="button"
-                            className={`segmented-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
-                            onClick={() => handleTogglePreference('early_friday')}
-                            title="Finish Friday as early as possible"
-                          >
-                            <Icons.Zap />
-                            <span>Early Fri</span>
-                          </button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="canvas-meta">
-                      <span className="font-mono" style={{ fontWeight: 600, color: 'var(--text-primary)' }}>
-                        {events.length}
-                      </span>
-                      <span>sessions</span>
-
-                      {totalClashes > 0 && (
-                        <span className="clash-summary-chip">
-                          <Icons.AlertCircle />
-                          <span>{totalClashes} clashing slot{totalClashes === 1 ? '' : 's'}</span>
-                        </span>
-                      )}
-
-                      {selectedModuleFilter !== 'ALL' && (
-                        <>
-                          <span className="status-chip">
-                            Focus: {selectedModuleFilter}
-                          </span>
-                          <button
-                            type="button"
-                            className="btn btn-sm"
-                            onClick={() => setSelectedModuleFilter('ALL')}
-                          >
-                            Reset focus
-                          </button>
-                        </>
-                      )}
-                    </div>
-                  </div>
-                )}
+            {records.length > 0 && selectedSemester && selectedModuleFilter !== 'ALL' && activeTab === 'grid' && (
+              <div className="focus-notice-bar">
+                <span>Filtered to <strong>{selectedModuleFilter}</strong></span>
+                <button
+                  type="button"
+                  className="btn btn-sm"
+                  onClick={() => setSelectedModuleFilter('ALL')}
+                >
+                  Show all modules
+                </button>
               </div>
             )}
 
@@ -2873,58 +3087,15 @@ function App() {
         </div>
       ) : (
         /* Tabular View */
-        <>
-          <div className="workspace-bar">
-            <div className="workspace-bar-top">
-              <div className="workspace-view-tabs" role="tablist" aria-label="Workspace view">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={false}
-                  className="view-tab-btn"
-                  onClick={() => setActiveTab('list')}
-                >
-                  <Icons.List />
-                  <span>List</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={false}
-                  className="view-tab-btn"
-                  onClick={() => setActiveTab('grid')}
-                >
-                  <Icons.Calendar />
-                  <span>Grid</span>
-                </button>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={true}
-                  className="view-tab-btn active"
-                  onClick={() => setActiveTab('table')}
-                >
-                  <Icons.Table />
-                  <span>Records</span>
-                  {records.length > 0 && <span className="badge-tag">{records.length}</span>}
-                </button>
-              </div>
-              {selectedSemester && (
-                <div className="workspace-primary-actions">
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    onClick={downloadPdf}
-                    disabled={isExporting}
-                  >
-                    <Icons.Download />
-                    <span>{isExporting ? 'Exporting…' : 'Export PDF'}</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-          <div className="table-view-container">
+        <div className="table-view-container">
+          <button
+            type="button"
+            className="btn btn-sm table-back-mobile"
+            onClick={() => setActiveTab('list')}
+          >
+            <Icons.ChevronLeft />
+            <span>Back to classes</span>
+          </button>
 
           {parsedData ? (
             <div className="table-summary-bar">
@@ -3055,7 +3226,6 @@ function App() {
             </table>
           </div>
         </div>
-        </>
       )}
 
       <EventInspector event={selectedEvent} onClose={() => setSelectedEvent(null)} />
