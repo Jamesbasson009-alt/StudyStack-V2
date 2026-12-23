@@ -19,6 +19,7 @@ import { EventInspector } from './components/EventInspector.jsx';
 import { GeneratingOverlay } from './components/GeneratingOverlay.jsx';
 import { PortalGuideModal } from './components/PortalGuideModal.jsx';
 import { FriendsModal, useFriendsShare } from './components/FriendsModal.jsx';
+import { ClassListView } from './components/ClassListView.jsx';
 
 function GeneratorSeo() {
   useSeo({
@@ -61,7 +62,7 @@ function App() {
     };
   }, []);
 
-  const [activeTab, setActiveTab] = useState('grid'); // 'grid' | 'table'
+  const [activeTab, setActiveTab] = useState('list'); // 'list' | 'grid' | 'table'
   const [uploadState, setUploadState] = useState('idle'); // 'idle' | 'processing' | 'done'
   const [selectedEvent, setSelectedEvent] = useState(null);
   const [isExporting, setIsExporting] = useState(false);
@@ -1921,13 +1922,13 @@ function App() {
           }
           .workspace-view-tabs {
             display: grid;
-            grid-template-columns: 1fr 1fr;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             width: 100%;
           }
           .view-tab-btn {
             justify-content: center;
-            min-height: 40px;
-            padding: 8px 10px;
+            min-height: 42px;
+            padding: 8px 8px;
           }
           .workspace-primary-actions {
             display: grid;
@@ -1992,6 +1993,7 @@ function App() {
         @media (max-width: 640px) {
           .header-home-link { display: none; }
           .account-chip { display: none; }
+          .view-tab-btn .badge-tag { display: none; }
           .timetable-grid { grid-template-columns: 52px repeat(5, minmax(132px, 1fr)); }
           .time-col-cell { padding: 10px 4px; font-size: 11px; }
           .setup-options-grid-2 { grid-template-columns: 1fr; }
@@ -2083,7 +2085,7 @@ function App() {
         </div>
 
         <div className="header-actions">
-          {!(records.length > 0 && selectedSemester && activeTab === 'grid') && (
+          {!(records.length > 0 && selectedSemester && activeTab !== 'table') && (
             <button
               type="button"
               className="btn btn-friends"
@@ -2112,7 +2114,7 @@ function App() {
         </div>
       </header>
 
-      {activeTab === 'grid' ? (
+      {activeTab !== 'table' ? (
         <div className={`workspace-grid${records.length > 0 && selectedSemester ? ' has-timetable' : ''}`}>
           {/* Left Control Rail */}
           <aside className="sidebar-rail">
@@ -2336,12 +2338,22 @@ function App() {
                     <button
                       type="button"
                       role="tab"
+                      aria-selected={activeTab === 'list'}
+                      className={`view-tab-btn ${activeTab === 'list' ? 'active' : ''}`}
+                      onClick={() => setActiveTab('list')}
+                    >
+                      <Icons.List />
+                      <span>List</span>
+                    </button>
+                    <button
+                      type="button"
+                      role="tab"
                       aria-selected={activeTab === 'grid'}
                       className={`view-tab-btn ${activeTab === 'grid' ? 'active' : ''}`}
                       onClick={() => setActiveTab('grid')}
                     >
                       <Icons.Calendar />
-                      <span>Timetable</span>
+                      <span>Grid</span>
                     </button>
                     <button
                       type="button"
@@ -2502,6 +2514,17 @@ function App() {
             <div className="timetable-container">
               {records.length > 0 ? (
                 selectedSemester ? (
+                  activeTab === 'list' ? (
+                    <ClassListView
+                      allEvents={baseEvents}
+                      events={events}
+                      clashingEventIds={clashingEventIds}
+                      selectedModuleFilter={selectedModuleFilter}
+                      onSelectModuleFilter={setSelectedModuleFilter}
+                      onInspectEvent={setSelectedEvent}
+                      selectedSemester={selectedSemester}
+                    />
+                  ) : (
                   <div className="timetable-board">
                     <div className="timetable-grid">
                       <div className="grid-header-cell" style={{ background: '#f8fafc' }}>
@@ -2577,6 +2600,7 @@ function App() {
                       ))}
                     </div>
                   </div>
+                  )
                 ) : (
                   /* Module Selection & Configuration Screen */
                   <div className="setup-workflow-card">
@@ -2858,10 +2882,20 @@ function App() {
                   role="tab"
                   aria-selected={false}
                   className="view-tab-btn"
+                  onClick={() => setActiveTab('list')}
+                >
+                  <Icons.List />
+                  <span>List</span>
+                </button>
+                <button
+                  type="button"
+                  role="tab"
+                  aria-selected={false}
+                  className="view-tab-btn"
                   onClick={() => setActiveTab('grid')}
                 >
                   <Icons.Calendar />
-                  <span>Timetable</span>
+                  <span>Grid</span>
                 </button>
                 <button
                   type="button"
