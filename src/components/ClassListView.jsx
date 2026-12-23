@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { DAYS } from '../lib/timetableEvents.js';
 import { parseTimeRange } from '../lib/timetableGenerator.js';
 import { Icons } from './Icons.jsx';
@@ -18,10 +18,6 @@ const JS_DAY_TO_SHORT = {
   4: 'Thu',
   5: 'Fri',
 };
-
-const DAY_BAR_START = 7 * 60 + 30; // 07:30
-const DAY_BAR_END = 18 * 60 + 30; // 18:30
-const DAY_BAR_SPAN = DAY_BAR_END - DAY_BAR_START;
 
 const ACTIVITY_FILTERS = [
   { id: 'ALL', label: 'All' },
@@ -44,15 +40,6 @@ function formatDuration(minutes) {
   const h = Math.floor(minutes / 60);
   const m = Math.round(minutes % 60);
   if (h === 0) return `${m} min`;
-  if (m === 0) return h === 1 ? '1 hour' : `${h} hours`;
-  return `${h}h ${m}m`;
-}
-
-function formatCountdown(minutes) {
-  if (minutes <= 1) return '1 min';
-  if (minutes < 60) return `${Math.round(minutes)} min`;
-  const h = Math.floor(minutes / 60);
-  const m = Math.round(minutes % 60);
   if (m === 0) return h === 1 ? '1 hour' : `${h} hours`;
   return `${h}h ${m}m`;
 }
@@ -97,14 +84,12 @@ export function ClassListView({
   selectedModuleFilter,
   onSelectModuleFilter,
   onInspectEvent,
-  selectedSemester,
 }) {
   const [now, setNow] = useState(() => new Date());
   const [search, setSearch] = useState('');
   const [activityFilter, setActivityFilter] = useState('ALL');
   const [dayFilter, setDayFilter] = useState('ALL');
   const [expandedId, setExpandedId] = useState(null);
-  const rowRefs = useRef({});
 
   useEffect(() => {
     const id = setInterval(() => setNow(new Date()), 30000);
@@ -114,75 +99,6 @@ export function ClassListView({
   const todayShort = JS_DAY_TO_SHORT[now.getDay()] || null;
   const nowMinutes = now.getHours() * 60 + now.getMinutes();
   const orderedDays = useMemo(() => getOrderedDays(todayShort), [todayShort]);
-
-  // Organize ALL events by day so the "Up Next" card always stays accurate even when filtering.
-  const allByDay = useMemo(() => {
-    const map = {};
-    DAYS.forEach((d) => { map[d] = []; });
-    allEvents.forEach((ev) => {
-      if (map[ev.day]) map[ev.day].push(ev);
-    });
-    DAYS.forEach((d) => { map[d] = enrichAndSort(map[d]); });
-    return map;
-  }, [allEvents]);
-
-  // Compute current / next class status for the header strip above the list.
-  const upNext = useMemo(() => {
-    if (!allEvents.length) return null;
-    const todayClasses = todayShort ? allByDay[todayShort] || [] : [];
-
-    // 1. Check if a class is running right now
-    const current = todayClasses.find((ev) => ev.startMin <= nowMinutes && nowMinutes < ev.endMin);
-    if (current) {
-      const laterToday = todayClasses.find((ev) => ev.startMin >= current.endMin);
-      return {
-        kind: 'in_class',
-        statusLabel: 'In class now',
-        countdown: `${formatCountdown(current.endMin - nowMinutes)} left`,
-        primary: current,
-        primaryDay: todayShort,
-        secondary: laterToday ? { ev: laterToday, day: todayShort, prefix: 'Then' } : null,
-        todayClasses,
-      };
-    }
-
-    // 2. Check for the next class later today
-    const nextToday = todayClasses.find((ev) => ev.startMin > nowMinutes);
-    if (nextToday) {
-      const prevToday = [...todayClasses].reverse().find((ev) => ev.endMin <= nowMinutes);
-      return {
-        kind: 'upcoming_today',
-        statusLabel: prevToday ? 'Free right now' : 'Next class today',
-        countdown: `In ${formatCountdown(nextToday.startMin - nowMinutes)}`,
-        primary: nextToday,
-        primaryDay: todayShort,
-        secondary: null,
-        todayClasses,
-      };
-    }
-
-    // 3. Done for today (or weekend) — find the next day in the week with classes
-    const searchOrder = todayShort ? orderedDays.slice(1) : orderedDays;
-    for (const d of searchOrder) {
-      const dayList = allByDay[d] || [];
-      if (dayList.length > 0) {
-        const isTomorrow = todayShort && orderedDays[1] === d;
-        return {
-          kind: todayShort ? 'done_today' : 'weekend',
-          statusLabel: todayShort
-            ? (todayClasses.length > 0 ? 'Done for today' : 'No classes today')
-            : 'Weekend',
-          countdown: isTomorrow ? 'Tomorrow' : FULL_DAY_NAMES[d],
-          primary: dayList[0],
-          primaryDay: d,
-          secondary: null,
-          todayClasses,
-        };
-      }
-    }
-
-    return null;
-  }, [allByDay, allEvents.length, nowMinutes, orderedDays, todayShort]);
 
   // Filter events for the main searchable feed.
   const filteredEvents = useMemo(() => {
@@ -257,25 +173,9 @@ export function ClassListView({
     if (selectedModuleFilter !== 'ALL') onSelectModuleFilter('ALL');
   };
 
-  const jumpToEvent = (ev) => {
-    if (!ev) return;
-    setActivityFilter('ALL');
-    setSearch('');
-    if (dayFilter !== 'ALL' && dayFilter !== ev.day) setDayFilter('ALL');
-    if (selectedModuleFilter !== 'ALL' && selectedModuleFilter !== ev.title) onSelectModuleFilter('ALL');
-    setExpandedId(ev.id);
-    requestAnimationFrame(() => {
-      const el = rowRefs.current[ev.id];
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    });
-  };
-
   const visibleDaysWithClasses = dayFilter === 'ALL'
     ? groupedDays.filter((g) => g.count > 0)
     : groupedDays;
-
-  const showNowMarker = todayShort && nowMinutes >= DAY_BAR_START && nowMinutes <= DAY_BAR_END;
-  const nowPercent = showNowMarker ? ((nowMinutes - DAY_BAR_START) / DAY_BAR_SPAN) * 100 : 0;
 
   return (
     <div className="clv-root">
@@ -287,164 +187,6 @@ export function ClassListView({
           max-width: 960px;
           width: 100%;
           margin: 0 auto;
-        }
-
-        /* Up Next Header Card */
-        .clv-next-card {
-          background: var(--bg-surface);
-          border: 1px solid var(--border-color);
-          border-radius: 14px;
-          padding: 18px 20px;
-          display: flex;
-          flex-direction: column;
-          gap: 14px;
-        }
-        .clv-next-top {
-          display: flex;
-          align-items: flex-start;
-          justify-content: space-between;
-          gap: 16px;
-          flex-wrap: wrap;
-        }
-        .clv-next-info {
-          display: flex;
-          flex-direction: column;
-          gap: 4px;
-          min-width: 0;
-          flex: 1 1 260px;
-        }
-        .clv-next-kicker {
-          display: flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 6px;
-          font-size: 12.5px;
-          color: var(--text-muted);
-          font-weight: 500;
-        }
-        .clv-next-status {
-          font-weight: 600;
-          color: var(--action-primary);
-        }
-        .clv-next-status.is-now {
-          color: var(--success);
-        }
-        .clv-next-time-now {
-          font-family: var(--font-mono);
-          font-variant-numeric: tabular-nums;
-          font-size: 12px;
-          color: var(--text-secondary);
-        }
-        .clv-next-headline {
-          font-family: var(--font-display);
-          font-size: 21px;
-          font-weight: 700;
-          letter-spacing: -0.025em;
-          line-height: 1.2;
-          color: var(--text-primary);
-          display: flex;
-          align-items: center;
-          flex-wrap: wrap;
-          gap: 4px 10px;
-        }
-        .clv-next-meta {
-          font-size: 13.5px;
-          color: var(--text-secondary);
-          display: flex;
-          flex-wrap: wrap;
-          align-items: center;
-          gap: 4px 8px;
-          font-variant-numeric: tabular-nums;
-        }
-        .clv-next-right {
-          display: flex;
-          flex-direction: column;
-          align-items: flex-end;
-          gap: 8px;
-          flex-shrink: 0;
-        }
-        .clv-next-countdown {
-          font-family: var(--font-mono);
-          font-variant-numeric: tabular-nums;
-          font-size: 14px;
-          font-weight: 700;
-          color: var(--action-primary);
-        }
-        .clv-next-countdown.is-now {
-          color: var(--success);
-        }
-        .clv-next-action {
-          font-family: var(--font-sans);
-          font-size: 12.5px;
-          font-weight: 600;
-          color: var(--action-primary);
-          background: var(--bg-subtle);
-          border: 1px solid var(--border-color);
-          border-radius: 8px;
-          padding: 7px 12px;
-          cursor: pointer;
-          white-space: nowrap;
-          transition: background 0.14s ease, border-color 0.14s ease;
-        }
-        .clv-next-action:hover {
-          background: #e3ebf5;
-          border-color: var(--border-strong);
-        }
-        .clv-next-secondary {
-          font-size: 12.5px;
-          color: var(--text-muted);
-          display: flex;
-          align-items: center;
-          gap: 6px;
-        }
-
-        /* Linear day timeline bar (replaces circular dial cleanly) */
-        .clv-timeline-wrap {
-          display: flex;
-          flex-direction: column;
-          gap: 6px;
-          padding-top: 12px;
-          border-top: 1px solid var(--border-subtle);
-        }
-        .clv-timeline-track {
-          position: relative;
-          height: 10px;
-          background: var(--bg-subtle);
-          border: 1px solid var(--border-color);
-          border-radius: 6px;
-          overflow: visible;
-        }
-        .clv-timeline-block {
-          position: absolute;
-          top: -1px;
-          bottom: -1px;
-          border-radius: 5px;
-          border: 1px solid transparent;
-          padding: 0;
-          cursor: pointer;
-          transition: opacity 0.14s ease, transform 0.14s ease;
-        }
-        .clv-timeline-block:hover {
-          transform: scaleY(1.18);
-          z-index: 2;
-        }
-        .clv-timeline-now {
-          position: absolute;
-          top: -4px;
-          bottom: -4px;
-          width: 2px;
-          background: var(--action-primary);
-          border-radius: 2px;
-          pointer-events: none;
-          z-index: 3;
-        }
-        .clv-timeline-axis {
-          display: flex;
-          justify-content: space-between;
-          font-family: var(--font-mono);
-          font-variant-numeric: tabular-nums;
-          font-size: 11px;
-          color: var(--text-muted);
         }
 
         /* Search + Filters header */
@@ -880,26 +622,6 @@ export function ClassListView({
 
         @media (max-width: 640px) {
           .clv-root { gap: 14px; }
-          .clv-next-card { padding: 13px 14px; gap: 10px; }
-          .clv-next-top {
-            flex-direction: row;
-            align-items: center;
-            flex-wrap: nowrap;
-            gap: 10px;
-          }
-          .clv-next-info { flex: 1 1 auto; min-width: 0; gap: 3px; }
-          .clv-next-headline { font-size: 18px; }
-          .clv-next-meta { font-size: 12.5px; }
-          .clv-next-right {
-            flex-direction: column;
-            align-items: flex-end;
-            justify-content: center;
-            gap: 4px;
-            flex-shrink: 0;
-          }
-          .clv-next-countdown { font-size: 12px; }
-          .clv-next-action { min-height: 38px; padding: 6px 11px; font-size: 12px; }
-          .clv-timeline-wrap { padding-top: 9px; gap: 4px; }
           .clv-title { font-size: 22px; }
           .clv-search-input { font-size: 16px; height: 46px; }
           .clv-filter-row { flex-direction: column; align-items: stretch; gap: 8px; }
@@ -954,127 +676,6 @@ export function ClassListView({
           .clv-root * { transition: none !important; }
         }
       `}</style>
-
-      {/* Up Next Summary Card */}
-      {upNext && (
-        <section className="clv-next-card" aria-label="Next class">
-          <div className="clv-next-top">
-            <div className="clv-next-info">
-              <div className="clv-next-kicker">
-                <span className={`clv-next-status ${upNext.kind === 'in_class' ? 'is-now' : ''}`}>
-                  {upNext.statusLabel}
-                </span>
-                <span aria-hidden="true">·</span>
-                <span className="clv-next-time-now">{formatClock(nowMinutes)}</span>
-                {selectedSemester && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{selectedSemester === 'S1' ? 'Semester 1' : 'Semester 2'}</span>
-                  </>
-                )}
-              </div>
-
-              <div className="clv-next-headline">
-                <span
-                  className="clv-swatch"
-                  style={{
-                    width: 11,
-                    height: 11,
-                    background: upNext.primary.theme.border,
-                    borderColor: upNext.primary.theme.text,
-                  }}
-                  aria-hidden="true"
-                />
-                <span>{upNext.primary.title}</span>
-                <span style={{ fontWeight: 500, fontSize: 15, color: 'var(--text-secondary)' }}>
-                  {upNext.primary.activityLabel}
-                </span>
-              </div>
-
-              <div className="clv-next-meta">
-                <span className="font-mono">
-                  {upNext.primaryDay !== todayShort ? `${upNext.primaryDay} ` : ''}
-                  {formatClock(upNext.primary.startMin)}–{formatClock(upNext.primary.endMin)}
-                </span>
-                {upNext.primary.room && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{upNext.primary.room}</span>
-                  </>
-                )}
-                {upNext.primary.group && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span>{upNext.primary.group}</span>
-                  </>
-                )}
-              </div>
-
-              {upNext.secondary && (
-                <div className="clv-next-secondary">
-                  <span>
-                    {upNext.secondary.prefix}: {formatClock(upNext.secondary.ev.startMin)} {upNext.secondary.ev.title} ({upNext.secondary.ev.activityLabel})
-                  </span>
-                </div>
-              )}
-            </div>
-
-            <div className="clv-next-right">
-              <span className={`clv-next-countdown ${upNext.kind === 'in_class' ? 'is-now' : ''}`}>
-                {upNext.countdown}
-              </span>
-              <button
-                type="button"
-                className="clv-next-action"
-                onClick={() => jumpToEvent(upNext.primary)}
-              >
-                View
-              </button>
-            </div>
-          </div>
-
-          {todayShort && upNext.todayClasses.length > 0 && (
-            <div className="clv-timeline-wrap" aria-label="Today timeline">
-              <div className="clv-timeline-track">
-                {upNext.todayClasses.map((ev) => {
-                  const leftPct = Math.max(0, Math.min(100, ((ev.startMin - DAY_BAR_START) / DAY_BAR_SPAN) * 100));
-                  const rightPct = Math.max(leftPct + 1.5, Math.min(100, ((ev.endMin - DAY_BAR_START) / DAY_BAR_SPAN) * 100));
-                  return (
-                    <button
-                      key={`bar-${ev.id}`}
-                      type="button"
-                      className="clv-timeline-block"
-                      title={`${ev.title} ${ev.activityLabel} · ${formatClock(ev.startMin)}–${formatClock(ev.endMin)}${ev.room ? ` · ${ev.room}` : ''}`}
-                      aria-label={`Jump to ${ev.title} at ${formatClock(ev.startMin)}`}
-                      onClick={() => jumpToEvent(ev)}
-                      style={{
-                        left: `${leftPct}%`,
-                        width: `${rightPct - leftPct}%`,
-                        background: ev.theme.bg,
-                        borderColor: ev.theme.border,
-                      }}
-                    />
-                  );
-                })}
-                {showNowMarker && (
-                  <span
-                    className="clv-timeline-now"
-                    style={{ left: `${nowPercent}%` }}
-                    aria-hidden="true"
-                  />
-                )}
-              </div>
-              <div className="clv-timeline-axis">
-                <span>07:30</span>
-                <span>10:30</span>
-                <span>13:30</span>
-                <span>16:30</span>
-                <span>18:30</span>
-              </div>
-            </div>
-          )}
-        </section>
-      )}
 
       {/* Heading, Search & Filter Controls */}
       <div className="clv-controls">
@@ -1202,7 +803,6 @@ export function ClassListView({
                     return (
                       <div
                         key={row.key}
-                        ref={(node) => { if (node) rowRefs.current[ev.id] = node; }}
                         className={`clv-item${isOpen ? ' is-open' : ''}${isNow ? ' is-now' : ''}${isClash ? ' is-clash' : ''}`}
                       >
                         <button
