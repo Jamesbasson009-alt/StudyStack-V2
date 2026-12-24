@@ -978,6 +978,52 @@ function App() {
           display: none;
         }
 
+        .menu-pref-mobile-only {
+          display: none;
+        }
+
+        .sidebar-pref-section {
+          display: block;
+        }
+
+        .sidebar-pref-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 6px;
+        }
+
+        .sidebar-pref-btn {
+          font-family: var(--font-sans);
+          font-size: 12.5px;
+          font-weight: 600;
+          color: var(--text-secondary);
+          background: var(--bg-canvas);
+          border: 1px solid var(--border-color);
+          border-radius: 8px;
+          padding: 8px 10px;
+          min-height: 36px;
+          cursor: pointer;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          gap: 6px;
+          white-space: nowrap;
+          transition: background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+        }
+
+        .sidebar-pref-btn:hover {
+          background: var(--bg-subtle);
+          border-color: var(--border-strong);
+          color: var(--text-primary);
+        }
+
+        .sidebar-pref-btn.active {
+          background: var(--accent-blue-subtle);
+          border-color: var(--action-primary);
+          color: var(--action-primary);
+          box-shadow: 0 0 0 1px var(--action-primary);
+        }
+
         .menu-account-email {
           font-family: var(--font-mono);
           font-size: 12px;
@@ -2125,6 +2171,8 @@ function App() {
           }
           .header-center-tabs { display: none; }
           .menu-section-mobile-only { display: flex; }
+          .menu-pref-mobile-only { display: flex; flex-direction: column; gap: 7px; }
+          .sidebar-pref-section { display: none; }
           .table-back-mobile { display: inline-flex; }
           .user-menu-trigger {
             min-height: 40px;
@@ -2431,40 +2479,42 @@ function App() {
                         </button>
                       </div>
 
-                      <span className="menu-label" style={{ marginTop: 4 }}>Schedule style</span>
-                      <div className="menu-pref-grid" role="group" aria-label="Schedule style">
-                        <button
-                          type="button"
-                          className={`menu-seg-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
-                          onClick={() => handleTogglePreference('morning')}
-                        >
-                          <Icons.Sun />
-                          <span>Morning</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={`menu-seg-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
-                          onClick={() => handleTogglePreference('afternoon')}
-                        >
-                          <Icons.Sunset />
-                          <span>Afternoon</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={`menu-seg-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
-                          onClick={() => handleTogglePreference('free_day')}
-                        >
-                          <Icons.Coffee />
-                          <span>Free day</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={`menu-seg-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
-                          onClick={() => handleTogglePreference('early_friday')}
-                        >
-                          <Icons.Zap />
-                          <span>Early Fri</span>
-                        </button>
+                      <div className="menu-pref-mobile-only">
+                        <span className="menu-label" style={{ marginTop: 4 }}>Schedule style</span>
+                        <div className="menu-pref-grid" role="group" aria-label="Schedule style">
+                          <button
+                            type="button"
+                            className={`menu-seg-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('morning')}
+                          >
+                            <Icons.Sun />
+                            <span>Morning</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`menu-seg-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('afternoon')}
+                          >
+                            <Icons.Sunset />
+                            <span>Afternoon</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`menu-seg-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('free_day')}
+                          >
+                            <Icons.Coffee />
+                            <span>Free day</span>
+                          </button>
+                          <button
+                            type="button"
+                            className={`menu-seg-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
+                            onClick={() => handleTogglePreference('early_friday')}
+                          >
+                            <Icons.Zap />
+                            <span>Early Fri</span>
+                          </button>
+                        </div>
                       </div>
                     </div>
                   )}
@@ -2574,6 +2624,50 @@ function App() {
 
             {records.length > 0 && selectedSemester && (
               <>
+                <div className="sidebar-section sidebar-pref-section">
+                  <div className="sidebar-heading">
+                    <span>Schedule style</span>
+                  </div>
+                  <div className="sidebar-pref-grid" role="group" aria-label="Schedule style">
+                    <button
+                      type="button"
+                      className={`sidebar-pref-btn ${schedulePreference === 'morning' ? 'active' : ''}`}
+                      aria-pressed={schedulePreference === 'morning'}
+                      onClick={() => handleTogglePreference('morning')}
+                    >
+                      <Icons.Sun />
+                      <span>Morning</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`sidebar-pref-btn ${schedulePreference === 'afternoon' ? 'active' : ''}`}
+                      aria-pressed={schedulePreference === 'afternoon'}
+                      onClick={() => handleTogglePreference('afternoon')}
+                    >
+                      <Icons.Sunset />
+                      <span>Afternoon</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`sidebar-pref-btn ${schedulePreference === 'free_day' ? 'active' : ''}`}
+                      aria-pressed={schedulePreference === 'free_day'}
+                      onClick={() => handleTogglePreference('free_day')}
+                    >
+                      <Icons.Coffee />
+                      <span>Free day</span>
+                    </button>
+                    <button
+                      type="button"
+                      className={`sidebar-pref-btn ${schedulePreference === 'early_friday' ? 'active' : ''}`}
+                      aria-pressed={schedulePreference === 'early_friday'}
+                      onClick={() => handleTogglePreference('early_friday')}
+                    >
+                      <Icons.Zap />
+                      <span>Early Fri</span>
+                    </button>
+                  </div>
+                </div>
+
                 <div className="sidebar-section">
                   <div className={`schedule-status-banner ${totalClashes > 0 ? 'has-clash-banner' : ''}`}>
                     <div className={`schedule-status-title ${totalClashes > 0 ? 'has-clash-title' : ''}`}>

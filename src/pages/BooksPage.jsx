@@ -193,6 +193,21 @@ function RequestStatusNote({ request }) {
   );
 }
 
+/* ---------------------------------- cache ---------------------------------- */
+
+const LISTINGS_CACHE = new Map();
+function cacheKeyFor(filters) {
+  return JSON.stringify([
+    (filters.search || '').trim(),
+    (filters.moduleCode || '').trim().toUpperCase(),
+    filters.condition || '',
+    filters.maxPrice ?? '',
+  ]);
+}
+function invalidateListingsCache() {
+  LISTINGS_CACHE.clear();
+}
+
 /* ---------------------------------- page ---------------------------------- */
 
 export function BooksPage({ session, authChecked, onNavigate }) {
@@ -258,20 +273,31 @@ export function BooksPage({ session, authChecked, onNavigate }) {
 
   const fileInputRef = useRef(null);
   const searchSeq = useRef(0);
+  const isFirstSearch = useRef(true);
 
   /* ------------------------------ load listings ------------------------------ */
 
-  async function runSearch(nextFilters) {
+  async function runSearch(nextFilters, { force = false } = {}) {
     // Each keystroke in a filter box fires a search; only the newest one may update the screen,
     // otherwise a slow earlier response could overwrite a newer one.
     const seq = ++searchSeq.current;
-    setListingsLoading(true);
+    const key = cacheKeyFor(nextFilters);
+    const cached = !force ? LISTINGS_CACHE.get(key) : null;
+
+    if (cached) {
+      setListings(cached);
+      setListingsLoading(false);
+    } else {
+      setListingsLoading(true);
+    }
     setListingsError('');
+
     try {
       const data = await getListings(nextFilters);
+      LISTINGS_CACHE.set(key, data);
       if (seq === searchSeq.current) setListings(data);
     } catch (err) {
-      if (seq === searchSeq.current) {
+      if (seq === searchSeq.current && !cached) {
         setListingsError(err instanceof MarketplaceError ? err.message : 'Could not load listings.');
       }
     } finally {
@@ -280,7 +306,12 @@ export function BooksPage({ session, authChecked, onNavigate }) {
   }
 
   useEffect(() => {
-    const t = setTimeout(() => runSearch(filters), 250); // debounce typing in the filter boxes
+    if (isFirstSearch.current) {
+      isFirstSearch.current = false;
+      runSearch(filters);
+      return undefined;
+    }
+    const t = setTimeout(() => runSearch(filters), 150); // debounce typing in the filter boxes
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [filters.moduleCode, filters.condition, filters.maxPrice, filters.search]);
@@ -507,17 +538,19 @@ export function BooksPage({ session, authChecked, onNavigate }) {
     } else {
       await createListing(fields);
     }
+    invalidateListingsCache();
     setShowListingForm(null);
     loadDashboardData('sell');
-    runSearch(filters);
+    runSearch(filters, { force: true });
   }
 
   async function handleDeleteListing(id) {
     setConfirmDeleteId(null);
     await guarded(async () => {
       await deleteListing(id);
+      invalidateListingsCache();
       await loadDashboardData('sell');
-      runSearch(filters);
+      runSearch(filters, { force: true });
     });
   }
 
@@ -525,8 +558,9 @@ export function BooksPage({ session, authChecked, onNavigate }) {
     await guarded(async () => {
       if (listing.status === 'sold') await relistListing(listing.id);
       else await markListingSold(listing.id);
+      invalidateListingsCache();
       await loadDashboardData('sell');
-      runSearch(filters);
+      runSearch(filters, { force: true });
     });
   }
 

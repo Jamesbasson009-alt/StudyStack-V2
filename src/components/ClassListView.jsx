@@ -551,22 +551,6 @@ export function ClassListView({
           gap: 8px;
           padding-top: 2px;
         }
-        .clv-module-btn {
-          font-family: var(--font-sans);
-          font-size: 13px;
-          font-weight: 600;
-          padding: 7px 14px;
-          border-radius: 8px;
-          background: var(--action-primary);
-          border: 1px solid var(--action-primary);
-          color: #ffffff;
-          cursor: pointer;
-          white-space: nowrap;
-          transition: background 0.14s ease;
-        }
-        .clv-module-btn:hover {
-          background: var(--action-primary-hover);
-        }
         .clv-secondary-btn {
           font-family: var(--font-sans);
           font-size: 13px;
@@ -663,7 +647,6 @@ export function ClassListView({
             -webkit-box-orient: vertical;
           }
           .clv-details { padding: 0 14px 14px 14px; }
-          .clv-detail-actions .clv-module-btn,
           .clv-detail-actions .clv-secondary-btn {
             flex: 1 1 auto;
             min-height: 44px;
@@ -798,7 +781,6 @@ export function ClassListView({
                     const isClash = clashingEventIds.has(ev.id);
                     const isNow = todayShort === ev.day && ev.startMin <= nowMinutes && nowMinutes < ev.endMin;
                     const panelId = `clv-panel-${ev.id.replace(/[^a-zA-Z0-9_-]/g, '_')}`;
-                    const isModuleFocused = selectedModuleFilter === ev.title;
 
                     return (
                       <div
@@ -881,13 +863,6 @@ export function ClassListView({
                             </div>
 
                             <div className="clv-detail-actions">
-                              <button
-                                type="button"
-                                className="clv-module-btn"
-                                onClick={() => onSelectModuleFilter(isModuleFocused ? 'ALL' : ev.title)}
-                              >
-                                {isModuleFocused ? 'Show all modules' : `All ${ev.title}`}
-                              </button>
                               <button
                                 type="button"
                                 className="clv-secondary-btn"
