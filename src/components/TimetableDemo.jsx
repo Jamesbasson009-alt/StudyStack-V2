@@ -127,13 +127,11 @@ export function TimetableDemo({ onLaunchGenerator, preference, onPreferenceChang
         .td-time { font-family: var(--ss-font-mono, 'JetBrains Mono', monospace); font-size: 10.5px; font-variant-numeric: tabular-nums; line-height: 1.2; color: #64748b; display: flex; align-items: center; justify-content: center; text-align: center; background: #fafbfd; position: sticky; left: 0; z-index: 3; }
         .td-cell { background: #fff; }
         .td-off { grid-row: 2 / span ${PERIOD_COUNT}; display: flex; align-items: center; justify-content: center; font-size: 12.5px; font-weight: 600; color: #94a3b8; background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 8px, #f1f5f9 8px, #f1f5f9 16px); border-right: 1px solid #e2e7ef; border-bottom: 1px solid #e2e7ef; z-index: 1; }
-        .td-session { z-index: 2; margin: 3px; border-radius: 7px; padding: 6px 8px; border: 1px solid; display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; animation: td-in .2s ease both; }
-        .td-session.is-multi { justify-content: space-between; padding: 7px 8px; }
+        .td-session { z-index: 2; margin: 3px; border-radius: 7px; padding: 7px 8px; border: 1px solid; display: flex; flex-direction: column; justify-content: flex-start; gap: 2px; min-width: 0; animation: td-in .2s ease both; }
         .td-session-top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; min-width: 0; }
         .td-session-code { font-family: var(--ss-font-mono, 'JetBrains Mono', monospace); font-size: 11.5px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; white-space: nowrap; }
         .td-session-type { font-size: 10px; font-weight: 600; line-height: 1.2; opacity: 0.78; white-space: nowrap; }
         .td-session-room { font-size: 11px; font-weight: 500; color: #334155; line-height: 1.25; white-space: normal; overflow-wrap: break-word; }
-        .td-session-time { font-family: var(--ss-font-mono, 'JetBrains Mono', monospace); font-size: 10px; color: #64748b; line-height: 1.2; font-variant-numeric: tabular-nums; margin-top: 2px; }
         @keyframes td-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: none; } }
         @media (prefers-reduced-motion: reduce) { .td-session { animation: none; } }
         .td-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 20px 20px; }
@@ -221,12 +219,11 @@ export function TimetableDemo({ onLaunchGenerator, preference, onPreferenceChang
             <div key={d} className="td-off" style={{ gridColumn: d + 2 }}>Free day</div>
           ))}
           {sessions.map((s, i) => {
-            const isMulti = s.end > s.start;
             const timeRange = `${fmt(periodStart(s.start))}–${fmt(periodEnd(s.end))}`;
             return (
               <div
                 key={i}
-                className={`td-session${isMulti ? ' is-multi' : ''}`}
+                className="td-session"
                 title={`${s.mod.code} ${TYPES[s.type]} · ${s.mod.room} · ${timeRange}`}
                 style={{
                   gridColumn: s.day + 2,
@@ -236,14 +233,11 @@ export function TimetableDemo({ onLaunchGenerator, preference, onPreferenceChang
                   color: s.mod.text,
                 }}
               >
-                <div>
-                  <div className="td-session-top">
-                    <span className="td-session-code">{s.mod.code}</span>
-                    <span className="td-session-type">{SHORT_TYPES[s.type]}</span>
-                  </div>
-                  <div className="td-session-room">{s.mod.room}</div>
+                <div className="td-session-top">
+                  <span className="td-session-code">{s.mod.code}</span>
+                  <span className="td-session-type">{SHORT_TYPES[s.type]}</span>
                 </div>
-                {isMulti && <div className="td-session-time">{timeRange}</div>}
+                <div className="td-session-room">{s.mod.room}</div>
               </div>
             );
           })}

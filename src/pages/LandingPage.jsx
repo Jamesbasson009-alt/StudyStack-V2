@@ -457,8 +457,8 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         }
         .hero-split {
           display: grid;
-          grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-          gap: clamp(32px, 5vw, 64px);
+          grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+          gap: clamp(28px, 4vw, 52px);
           align-items: stretch;
           padding-bottom: 52px;
         }
@@ -560,6 +560,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           border-radius: 16px;
           background: #ffffff;
           border: 1px solid #d7dfe9;
+          box-shadow: 0 1px 2px rgba(13, 27, 46, 0.04), 0 10px 28px rgba(13, 27, 46, 0.04);
           padding: 18px 18px 16px;
           display: flex;
           flex-direction: column;
@@ -584,53 +585,98 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
           font-size: 11px;
           font-weight: 600;
-          color: #15803d;
+          color: #166534;
           background: #f0fdf4;
           border: 1px solid #bbf7d0;
           padding: 3px 8px;
           border-radius: 6px;
           white-space: nowrap;
         }
+        .hero-preview-scroll {
+          overflow-x: auto;
+          -webkit-overflow-scrolling: touch;
+          margin: 0 -2px;
+          padding: 0 2px 2px;
+        }
+        .hero-preview-board {
+          min-width: 500px;
+          border: 1px solid #e2e7ef;
+          border-radius: 10px;
+          overflow: hidden;
+          background: #ffffff;
+        }
         .hero-preview-days {
           display: grid;
-          grid-template-columns: 42px repeat(5, minmax(0, 1fr));
-          gap: 6px;
+          grid-template-columns: 44px repeat(5, minmax(0, 1fr));
+          background: #f8fafc;
+          border-bottom: 1px solid #e2e7ef;
           font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
           font-size: 10.5px;
-          font-weight: 600;
-          color: #64748b;
+          font-weight: 700;
+          color: #43536b;
           text-transform: uppercase;
           letter-spacing: 0.04em;
           text-align: center;
         }
+        .hero-preview-days span {
+          padding: 7px 4px;
+          border-right: 1px solid #e2e7ef;
+        }
+        .hero-preview-days span:last-child {
+          border-right: none;
+          color: #1d5cd1;
+          background: #eff6ff;
+        }
         .hero-preview-grid {
           display: grid;
-          grid-template-columns: 42px repeat(5, minmax(0, 1fr));
-          grid-template-rows: repeat(6, 44px);
-          gap: 6px;
+          grid-template-columns: 44px repeat(5, minmax(0, 1fr));
+          grid-template-rows: repeat(6, minmax(52px, auto));
           align-items: stretch;
         }
         .hero-preview-time {
           font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
-          font-size: 10.5px;
+          font-size: 10px;
           color: #64748b;
+          background: #fafbfd;
+          border-right: 1px solid #e2e7ef;
+          border-bottom: 1px solid #eef2f6;
           display: flex;
-          align-items: flex-start;
-          padding-top: 2px;
+          align-items: center;
+          justify-content: center;
           font-variant-numeric: tabular-nums;
+          position: sticky;
+          left: 0;
+          z-index: 2;
         }
-        .hero-preview-cell {
-          border-radius: 6px;
-          border: 1px dashed #e6ebf2;
-          background: #f9fbfd;
+        .hero-preview-time.is-last-row { border-bottom: none; }
+        .hero-preview-bg-cell {
+          border-right: 1px solid #eef2f6;
+          border-bottom: 1px solid #eef2f6;
+          background: #ffffff;
         }
+        .hero-preview-bg-cell.is-last-col { border-right: none; }
+        .hero-preview-bg-cell.is-last-row { border-bottom: none; }
         .hero-preview-slot {
+          z-index: 1;
+          margin: 3px;
           border-radius: 7px;
           padding: 6px 7px;
           border: 1px solid transparent;
           display: flex;
           flex-direction: column;
+          justify-content: center;
+          gap: 2px;
+          min-width: 0;
+        }
+        .hero-preview-slot.is-multi {
           justify-content: space-between;
+          padding: 7px 7px;
+        }
+        .hero-preview-slot-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 4px;
           min-width: 0;
         }
         .hero-preview-slot-code {
@@ -638,18 +684,45 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           font-size: 10.5px;
           font-weight: 700;
           line-height: 1.2;
+          letter-spacing: -0.015em;
           white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+        }
+        .hero-preview-slot-type {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 9.5px;
+          font-weight: 600;
+          line-height: 1.2;
+          opacity: 0.72;
+          white-space: nowrap;
         }
         .hero-preview-slot-sub {
-          font-size: 10px;
+          font-size: 10.5px;
           font-weight: 500;
           color: #334155;
+          line-height: 1.22;
+          white-space: normal;
+          overflow-wrap: break-word;
+        }
+        .hero-preview-slot-time {
+          font-family: var(--ss-font-mono, 'JetBrains Mono', monospace);
+          font-size: 9.5px;
+          color: #64748b;
           line-height: 1.2;
-          white-space: nowrap;
-          overflow: hidden;
-          text-overflow: ellipsis;
+          font-variant-numeric: tabular-nums;
+          margin-top: 2px;
+        }
+        .hero-preview-free {
+          z-index: 1;
+          background: repeating-linear-gradient(45deg, #f8fafc, #f8fafc 7px, #f1f5f9 7px, #f1f5f9 14px);
+          border-left: 1px solid #eef2f6;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 11px;
+          font-weight: 600;
+          color: #64748b;
+          text-align: center;
+          padding: 8px 6px;
         }
         .hero-preview-foot {
           display: flex;
@@ -1303,6 +1376,8 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           .landing-nav-cta-short { display: inline; }
 
           .landing-hero { padding: 36px 16px 0; }
+          .hero-split { padding-bottom: 32px; gap: 0; }
+          .hero-media-col { display: none; }
           .hero-preference-strip { margin: 0 -16px; padding: 0; }
           .hero-cta-row { width: 100%; }
           .hero-primary-btn { width: 100%; min-height: 50px; }
@@ -1338,12 +1413,8 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         @media (max-width: 520px) {
           .hero-preference-strip { grid-template-columns: 1fr; }
           .pref-preview-card { border-right: none; padding: 18px 16px !important; }
-          .hero-preview-days,
-          .hero-preview-grid { grid-template-columns: 36px repeat(5, minmax(0, 1fr)); gap: 4px; }
-          .hero-preview-grid { grid-template-rows: repeat(6, 38px); }
-          .hero-preview-slot { padding: 4px 4px; }
-          .hero-preview-slot-code { font-size: 9.5px; }
-          .hero-preview-slot-sub { display: none; }
+          .hero-preview-card { padding: 14px 12px 12px; }
+          .hero-preview-board { min-width: 490px; }
           .market-preview-row { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 10px; padding: 12px; }
           .market-preview-price { grid-column: 2; }
         }
@@ -1453,72 +1524,130 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
                   <span className="hero-preview-title">Semester 1 · Sample Week</span>
                   <span className="hero-preview-meta">0 clashes</span>
                 </div>
-                <div className="hero-preview-days">
-                  <span />
-                  <span>Mon</span>
-                  <span>Tue</span>
-                  <span>Wed</span>
-                  <span>Thu</span>
-                  <span>Fri</span>
-                </div>
-                <div className="hero-preview-grid">
-                  {['07:30', '08:30', '09:30', '10:30', '11:30', '12:30'].map((time, idx) => (
-                    <span
-                      key={time}
-                      className="hero-preview-time"
-                      style={{ gridColumn: 1, gridRow: idx + 1 }}
-                    >
-                      {time}
-                    </span>
-                  ))}
+                <div className="hero-preview-scroll">
+                  <div className="hero-preview-board">
+                    <div className="hero-preview-days">
+                      <span />
+                      <span>Mon</span>
+                      <span>Tue</span>
+                      <span>Wed</span>
+                      <span>Thu</span>
+                      <span>Fri</span>
+                    </div>
+                    <div className="hero-preview-grid">
+                      {['07:30', '08:30', '09:30', '10:30', '11:30', '12:30'].map((time, rowIdx) => (
+                        <React.Fragment key={time}>
+                          <span
+                            className={`hero-preview-time${rowIdx === 5 ? ' is-last-row' : ''}`}
+                            style={{ gridColumn: 1, gridRow: rowIdx + 1 }}
+                          >
+                            {time}
+                          </span>
+                          {[0, 1, 2, 3, 4].map((colIdx) => (
+                            <span
+                              key={colIdx}
+                              aria-hidden="true"
+                              className={`hero-preview-bg-cell${colIdx === 4 ? ' is-last-col' : ''}${rowIdx === 5 ? ' is-last-row' : ''}`}
+                              style={{ gridColumn: colIdx + 2, gridRow: rowIdx + 1 }}
+                            />
+                          ))}
+                        </React.Fragment>
+                      ))}
 
-                  <div className="hero-preview-slot" style={{ gridColumn: 2, gridRow: '1 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e3a8a' }}>
-                    <span className="hero-preview-slot-code">COS 132</span>
-                    <span className="hero-preview-slot-sub">L1 · Roosmaryn</span>
-                  </div>
-                  <div className="hero-preview-slot" style={{ gridColumn: 2, gridRow: '4 / span 2', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#14532d' }}>
-                    <span className="hero-preview-slot-code">WTW 114</span>
-                    <span className="hero-preview-slot-sub">T2 · Eng 3-1</span>
-                  </div>
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 2, gridRow: '1 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e40af' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">COS 132</span>
+                            <span className="hero-preview-slot-type">L1</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">Roosmaryn</div>
+                        </div>
+                        <div className="hero-preview-slot-time">07:30–09:20</div>
+                      </div>
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 2, gridRow: '4 / span 2', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#166534' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">WTW 114</span>
+                            <span className="hero-preview-slot-type">T2</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">Eng 3-1</div>
+                        </div>
+                        <div className="hero-preview-slot-time">10:30–12:20</div>
+                      </div>
 
-                  <div className="hero-preview-slot" style={{ gridColumn: 3, gridRow: '2 / span 2', background: '#fffbeb', borderColor: '#fde68a', color: '#78350f' }}>
-                    <span className="hero-preview-slot-code">STK 110</span>
-                    <span className="hero-preview-slot-sub">L1 · Thuto 3-2</span>
-                  </div>
-                  <div className="hero-preview-slot" style={{ gridColumn: 3, gridRow: '5 / span 1', background: '#faf5ff', borderColor: '#e9d5ff', color: '#581c87' }}>
-                    <span className="hero-preview-slot-code">INF 154</span>
-                    <span className="hero-preview-slot-sub">L2 · IT 4-1</span>
-                  </div>
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 3, gridRow: '2 / span 2', background: '#fffbeb', borderColor: '#fde68a', color: '#92400e' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">STK 110</span>
+                            <span className="hero-preview-slot-type">L1</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">Thuto 3-2</div>
+                        </div>
+                        <div className="hero-preview-slot-time">08:30–10:20</div>
+                      </div>
+                      <div className="hero-preview-slot" style={{ gridColumn: 3, gridRow: '5 / span 1', background: '#faf5ff', borderColor: '#e9d5ff', color: '#6b21a8' }}>
+                        <div className="hero-preview-slot-top">
+                          <span className="hero-preview-slot-code">INF 154</span>
+                          <span className="hero-preview-slot-type">L2</span>
+                        </div>
+                        <div className="hero-preview-slot-sub">IT 4-1</div>
+                      </div>
 
-                  <div className="hero-preview-slot" style={{ gridColumn: 4, gridRow: '1 / span 1', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#14532d' }}>
-                    <span className="hero-preview-slot-code">WTW 114</span>
-                    <span className="hero-preview-slot-sub">L1 · Centenary</span>
-                  </div>
-                  <div className="hero-preview-slot" style={{ gridColumn: 4, gridRow: '3 / span 2', background: '#faf5ff', borderColor: '#e9d5ff', color: '#581c87' }}>
-                    <span className="hero-preview-slot-code">INF 154</span>
-                    <span className="hero-preview-slot-sub">P1 · IT Lab 2</span>
-                  </div>
+                      <div className="hero-preview-slot" style={{ gridColumn: 4, gridRow: '1 / span 1', background: '#f0fdf4', borderColor: '#bbf7d0', color: '#166534' }}>
+                        <div className="hero-preview-slot-top">
+                          <span className="hero-preview-slot-code">WTW 114</span>
+                          <span className="hero-preview-slot-type">L1</span>
+                        </div>
+                        <div className="hero-preview-slot-sub">Centenary</div>
+                      </div>
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 4, gridRow: '3 / span 2', background: '#faf5ff', borderColor: '#e9d5ff', color: '#6b21a8' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">INF 154</span>
+                            <span className="hero-preview-slot-type">P1</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">IT Lab 2</div>
+                        </div>
+                        <div className="hero-preview-slot-time">09:30–11:20</div>
+                      </div>
 
-                  <div className="hero-preview-slot" style={{ gridColumn: 5, gridRow: '2 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e3a8a' }}>
-                    <span className="hero-preview-slot-code">COS 132</span>
-                    <span className="hero-preview-slot-sub">P3 · Inform. 1</span>
-                  </div>
-                  <div className="hero-preview-slot" style={{ gridColumn: 5, gridRow: '5 / span 1', background: '#fffbeb', borderColor: '#fde68a', color: '#78350f' }}>
-                    <span className="hero-preview-slot-code">STK 110</span>
-                    <span className="hero-preview-slot-sub">T1 · EMS 2-15</span>
-                  </div>
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 5, gridRow: '2 / span 2', background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e40af' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">COS 132</span>
+                            <span className="hero-preview-slot-type">P3</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">Inform. 1</div>
+                        </div>
+                        <div className="hero-preview-slot-time">08:30–10:20</div>
+                      </div>
+                      <div className="hero-preview-slot" style={{ gridColumn: 5, gridRow: '5 / span 1', background: '#fffbeb', borderColor: '#fde68a', color: '#92400e' }}>
+                        <div className="hero-preview-slot-top">
+                          <span className="hero-preview-slot-code">STK 110</span>
+                          <span className="hero-preview-slot-type">T1</span>
+                        </div>
+                        <div className="hero-preview-slot-sub">EMS 2-15</div>
+                      </div>
 
-                  <div className="hero-preview-slot" style={{ gridColumn: 6, gridRow: '1 / span 2', background: '#f0fdfa', borderColor: '#99f6e4', color: '#115e59' }}>
-                    <span className="hero-preview-slot-code">AIM 111</span>
-                    <span className="hero-preview-slot-sub">P2 · IT Lab 4</span>
-                  </div>
-                  <div className="hero-preview-cell" style={{ gridColumn: 6, gridRow: '3 / span 4', display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 11, fontWeight: 600, color: '#64748b', textAlign: 'center', padding: 6 }}>
-                    Free from 09:30
+                      <div className="hero-preview-slot is-multi" style={{ gridColumn: 6, gridRow: '1 / span 2', background: '#f1f5f9', borderColor: '#cbd5e1', color: '#334155' }}>
+                        <div>
+                          <div className="hero-preview-slot-top">
+                            <span className="hero-preview-slot-code">AIM 111</span>
+                            <span className="hero-preview-slot-type">P2</span>
+                          </div>
+                          <div className="hero-preview-slot-sub">IT Lab 4</div>
+                        </div>
+                        <div className="hero-preview-slot-time">07:30–09:20</div>
+                      </div>
+                      <div className="hero-preview-free" style={{ gridColumn: 6, gridRow: '3 / span 4' }}>
+                        Free from 09:30
+                      </div>
+                    </div>
                   </div>
                 </div>
                 <div className="hero-preview-foot">
                   <span>Early Friday preference</span>
-                  <span>5 modules · 10 sessions</span>
+                  <span>5 modules · 9 sessions</span>
                 </div>
               </div>
             </div>
