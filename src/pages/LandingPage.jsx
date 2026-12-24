@@ -522,17 +522,24 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         .hero-secondary-link {
           display: inline-flex;
           align-items: center;
-          gap: 6px;
+          justify-content: center;
+          gap: 8px;
+          background: #ffffff;
           color: #0d3460;
-          font-size: 14.5px;
+          font-size: 15px;
           font-weight: 600;
           text-decoration: none;
-          padding: 10px 4px;
-          border-bottom: 1.5px solid #cbd3e1;
+          padding: 13px 22px;
+          border-radius: 10px;
+          border: 1px solid #cbd3e1;
           white-space: nowrap;
-          transition: border-color 0.15s ease, color 0.15s ease;
+          transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
         }
-        .hero-secondary-link:hover { color: #1d5cd1; border-bottom-color: #1d5cd1; }
+        .hero-secondary-link:hover {
+          background: #f6f8fb;
+          border-color: #0d3460;
+          color: #0d3460;
+        }
 
         .hero-trust-row {
           display: flex;
@@ -599,7 +606,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         .hero-preview-grid {
           display: grid;
           grid-template-columns: 42px repeat(5, minmax(0, 1fr));
-          grid-template-rows: repeat(6, 38px);
+          grid-template-rows: repeat(6, 44px);
           gap: 6px;
           align-items: stretch;
         }
@@ -637,7 +644,9 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         }
         .hero-preview-slot-sub {
           font-size: 10px;
-          opacity: 0.8;
+          font-weight: 500;
+          color: #334155;
+          line-height: 1.2;
           white-space: nowrap;
           overflow: hidden;
           text-overflow: ellipsis;
@@ -1331,7 +1340,7 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
           .pref-preview-card { border-right: none; padding: 18px 16px !important; }
           .hero-preview-days,
           .hero-preview-grid { grid-template-columns: 36px repeat(5, minmax(0, 1fr)); gap: 4px; }
-          .hero-preview-grid { grid-template-rows: repeat(6, 34px); }
+          .hero-preview-grid { grid-template-rows: repeat(6, 38px); }
           .hero-preview-slot { padding: 4px 4px; }
           .hero-preview-slot-code { font-size: 9.5px; }
           .hero-preview-slot-sub { display: none; }
@@ -1355,12 +1364,12 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
 
         <div className="landing-nav-links">
           <a href="#demo" className="landing-nav-link" onClick={handleNavClick('demo')}>Demo</a>
-          <a href="#how-it-works" className="landing-nav-link" onClick={handleNavClick('how-it-works')}>How it works</a>
-          <a href="#features" className="landing-nav-link" onClick={handleNavClick('features')}>Features</a>
-          <a href="#friends" className="landing-nav-link" onClick={handleNavClick('friends')}>Friends</a>
           <NavLink view="books" className="landing-nav-link landing-nav-link-btn" onNavigate={onNavigate}>
             Textbooks
           </NavLink>
+          <a href="#how-it-works" className="landing-nav-link" onClick={handleNavClick('how-it-works')}>How it works</a>
+          <a href="#features" className="landing-nav-link" onClick={handleNavClick('features')}>Features</a>
+          <a href="#friends" className="landing-nav-link" onClick={handleNavClick('friends')}>Friends</a>
         </div>
 
         <div className="landing-nav-actions">
@@ -1394,11 +1403,11 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
       {menuOpen && (
         <div className="landing-mobile-menu" id="landing-mobile-menu">
           <a href="#demo" onClick={handleNavClick('demo')}>Demo</a>
+          <NavLink view="books" onNavigate={(v) => { setMenuOpen(false); onNavigate?.(v); }}>Textbooks</NavLink>
           <a href="#how-it-works" onClick={handleNavClick('how-it-works')}>How it works</a>
           <a href="#features" onClick={handleNavClick('features')}>Features</a>
           <a href="#friends" onClick={handleNavClick('friends')}>Friends</a>
           <a href="#faq" onClick={handleNavClick('faq')}>FAQ</a>
-          <NavLink view="books" onNavigate={(v) => { setMenuOpen(false); onNavigate?.(v); }}>Textbooks</NavLink>
         </div>
       )}
 
@@ -1407,12 +1416,12 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         <div className="hero-inner">
           <div className="hero-split">
             <div className="hero-copy-col">
-              <span className="hero-kicker">University of Pretoria (Tuks) timetable planner</span>
+              <span className="hero-kicker">University of Pretoria (Tuks) timetable &amp; textbook hub</span>
               <h1 className="hero-headline">
                 Build a clash-free UP timetable in seconds.
               </h1>
               <p className="hero-subhead">
-                Upload your official <code>UP_MOD_XLS</code> PDF from the student portal. StudyStack tests lecture, practical, and tutorial combinations to give you a clean weekly schedule built around how you want your week to run.
+                Upload your official <code>UP_MOD_XLS</code> PDF from the student portal to generate clean, clash-free schedules — then buy or sell prescribed UP textbooks directly with other students.
               </p>
 
               <div className="hero-cta-row">
@@ -1424,16 +1433,17 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
                   </svg>
                 </button>
                 <NavLink view="books" className="hero-secondary-link" onNavigate={onNavigate}>
-                  Browse textbooks
+                  <IconBook size={17} />
+                  <span>Browse textbooks</span>
                 </NavLink>
               </div>
 
               <div className="hero-trust-row">
                 <span>UP student email sign-in</span>
                 <span className="hero-trust-sep" aria-hidden="true">·</span>
-                <span>Raw PDF parsed in your browser</span>
+                <span>Raw PDF parsed locally</span>
                 <span className="hero-trust-sep" aria-hidden="true">·</span>
-                <span>Landscape A4 PDF export</span>
+                <span>Second-hand textbook marketplace</span>
               </div>
             </div>
 
@@ -1572,100 +1582,188 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
         </Suspense>
       </section>
 
-      {/* How it works */}
-      <section id="how-it-works" className="section-band-subtle">
+      {/* Textbook Marketplace Split (promoted high right after the demo) */}
+      <section id="textbooks" className="section-band-subtle">
         <div className="landing-section">
-          <div className="section-head">
-            <span className="section-kicker">How it works</span>
-            <h2 className="section-title">From portal PDF to printed schedule in three steps</h2>
-            <p className="section-desc">
-              No manual data entry or cross-referencing overlapping tables in a spreadsheet.
+          <div className="market-split">
+            <div className="market-preview-card" aria-label="Sample textbook marketplace listings">
+              <div className="market-preview-head">
+                <span className="market-preview-title">Second-hand listings</span>
+                <span className="market-preview-tag">Sample listings</span>
+              </div>
+              <div className="market-preview-rows">
+                <div className="market-preview-row">
+                  <span className="market-preview-code" style={{ background: '#eff6ff', borderColor: '#bfdbfe', color: '#1e40af' }}>COS 132</span>
+                  <div className="market-preview-info">
+                    <div className="market-preview-book">Starting Out with C++ (9th ed.)</div>
+                    <div className="market-preview-meta">Good condition · Hatfield pickup</div>
+                  </div>
+                  <span className="market-preview-price">R320</span>
+                </div>
+                <div className="market-preview-row">
+                  <span className="market-preview-code" style={{ background: '#f0fdf4', borderColor: '#bbf7d0', color: '#166534' }}>WTW 114</span>
+                  <div className="market-preview-info">
+                    <div className="market-preview-book">Calculus: Early Transcendentals</div>
+                    <div className="market-preview-meta">Like new · Engineering campus</div>
+                  </div>
+                  <span className="market-preview-price">R280</span>
+                </div>
+                <div className="market-preview-row">
+                  <span className="market-preview-code" style={{ background: '#fffbeb', borderColor: '#fde68a', color: '#92400e' }}>STK 110</span>
+                  <div className="market-preview-info">
+                    <div className="market-preview-book">Statistics for Business & Econ</div>
+                    <div className="market-preview-meta">Fair condition · EMS building</div>
+                  </div>
+                  <span className="market-preview-price">R190</span>
+                </div>
+              </div>
+              <div className="market-preview-foot">
+                <span>Direct student-to-student sales</span>
+                <span>Contact stays private until approved</span>
+              </div>
+            </div>
+
+            <div className="market-copy">
+              <div>
+                <span className="section-kicker">Textbook marketplace</span>
+                <h2 className="section-title">Buy and sell textbooks with other UP students</h2>
+                <p className="section-desc">
+                  Once your timetable is set, pick up last semester’s prescribed books second-hand or pass yours on to another Tuks student.
+                </p>
+              </div>
+
+              <div className="market-list">
+                <div className="market-list-item">
+                  <span className="market-list-num">01</span>
+                  <div>
+                    <h3>Search by module code</h3>
+                    <p>Filter by codes like <code>COS 132</code> to compare editions, condition, and ZAR pricing.</p>
+                  </div>
+                </div>
+                <div className="market-list-item">
+                  <span className="market-list-num">02</span>
+                  <div>
+                    <h3>Request contact details</h3>
+                    <p>Send a short request to the seller. Their email or WhatsApp stays private until they approve.</p>
+                  </div>
+                </div>
+                <div className="market-list-item">
+                  <span className="market-list-num">03</span>
+                  <div>
+                    <h3>Meet on campus</h3>
+                    <p>Agree on a hand-over point around Hatfield or your faculty with zero middleman fees.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="market-cta-row">
+                <NavLink view="books" onNavigate={onNavigate} className="market-cta-btn">
+                  <IconBook size={17} />
+                  <span>Browse textbooks</span>
+                </NavLink>
+                <NavLink view="books" onNavigate={onNavigate} className="market-cta-link">
+                  Sell a book in a minute →
+                </NavLink>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How it works */}
+      <section id="how-it-works" className="landing-section">
+        <div className="section-head">
+          <span className="section-kicker">How it works</span>
+          <h2 className="section-title">From portal PDF to printed schedule in three steps</h2>
+          <p className="section-desc">
+            No manual data entry or cross-referencing overlapping tables in a spreadsheet.
+          </p>
+        </div>
+
+        <div className="steps-row">
+          <div className="step-item">
+            <span className="step-num">01</span>
+            <h3 className="step-heading">Export from the UP Portal</h3>
+            <p className="step-text">
+              Download your official module timetable PDF from Student Centre (filename starts with <code>UP_MOD_XLS</code>).
             </p>
           </div>
 
-          <div className="steps-row">
-            <div className="step-item">
-              <span className="step-num">01</span>
-              <h3 className="step-heading">Export from the UP Portal</h3>
-              <p className="step-text">
-                Download your official module timetable PDF from Student Centre (filename starts with <code>UP_MOD_XLS</code>).
-              </p>
-            </div>
+          <div className="step-item">
+            <span className="step-num">02</span>
+            <h3 className="step-heading">Choose modules and style</h3>
+            <p className="step-text">
+              Select your Semester 1 or 2 modules, allow group mixing where needed, and pick your preferred schedule goal.
+            </p>
+          </div>
 
-            <div className="step-item">
-              <span className="step-num">02</span>
-              <h3 className="step-heading">Choose modules and style</h3>
-              <p className="step-text">
-                Select your Semester 1 or 2 modules, allow group mixing where needed, and pick your preferred schedule goal.
-              </p>
-            </div>
-
-            <div className="step-item">
-              <span className="step-num">03</span>
-              <h3 className="step-heading">Export or share with friends</h3>
-              <p className="step-text">
-                Download a crisp landscape A4 PDF, export raw CSV data, or send a link or QR code to line up free gaps with friends.
-              </p>
-            </div>
+          <div className="step-item">
+            <span className="step-num">03</span>
+            <h3 className="step-heading">Export or share with friends</h3>
+            <p className="step-text">
+              Download a crisp landscape A4 PDF, export raw CSV data, or send a link or QR code to line up free gaps with friends.
+            </p>
           </div>
         </div>
       </section>
 
       {/* Asymmetric Bento Features */}
-      <section id="features" className="landing-section">
-        <div className="section-head">
-          <span className="section-kicker">Built for UP registration</span>
-          <h2 className="section-title">Every detail tailored to Tuks timetables</h2>
-          <p className="section-desc">
-            Designed specifically around the official UP module timetable layout, multi-lab practicals, and group rules.
-          </p>
-        </div>
-
-        <div className="bento-grid">
-          <div className="bento-card bento-span-2 bento-card-dark">
-            <div className="feature-icon-wrap"><IconCpu size={19} /></div>
-            <h3 className="feature-title">Smart clash-free solver</h3>
-            <p className="feature-desc">
-              Tests lecture, practical, and tutorial combinations across your modules to find schedules with zero overlapping minutes — and ranks them around your preferred mornings, afternoons, free days, or early Fridays.
+      <section id="features" className="section-band-subtle">
+        <div className="landing-section">
+          <div className="section-head">
+            <span className="section-kicker">Built for UP registration</span>
+            <h2 className="section-title">Every detail tailored to Tuks timetables</h2>
+            <p className="section-desc">
+              Designed specifically around the official UP module timetable layout, multi-lab practicals, and group rules.
             </p>
           </div>
 
-          <div className="bento-card">
-            <div className="feature-icon-wrap"><IconLock size={19} /></div>
-            <h3 className="feature-title">Private in your browser</h3>
-            <p className="feature-desc">
-              Your raw PDF is read locally on your device and never uploaded. No ad networks or analytics trackers.
-            </p>
-          </div>
+          <div className="bento-grid">
+            <div className="bento-card bento-span-2 bento-card-dark">
+              <div className="feature-icon-wrap"><IconCpu size={19} /></div>
+              <h3 className="feature-title">Smart clash-free solver</h3>
+              <p className="feature-desc">
+                Tests lecture, practical, and tutorial combinations across your modules to find schedules with zero overlapping minutes — and ranks them around your preferred mornings, afternoons, free days, or early Fridays.
+              </p>
+            </div>
 
-          <div className="bento-card">
-            <div className="feature-icon-wrap"><IconShuffle size={19} /></div>
-            <h3 className="feature-title">Lock or mix groups</h3>
-            <p className="feature-desc">
-              Want to attend a specific practical with a friend? Switch any group manually and see clashes recalculate instantly.
-            </p>
-          </div>
+            <div className="bento-card">
+              <div className="feature-icon-wrap"><IconLock size={19} /></div>
+              <h3 className="feature-title">Private in your browser</h3>
+              <p className="feature-desc">
+                Your raw PDF is read locally on your device and never uploaded. No ad networks or analytics trackers.
+              </p>
+            </div>
 
-          <div className="bento-card">
-            <div className="feature-icon-wrap"><IconUpload size={19} /></div>
-            <h3 className="feature-title">Direct PDF reading</h3>
-            <p className="feature-desc">
-              Merges parallel lab venues automatically and recognizes year, semester, and quarter module codes.
-            </p>
-          </div>
+            <div className="bento-card">
+              <div className="feature-icon-wrap"><IconShuffle size={19} /></div>
+              <h3 className="feature-title">Lock or mix groups</h3>
+              <p className="feature-desc">
+                Want to attend a specific practical with a friend? Switch any group manually and see clashes recalculate instantly.
+              </p>
+            </div>
 
-          <div className="bento-card">
-            <div className="feature-icon-wrap"><IconPrinter size={19} /></div>
-            <h3 className="feature-title">Sharp vector PDF & CSV</h3>
-            <p className="feature-desc">
-              Generates a clean, printable landscape A4 PDF straight from your schedule data so nothing ever gets cut off.
-            </p>
+            <div className="bento-card">
+              <div className="feature-icon-wrap"><IconUpload size={19} /></div>
+              <h3 className="feature-title">Direct PDF reading</h3>
+              <p className="feature-desc">
+                Merges parallel lab venues automatically and recognizes year, semester, and quarter module codes.
+              </p>
+            </div>
+
+            <div className="bento-card">
+              <div className="feature-icon-wrap"><IconPrinter size={19} /></div>
+              <h3 className="feature-title">Sharp vector PDF & CSV</h3>
+              <p className="feature-desc">
+                Generates a clean, printable landscape A4 PDF straight from your schedule data so nothing ever gets cut off.
+              </p>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Friends & Free Time Showcase */}
-      <section id="friends" className="landing-section" style={{ paddingTop: 12 }}>
+      <section id="friends" className="landing-section">
         <div className="friends-panel">
           <div className="friends-panel-head">
             <div>
@@ -1693,92 +1791,6 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
             <div className="friends-pillar">
               <h3>Same modules & swaps</h3>
               <p>Spot lectures you share right now, and see which group switch puts you and a friend in the same class.</p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Textbook Marketplace Split */}
-      <section id="textbooks" className="landing-section">
-        <div className="market-split">
-          <div className="market-preview-card" aria-label="Sample textbook marketplace listings">
-            <div className="market-preview-head">
-              <span className="market-preview-title">Second-hand listings</span>
-              <span className="market-preview-tag">Sample listings</span>
-            </div>
-            <div className="market-preview-rows">
-              <div className="market-preview-row">
-                <span className="market-preview-code">COS 132</span>
-                <div className="market-preview-info">
-                  <div className="market-preview-book">Starting Out with C++ (9th ed.)</div>
-                  <div className="market-preview-meta">Good condition · Hatfield pickup</div>
-                </div>
-                <span className="market-preview-price">R320</span>
-              </div>
-              <div className="market-preview-row">
-                <span className="market-preview-code">WTW 114</span>
-                <div className="market-preview-info">
-                  <div className="market-preview-book">Calculus: Early Transcendentals</div>
-                  <div className="market-preview-meta">Like new · Engineering campus</div>
-                </div>
-                <span className="market-preview-price">R280</span>
-              </div>
-              <div className="market-preview-row">
-                <span className="market-preview-code">STK 110</span>
-                <div className="market-preview-info">
-                  <div className="market-preview-book">Statistics for Business & Econ</div>
-                  <div className="market-preview-meta">Fair condition · EMS building</div>
-                </div>
-                <span className="market-preview-price">R190</span>
-              </div>
-            </div>
-            <div className="market-preview-foot">
-              <span>Direct student-to-student sales</span>
-              <span>Contact stays private until approved</span>
-            </div>
-          </div>
-
-          <div className="market-copy">
-            <div>
-              <span className="section-kicker">Textbook marketplace</span>
-              <h2 className="section-title">Buy and sell textbooks with other UP students</h2>
-              <p className="section-desc">
-                Once your timetable is set, pick up last semester’s prescribed books second-hand or pass yours on to another Tuks student.
-              </p>
-            </div>
-
-            <div className="market-list">
-              <div className="market-list-item">
-                <span className="market-list-num">01</span>
-                <div>
-                  <h3>Search by module code</h3>
-                  <p>Filter by codes like <code>COS 132</code> to compare editions, condition, and ZAR pricing.</p>
-                </div>
-              </div>
-              <div className="market-list-item">
-                <span className="market-list-num">02</span>
-                <div>
-                  <h3>Request contact details</h3>
-                  <p>Send a short request to the seller. Their email or WhatsApp stays private until they approve.</p>
-                </div>
-              </div>
-              <div className="market-list-item">
-                <span className="market-list-num">03</span>
-                <div>
-                  <h3>Meet on campus</h3>
-                  <p>Agree on a hand-over point around Hatfield or your faculty with zero middleman fees.</p>
-                </div>
-              </div>
-            </div>
-
-            <div className="market-cta-row">
-              <NavLink view="books" onNavigate={onNavigate} className="market-cta-btn">
-                <IconBook size={17} />
-                <span>Browse textbooks</span>
-              </NavLink>
-              <NavLink view="books" onNavigate={onNavigate} className="market-cta-link">
-                Sell a book in a minute →
-              </NavLink>
             </div>
           </div>
         </div>
@@ -1855,13 +1867,13 @@ export function LandingPage({ onLaunchGenerator, onNavigate }) {
 
             <div className="footer-links-row">
               <a href="#demo" className="footer-link-item" onClick={handleNavClick('demo')}>Demo</a>
+              <NavLink view="books" onNavigate={onNavigate} className="footer-action-btn">
+                Textbooks →
+              </NavLink>
               <a href="#how-it-works" className="footer-link-item" onClick={handleNavClick('how-it-works')}>How it works</a>
               <a href="#features" className="footer-link-item" onClick={handleNavClick('features')}>Features</a>
               <a href="#friends" className="footer-link-item" onClick={handleNavClick('friends')}>Friends</a>
               <a href="#faq" className="footer-link-item" onClick={handleNavClick('faq')}>FAQ</a>
-              <NavLink view="books" onNavigate={onNavigate} className="footer-action-btn">
-                Textbooks →
-              </NavLink>
               <button type="button" className="footer-action-btn" onClick={onLaunchGenerator}>
                 Open generator →
               </button>
