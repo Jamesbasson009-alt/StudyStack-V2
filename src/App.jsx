@@ -100,6 +100,11 @@ function App() {
 
   const fileInputRef = useRef(null);
   const menuRef = useRef(null);
+  const solverTimerRef = useRef(null);
+
+  useEffect(() => () => {
+    if (solverTimerRef.current) clearTimeout(solverTimerRef.current);
+  }, []);
 
   useEffect(() => {
     if (!menuOpen) return undefined;
@@ -258,8 +263,10 @@ function App() {
 
   // Shows the spinner, then runs the solver on the next tick so the overlay can paint first.
   const runSolver = (targetModules, targetSemester, targetPref, targetMixable, label = 'Updating timetable…') => {
+    if (solverTimerRef.current) clearTimeout(solverTimerRef.current);
     setBusyLabel(label);
-    setTimeout(() => {
+    solverTimerRef.current = setTimeout(() => {
+      solverTimerRef.current = null;
       try {
         runSolverNow(targetModules, targetSemester, targetPref, targetMixable);
       } finally {
@@ -287,6 +294,7 @@ function App() {
     const matching = records.filter(r => isMatchingSemester(r.semester, newSem));
     const newMods = Array.from(new Set(matching.map(r => r.module))).sort();
     const newMix = mixableModules.filter(m => newMods.includes(m));
+    setSelectedModuleFilter('ALL');
     runSolver(newMods, newSem, schedulePreference, newMix);
   };
 
@@ -323,6 +331,9 @@ function App() {
     const nextMix = mixableModules.filter(m => nextMods.includes(m));
     setEnrolledModules(nextMods);
     setMixableModules(nextMix);
+    if (selectedModuleFilter === mod) {
+      setSelectedModuleFilter('ALL');
+    }
     if (nextMods.length === 0) {
       setSelectedGroups({});
       setGeneratorResult(null);
@@ -438,15 +449,30 @@ function App() {
   }, [hydrated, session?.email, parsedData, selectedFileName, selectedSemester, schedulePreference, enrolledModules, mixableModules, selectedGroups]);
 
   const handleSignOut = async () => {
+    if (solverTimerRef.current) {
+      clearTimeout(solverTimerRef.current);
+      solverTimerRef.current = null;
+    }
     await signOut();
     setParsedData(null);
     setSelectedSemester(null);
     setEnrolledModules([]);
+    setSetupEnrolledModules([]);
     setMixableModules([]);
+    setSetupMixableModules([]);
     setSelectedGroups({});
     setGeneratorResult(null);
+    setSolutionIndex(0);
     setSelectedFileName('');
+    setSelectedEvent(null);
+    setSelectedModuleFilter('ALL');
+    setSearchFilter('');
+    setUploadError('');
     setUploadState('idle');
+    setBusyLabel('');
+    setMenuOpen(false);
+    setGuideOpen(false);
+    setActiveTab('list');
     setHydrated(false);
     navigateTo('landing');
   };
@@ -522,19 +548,22 @@ function App() {
       setUploadError('Filename must start with UP_MOD_XLS and have a .pdf extension.');
       return;
     }
-    setSelectedFileName(file.name);
+    const previousFileName = selectedFileName;
+    const previousState = uploadState;
     setUploadError('');
 
     try {
       setUploadState('processing');
-      setSelectedEvent(null);
-      setParsedData(null);
-      setSelectedSemester(null);
-      setSelectedGroups({});
-
-      // Parse 100% in-browser
+      // Parse 100% in-browser before clearing any currently loaded timetable so a
+      // corrupt replacement PDF never wipes out the student's working schedule.
       const data = await parsePdf(file);
 
+      setSelectedFileName(file.name);
+      setSelectedEvent(null);
+      setSelectedSemester(null);
+      setSelectedGroups({});
+      setGeneratorResult(null);
+      setSolutionIndex(0);
       setParsedData(data);
       setUploadState('done');
       setSelectedModuleFilter('ALL');
@@ -543,7 +572,8 @@ function App() {
     } catch (e) {
       console.error('Client-side PDF parse error:', e);
       setUploadError('Error parsing PDF: ' + (e.message || 'unknown error'));
-      setUploadState('idle');
+      setSelectedFileName(previousFileName);
+      setUploadState(previousState === 'processing' ? 'idle' : previousState);
     }
   };
 
@@ -2283,7 +2313,7 @@ function App() {
                 <circle cx="12" cy="7" r="4"></circle>
               </svg>
               <span className="user-menu-label-desktop">
-                {session ? `u${session.studentNumber}` : 'Menu'}
+                {session?.studentNumber ? `u${session.studentNumber}` : (session?.email || 'Menu')}
               </span>
               <span className="user-menu-label-mobile">Menu</span>
               <span className="user-menu-chevron" aria-hidden="true">
@@ -2563,16 +2593,18 @@ function App() {
                     <div className="schedule-status-meta">
                       {totalClashes > 0 ? (
                         <span>Showing best allocation with minimal clashes ({events.length} sessions)</span>
+                      ) : !curSolution ? (
+                        <strong>{events.length} session{events.length === 1 ? '' : 's'} scheduled · {selectedSemester === 'S1' ? 'Semester 1' : 'Semester 2'}</strong>
                       ) : schedulePreference === 'free_day' ? (
-                        <strong>{curSolution?.freeDayPrompt || curSolution?.summaryPrompt} ({events.length} sessions)</strong>
+                        <strong>{curSolution.freeDayPrompt || curSolution.summaryPrompt} ({events.length} sessions)</strong>
                       ) : schedulePreference === 'morning' ? (
-                        <strong>{curSolution?.morningPrompt || (curSolution?.latestEndTimeFormatted ? `Latest class ends at ${curSolution.latestEndTimeFormatted}` : curSolution?.summaryPrompt)} ({events.length} sessions)</strong>
+                        <strong>{curSolution.morningPrompt || (curSolution.latestEndTimeFormatted ? `Latest class ends at ${curSolution.latestEndTimeFormatted}` : curSolution.summaryPrompt)} ({events.length} sessions)</strong>
                       ) : schedulePreference === 'afternoon' ? (
-                        <strong>{curSolution?.afternoonPrompt || (curSolution?.earliestStartTimeFormatted ? `Earliest class starts at ${curSolution.earliestStartTimeFormatted}` : curSolution?.summaryPrompt)} ({events.length} sessions)</strong>
+                        <strong>{curSolution.afternoonPrompt || (curSolution.earliestStartTimeFormatted ? `Earliest class starts at ${curSolution.earliestStartTimeFormatted}` : curSolution.summaryPrompt)} ({events.length} sessions)</strong>
                       ) : schedulePreference === 'early_friday' ? (
-                        <strong>{curSolution?.earlyFridayPrompt || (curSolution?.fridayEndFormatted ? `Done by ${curSolution.fridayEndFormatted} on Friday` : curSolution?.summaryPrompt)} ({events.length} sessions)</strong>
+                        <strong>{curSolution.earlyFridayPrompt || (curSolution.fridayEndFormatted ? `Done by ${curSolution.fridayEndFormatted} on Friday` : curSolution.summaryPrompt)} ({events.length} sessions)</strong>
                       ) : (
-                        <span>{events.length} sessions · Avg start {curSolution?.avgStartTimeFormatted || '08:30'}</span>
+                        <span>{events.length} sessions · Avg start {curSolution.avgStartTimeFormatted || '08:30'}</span>
                       )}
                     </div>
                   </div>
@@ -3066,7 +3098,7 @@ function App() {
                   <button
                     className="btn btn-primary"
                     style={{ padding: '11px 24px', fontSize: 14, fontWeight: 600 }}
-                    onClick={() => fileInputRef.current?.click()}
+                    onClick={() => { setUploadError(''); fileInputRef.current?.click(); }}
                   >
                     <Icons.Upload />
                     <span>Select UP module PDF</span>
@@ -3114,7 +3146,7 @@ function App() {
                   onClick={() =>
                     downloadFile(
                       parsedData.csvContent,
-                      `${parsedData.originalName.replace(/\.[^.]+$/, '')}.csv`,
+                      `${(parsedData.originalName || 'timetable').replace(/\.[^.]+$/, '')}.csv`,
                       'text/csv'
                     )
                   }
@@ -3127,7 +3159,7 @@ function App() {
                   onClick={() =>
                     downloadFile(
                       JSON.stringify(parsedData.records, null, 2),
-                      `${parsedData.originalName.replace(/\.[^.]+$/, '')}.json`,
+                      `${(parsedData.originalName || 'timetable').replace(/\.[^.]+$/, '')}.json`,
                       'application/json'
                     )
                   }

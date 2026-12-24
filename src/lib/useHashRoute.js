@@ -38,7 +38,7 @@ export function useHashRoute() {
     const rawHash = window.location.hash.slice(1);
     const legacy = HASH_ALIASES[rawHash] || rawHash;
     if (VIEW_TO_PATH[legacy] && legacy !== 'landing') {
-      window.history.replaceState(null, '', VIEW_TO_PATH[legacy]);
+      window.history.replaceState(null, '', VIEW_TO_PATH[legacy] + window.location.search);
       return legacy;
     }
 

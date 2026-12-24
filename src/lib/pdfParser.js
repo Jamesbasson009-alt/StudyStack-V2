@@ -49,7 +49,10 @@ export async function parsePdf(fileInput) {
   } else if (fileInput instanceof ArrayBuffer) {
     arrayBuffer = fileInput;
   } else if (fileInput instanceof Uint8Array) {
-    arrayBuffer = fileInput.buffer;
+    arrayBuffer = fileInput.buffer.slice(
+      fileInput.byteOffset,
+      fileInput.byteOffset + fileInput.byteLength
+    );
   } else {
     throw new Error('Unsupported file input format');
   }

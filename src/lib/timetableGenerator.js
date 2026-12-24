@@ -218,7 +218,9 @@ export function buildDecisionUnits(records, enrolledModules, semester = 'S2', mi
           }
         }
 
-        const sortedPeriods = Object.keys(periodMap).sort();
+        const sortedPeriods = Object.keys(periodMap).sort((a, b) =>
+          a.localeCompare(b, undefined, { numeric: true })
+        );
         if (sortedPeriods.length > 1) {
           for (const p of sortedPeriods) {
             const groupOptions = [];
@@ -537,7 +539,7 @@ function computeCoreStats(currentMeetings) {
 
   const fridayMeetings = currentMeetings.filter(m => m.day === 'Friday');
   const fridayEndMinutes = fridayMeetings.length > 0
-    ? Math.max(...fridayMeetings.map(m => m.endMinutes))
+    ? Math.max(...fridayMeetings.map(m => m.endMinutes || (m.startMinutes + (m.durationMinutes || 50))))
     : 0;
 
   return {

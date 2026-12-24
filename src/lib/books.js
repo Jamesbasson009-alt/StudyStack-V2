@@ -135,9 +135,17 @@ export async function getListings(filters = {}) {
     const escaped = term.replace(/[%,()*\\]/g, ' ').replace(/\s+/g, ' ').trim();
     if (escaped) query = query.or(`title.ilike.%${escaped}%,author.ilike.%${escaped}%,module_code.ilike.%${escaped}%`);
   }
-  if (moduleCode.trim()) query = query.ilike('module_code', `%${moduleCode.trim()}%`);
+  if (moduleCode.trim()) {
+    const escapedModule = moduleCode.trim().replace(/[\\%_]/g, '\\$&');
+    query = query.ilike('module_code', `%${escapedModule}%`);
+  }
   if (condition) query = query.eq('condition', condition);
-  if (maxPrice !== null && maxPrice !== '') query = query.lte('price', Number(maxPrice));
+  if (maxPrice !== null && maxPrice !== '') {
+    const parsedMax = Number(maxPrice);
+    if (Number.isFinite(parsedMax) && parsedMax >= 0) {
+      query = query.lte('price', parsedMax);
+    }
+  }
 
   const { data, error } = await query;
   if (error) throw new MarketplaceError('fetch_failed', error.message);
@@ -248,8 +256,13 @@ export async function updateListing(id, fields) {
   if (fields.title !== undefined || fields.price !== undefined) {
     // full-form edits always send both; status-only patches (sold/relist) skip this
     validateListingFields({ title: fields.title ?? 'x', price: fields.price ?? 0, description: fields.description, imageUrl: fields.imageUrl });
-  } else if (fields.imageUrl && !isSafeImageUrl(fields.imageUrl)) {
-    throw new MarketplaceError('invalid_listing', 'Image URL must start with https:// or http://.');
+  } else {
+    if (fields.description && fields.description.length > 2000) {
+      throw new MarketplaceError('invalid_listing', 'Keep the description under 2000 characters.');
+    }
+    if (fields.imageUrl && !isSafeImageUrl(fields.imageUrl)) {
+      throw new MarketplaceError('invalid_listing', 'Image URL must start with https:// or http://.');
+    }
   }
   const patch = {};
   if (fields.title !== undefined) patch.title = fields.title.trim();
@@ -277,9 +290,22 @@ export async function relistListing(id) {
 
 /** Storage path inside the book-images bucket for a public URL we generated, or null. */
 function imagePathFromUrl(url) {
-  const marker = '/book-images/';
-  const i = url ? url.indexOf(marker) : -1;
-  return i === -1 ? null : decodeURIComponent(url.slice(i + marker.length).split('?')[0]);
+  if (!url || typeof url !== 'string') return null;
+  try {
+    const parsed = new URL(url);
+    const configured = import.meta.env.VITE_SUPABASE_URL;
+    if (configured) {
+      const base = new URL(configured);
+      if (parsed.origin !== base.origin) return null;
+    }
+    const prefix = '/storage/v1/object/public/book-images/';
+    if (!parsed.pathname.startsWith(prefix)) return null;
+    const rawPath = parsed.pathname.slice(prefix.length);
+    if (!rawPath) return null;
+    return decodeURIComponent(rawPath);
+  } catch {
+    return null;
+  }
 }
 
 export async function deleteListing(id) {

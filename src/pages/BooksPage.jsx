@@ -198,9 +198,14 @@ function RequestStatusNote({ request }) {
 export function BooksPage({ session, authChecked, onNavigate }) {
   const currentPath = typeof window !== 'undefined' ? window.location.pathname.replace(/\/+$/, '') : '/books';
   const isModulePage = currentPath.startsWith('/books/') && currentPath.length > 7;
-  const initialModule = isModulePage
-    ? decodeURIComponent(currentPath.replace(/^\/books\//, '')).replace(/-/g, ' ').toUpperCase()
-    : '';
+  let initialModule = '';
+  if (isModulePage) {
+    try {
+      initialModule = decodeURIComponent(currentPath.replace(/^\/books\//, '')).replace(/-/g, ' ').toUpperCase();
+    } catch {
+      initialModule = '';
+    }
+  }
 
   useSeo({
     title: initialModule
@@ -988,8 +993,13 @@ function ListingFormModal({ listing, onClose, onSubmit, fileInputRef }) {
 
   async function handleSubmit(e) {
     e.preventDefault();
-    if (!title.trim() || price === '' || Number(price) < 0) {
+    const numericPrice = Number(price);
+    if (!title.trim() || price === '' || !Number.isFinite(numericPrice) || numericPrice < 0) {
       setError('A title and a valid price are required.');
+      return;
+    }
+    if (numericPrice > MAX_PRICE) {
+      setError(`Prices are capped at R${MAX_PRICE.toLocaleString('en-ZA')}.`);
       return;
     }
     setBusy(true);

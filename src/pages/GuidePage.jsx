@@ -306,7 +306,7 @@ export function GuidePage({ onNavigate }) {
           <p className="guide-cta-sub">
             Upload it to StudyStack to automatically test all lecture, practical, and tutorial combinations and build your clash-free weekly schedule.
           </p>
-          <NavLink view="landing" onNavigate={onNavigate} className="guide-cta-btn">
+          <NavLink view="generator" onNavigate={onNavigate} className="guide-cta-btn">
             Open Timetable Generator →
           </NavLink>
         </div>

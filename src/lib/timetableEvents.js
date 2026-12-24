@@ -61,7 +61,8 @@ export function recordsToEvents(records, moduleThemesMap) {
     if (!dayShort) continue;
 
     const act = r.activity || 'L';
-    const key = `${r.module}_${act}_${r.group}_${dayShort}_${r.time}`;
+    const normalizedTime = String(r.time || '').trim().replace(/\s*[-–]\s*/g, ' - ');
+    const key = `${r.module}_${r.semester || ''}_${act}_${r.group}_${dayShort}_${normalizedTime}`;
 
     if (!mergedMap[key]) {
       const parts = String(r.time || '').split(/\s*[-–]\s*/);

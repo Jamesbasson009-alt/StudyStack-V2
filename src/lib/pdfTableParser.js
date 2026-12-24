@@ -59,11 +59,16 @@ export function groupIntoRows(items, yTolerance = 4) {
   const rows = [];
   let currentRow = [];
   let currentY = null;
+  let currentPage = null;
 
   for (const item of items) {
-    if (currentY === null || Math.abs(item.y - currentY) <= yTolerance) {
+    const samePage = currentPage === null || item.page === currentPage;
+    if (samePage && (currentY === null || Math.abs(item.y - currentY) <= yTolerance)) {
       currentRow.push(item);
-      if (currentY === null) currentY = item.y;
+      if (currentY === null) {
+        currentY = item.y;
+        currentPage = item.page ?? null;
+      }
     } else {
       if (currentRow.length) {
         currentRow.sort((a, b) => a.x - b.x);
@@ -71,6 +76,7 @@ export function groupIntoRows(items, yTolerance = 4) {
       }
       currentRow = [item];
       currentY = item.y;
+      currentPage = item.page ?? null;
     }
   }
   if (currentRow.length) {

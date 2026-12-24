@@ -214,6 +214,7 @@ function timeAgo(iso) {
 }
 
 function getAvatarColor(name = '') {
+  const safeName = String(name || '');
   const colors = [
     { bg: '#e0f2fe', text: '#0369a1' },
     { bg: '#dcfce7', text: '#166534' },
@@ -224,7 +225,7 @@ function getAvatarColor(name = '') {
     { bg: '#ccfbf1', text: '#115e59' },
   ];
   let hash = 0;
-  for (let i = 0; i < name.length; i++) hash = name.charCodeAt(i) + ((hash << 5) - hash);
+  for (let i = 0; i < safeName.length; i++) hash = safeName.charCodeAt(i) + ((hash << 5) - hash);
   return colors[Math.abs(hash) % colors.length];
 }
 
@@ -946,7 +947,7 @@ function FriendsRail({
                     aria-pressed={isSelected}
                   >
                     <span className="fs2-avatar" style={{ backgroundColor: avatar.bg, color: avatar.text }}>
-                      {f.name.charAt(0).toUpperCase()}
+                      {(f.name || '?').trim().charAt(0).toUpperCase() || '?'}
                     </span>
                     <span className="fs2-friend-text">
                       <span className="fs2-friend-name">{f.name}</span>
