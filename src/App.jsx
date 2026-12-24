@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import { generateTimetable, isMatchingSemester, parseTimeRange } from './lib/timetableGenerator.js';
 import { exportTimetablePdf } from './lib/timetablePdf.js';
 import { parsePdf } from './lib/pdfParser.js';
+import { buildCsv } from './lib/pdfTableParser.js';
 import { LandingPage } from './pages/LandingPage.jsx';
 import { AuthPage } from './pages/AuthPage.jsx';
 import { EmailConfirmedPage } from './pages/EmailConfirmedPage.jsx';
@@ -3239,7 +3240,7 @@ function App() {
                   className="btn"
                   onClick={() =>
                     downloadFile(
-                      parsedData.csvContent,
+                      parsedData.csvContent || buildCsv(parsedData.records || []),
                       `${(parsedData.originalName || 'timetable').replace(/\.[^.]+$/, '')}.csv`,
                       'text/csv'
                     )

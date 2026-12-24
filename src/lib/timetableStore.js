@@ -30,10 +30,19 @@ export async function saveTimetable({ parsedData, settings }) {
   const uid = await currentUserId();
   if (!uid) throw new Error('Not signed in');
 
+  // Drop redundant csvContent from DB storage — CSV is rebuilt on demand when downloading.
+  const compactParsedData = parsedData
+    ? {
+        originalName: parsedData.originalName || 'timetable.pdf',
+        records: parsedData.records || [],
+        recordsCount: parsedData.recordsCount ?? (parsedData.records?.length || 0),
+      }
+    : null;
+
   const { error } = await supabase.from(TABLE).upsert(
     {
       user_id: uid,
-      parsed_data: parsedData,
+      parsed_data: compactParsedData,
       settings,
       updated_at: new Date().toISOString(),
     },

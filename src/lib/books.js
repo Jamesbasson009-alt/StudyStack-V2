@@ -322,21 +322,70 @@ export async function deleteListing(id) {
   return true;
 }
 
+const MAX_IMAGE_DIMENSION = 1200;
+const COMPRESS_QUALITY = 0.8;
+
+/** Resizes and re-encodes a cover photo in-browser to keep Storage and Egress low. */
+async function compressListingImage(file) {
+  if (typeof document === 'undefined' || typeof Image === 'undefined') return file;
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = objectUrl;
+    });
+
+    const w = img.naturalWidth || img.width;
+    const h = img.naturalHeight || img.height;
+    if (!w || !h) return file;
+
+    const scale = Math.min(1, MAX_IMAGE_DIMENSION / Math.max(w, h));
+    const targetW = Math.max(1, Math.round(w * scale));
+    const targetH = Math.max(1, Math.round(h * scale));
+
+    const canvas = document.createElement('canvas');
+    canvas.width = targetW;
+    canvas.height = targetH;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return file;
+    ctx.drawImage(img, 0, 0, targetW, targetH);
+
+    const tryEncode = (type) =>
+      new Promise((resolve) => canvas.toBlob((blob) => resolve(blob), type, COMPRESS_QUALITY));
+
+    let blob = await tryEncode('image/webp');
+    if (!blob || blob.type !== 'image/webp') {
+      blob = await tryEncode('image/jpeg');
+    }
+    if (!blob || blob.size >= file.size) return file;
+    return blob;
+  } catch {
+    return file;
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
+}
+
 /** Uploads to the `book-images` storage bucket (see marketplace_schema.sql) and returns its public URL. */
 export async function uploadListingImage(file) {
   const user = requireUser(await currentUser());
-  const ext = IMAGE_EXT_BY_TYPE[file?.type];
-  if (!ext) {
+  if (!IMAGE_EXT_BY_TYPE[file?.type]) {
     throw new MarketplaceError('upload_failed', 'Use a JPG, PNG, or WebP photo.');
   }
   if (file.size > MAX_IMAGE_BYTES) {
     throw new MarketplaceError('upload_failed', 'That photo is over 5 MB. Try a smaller one.');
   }
+  const optimized = await compressListingImage(file);
+  const contentType = optimized.type || file.type;
+  const ext = IMAGE_EXT_BY_TYPE[contentType] || IMAGE_EXT_BY_TYPE[file.type];
   const path = `${user.id}/${Date.now()}.${ext}`;
 
-  const { error } = await supabase.storage.from('book-images').upload(path, file, {
+  const { error } = await supabase.storage.from('book-images').upload(path, optimized, {
     upsert: false,
-    contentType: file.type || undefined,
+    contentType: contentType || undefined,
+    cacheControl: '31536000',
   });
   if (error) throw new MarketplaceError('upload_failed', error.message);
 
